@@ -5,7 +5,6 @@ import { createWriteStream } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import archiver from 'archiver';
 import { minify } from 'terser';
-import fse from 'fs-extra';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -17,23 +16,34 @@ const MINIFY_FILES = new Set([
   'lib/videojs_mod.js',
 ]);
 
-function shouldMinify(relPath) {
-  return MINIFY_FILES.has(relPath.replaceAll('\\', '/'));
+async function clearDir(dir) {
+  try {
+    fs.rmSync(dir, { recursive: true, force: true });
+  } catch (err) {
+    // wait 2 sec
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    if (err.code === 'EBUSY' && fs.existsSync(dir)) {
+      for (const file of fs.readdirSync(dir)) {
+        fs.rmSync(path.join(dir, file), { recursive: true, force: true });
+      }
+    } else {
+      throw err;
+    }
+  }
 }
 
 async function copyTree(srcDir, destDir) {
-  await fse.ensureDir(destDir);
-  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
-    const srcPath = path.join(srcDir, entry.name);
-    const destPath = path.join(destDir, entry.name);
-    if (entry.isDirectory()) {
-      await copyTree(srcPath, destPath);
-    } else if (shouldMinify(path.relative(SRC, srcPath))) {
-      const code = fs.readFileSync(srcPath, 'utf8');
+  fs.cpSync(srcDir, destDir, { recursive: true });
+  await minifyDir(destDir);
+}
+
+async function minifyDir(destDir) {
+  for (const file of MINIFY_FILES) {
+    const filePath = path.join(destDir, file);
+    if (fs.existsSync(filePath)) {
+      const code = fs.readFileSync(filePath, 'utf8');
       const result = await minify(code, { compress: true, mangle: true });
-      fs.writeFileSync(destPath, result.code, 'utf8');
-    } else {
-      fse.copySync(srcPath, destPath);
+      fs.writeFileSync(filePath, result.code, 'utf8');
     }
   }
 }
@@ -56,7 +66,7 @@ function zipDir(sourceDir, outputPath) {
 
 async function build() {
   console.log('Cleaning build directory...');
-  fse.emptyDirSync(BUILD);
+  await clearDir(BUILD);
 
   // --- Chrome ---
   const chromeDir = path.join(BUILD, 'chrome');
