@@ -643,6 +643,9 @@ window.onhashchange = function () {
     }
     if (menu.active) menu.active.classList.remove("active");
     if ((menu.active = menu.querySelector('a[href="#' + hash + '"]'))) menu.active.classList.add("active");
+    if ($(hash + "_sec")) {
+        chrome.storage.local.set({ active_options_page: hash });
+    }
 };
 
 window.addEventListener(
@@ -846,6 +849,12 @@ window.addEventListener(
         await readCfg();
         load();
         applyCustomCssOptions();
+
+        const { active_options_page } = await chrome.storage.local.get("active_options_page");
+        if (!location.hash.slice(1) && active_options_page && $(active_options_page + "_sec")) {
+            location.hash = active_options_page;
+        }
+
         window.onhashchange();
         /* var advanced_prefs = $("tls_advanced");
         advanced_prefs.onchange = function () {
