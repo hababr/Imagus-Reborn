@@ -115,7 +115,6 @@ var ImprtHandler = function (caption, data_handler, hide_opts) {
     var x,
         importer = $("importer"),
         textArea = importer.querySelector("textarea");
-    processLNG([importer]);
     if (importer.data_handler !== data_handler) {
         importer.data_handler = data_handler;
         textArea.value = "";
@@ -442,7 +441,7 @@ var prefs = function (data, options, ev) {
 function onValueChange (e) {
     if (e.stopPropagation) e.stopPropagation();
     var t = e.target;
-    if (t.id === 'sieve_search') return;
+    if (t.id === 'sieve_search' || t.id === 'options_search') return;
 
     const id = t.id || t.name || t.dataset.id;
     if (!id) return;
@@ -492,7 +491,67 @@ function updateSavedValues() {
     }
 }
 
+function optionsPageSearch() {
+    var input = $("options_search");
+    if (!input) return;
+    var str = input.value;
+    if (!str.trim()) {
+        clearOptionsSearch();
+        return;
+    }
+    try {
+        var regex = new RegExp(str.trim() || ".", "i");
+        input.style.color = "";
+        $("clear_options_search").style.visibility = "visible";
+        $("settings_sec").style.display = $("tools_sec").style.display = $("grants_sec").style.display = "";
+        $("sieve_sec").style.display = $("info_sec").style.display = "none";
+        $("nav_menu").querySelectorAll("a.active").forEach(a => a.classList.remove("active"));
+
+        var rows = document.querySelectorAll("#settings_sec .prow, #tools_sec .prow, #grants_sec .prow, .sub_shortcuts li");
+        for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            var text = (row.textContent || "") + " " +
+                [...row.querySelectorAll("input, textarea, select")].map(inp =>
+                    [
+                        inp.placeholder,
+                        inp.title,
+                        inp.type !== "checkbox" && inp.type !== "radio" && inp.value || ''
+                    ].filter(Boolean).join(" ")
+                ).join(" ");
+            var matched = regex.test(text);
+            row.classList[matched ? "remove" : "add"]("hidden");
+        }
+    } catch (e) {
+        input.style.color = "red";
+    }
+}
+
+function clearOptionsSearch() {
+    var input = $("options_search");
+    $("clear_options_search").style.visibility = "hidden";
+    if (!input) return;
+
+    var hiddenRows =
+        document.querySelectorAll("#settings_sec .prow.hidden, #tools_sec .prow.hidden, #grants_sec .prow.hidden, .sub_shortcuts li.hidden");
+    var wasSearching = !!input.value || !!hiddenRows.length;
+    input.value = "";
+    input.style.color = "";
+    clearTimeout(input.timer);
+
+    if (!wasSearching) return;
+
+    hiddenRows.forEach(row => row.classList.remove("hidden"));
+    var hash = (location.hash.slice(1) || "settings").split("/")[0];
+
+    ["settings", "tools", "sieve", "grants", "info"]
+        .forEach(sec => $(sec + "_sec").style.display = sec === hash ? "" : "none");
+
+    $("nav_menu").querySelectorAll("a").forEach(a => a.classList.remove("active"));
+    $("nav_menu").querySelector("a[href='#" + hash + "']").classList.add("active");
+}
+
 window.onhashchange = function () {
+    clearOptionsSearch();
     var section,
         args = [],
         menu = $("nav_menu"),
@@ -568,7 +627,6 @@ window.onhashchange = function () {
         }
     if (old !== hash && (old = $(old + "_sec"))) old.style.display = "none";
     if (section) {
-        processLNG([section]);
         section.style.display = "";
     }
     if (menu.active) menu.active.classList.remove("active");
@@ -587,7 +645,7 @@ window.addEventListener(
         tmp.textContent = app.name + " v" + app.version;
 
         var menu = $("nav_menu");
-        processLNG(document.querySelectorAll('body > *'));
+        processLNG(document.querySelectorAll('body'));
         if ((tmp = document.querySelectorAll('input[type="color"] + output + input[type="range"], textarea[name="tls_sendToHosts"]'))) {
             var range_onchange = function () {
                 this.parentNode.firstElementChild.style.opacity = this.value;
@@ -603,9 +661,36 @@ window.addEventListener(
         menu.onclick = function (e) {
             if (e.target.hash) {
                 e.preventDefault();
+                clearOptionsSearch();
                 location.hash = e.target.hash;
             }
         };
+
+        $("options_search").onkeydown = function (e) {
+            if (e.code === 'Escape') {
+                if (this.value) {
+                    clearOptionsSearch();
+                } else {
+                    this.blur();
+                }
+            } else if (e.code === 'Enter') {
+                clearTimeout(this.timer);
+                optionsPageSearch();
+            }
+        };
+        $("options_search").oninput = function () {
+            clearTimeout(this.timer);
+            $("clear_options_search").style.visibility = this.value ? "visible" : "hidden";
+            if (!this.value.trim()) {
+                clearOptionsSearch();
+            } else {
+                this.timer = setTimeout(optionsPageSearch, 200);
+            }
+        };
+        $("clear_options_search").addEventListener("click", function () {
+            clearOptionsSearch();
+            $("options_search").focus();
+        });
 
         function keyHandler(e) {
             var key = shortcut.key(e, true)[0];

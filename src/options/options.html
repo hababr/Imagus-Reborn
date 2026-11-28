@@ -18,6 +18,10 @@
 		<a href="#sieve" data-lng="NAV_SIEVE"></a>
 		<a href="#grants" data-lng="NAV_GRANTS"></a>
 		<a href="#info" data-lng="NAV_INFO"></a>
+		<div class="options_search">
+			<input id="options_search" tabindex="1" type="text" class="searchinput" maxlength="255" data-lng="SEARCH" data-lngattr="placeholder">
+			<span id="clear_options_search" class="clear_options_search" title="[Esc]">×</span>
+		</div>
 	</nav>
 
 	<form action="#" method="post" autocomplete="off">
@@ -570,6 +574,7 @@
 		</section>
 
 		<section id="tools_sec" class="" style="display: none;">
+			<h4 data-lng="SHORTCUTS"></h4>
 			<div class="prow left advanced">
 				<span>
 					<input id="hz_scOffInInput" name="hz_scOffInInput" type="checkbox" checked>
@@ -619,29 +624,29 @@
 				<li><label for="keys_copyImg"><input id="keys_copyImg" name="keys_copyImg" value=""> <label data-lng="SC_COPY_IMG"></label></li>
 				<li><b>+</b> / <b>-</b> <span data-lng="SC_ZOOMINOUT"></span></li>
 
-				<li style="list-style-type: none" class="shortcuts">
-					<label><input name="keys_prefs" value="P"> <span data-lng="SC_PREFS"></span></label>
-					<label><input name="keys_flipH" value="Q"> <span data-lng="SC_FLIPV"></span></label>
-					<label><input name="keys_flipV" value="W"> <span data-lng="SC_FLIPH"></span></label>
-					<label><input name="keys_rotL" value="E"> <span data-lng="SC_ROTL"></span></label>
-					<label><input name="keys_rotR" value="R"> <span data-lng="SC_ROTR"></span></label>
-					<label><input name="keys_send" value="S"> <span data-lng="SC_SENDTO"></span></label>
-					<label><input name="keys_mOrig"> <span data-lng="SC_MORIG"></span></label>
-					<label><input name="keys_mFit"> <span data-lng="SC_MFIT"></span></label>
-					<label><input name="keys_mFitBoth"> <span data-lng="SC_MFITBOTH"></span></label>
-					<label><input name="keys_mFitW"> <span data-lng="SC_MFITW"></span></label>
-					<label><input name="keys_mFitH"> <span data-lng="SC_MFITH"></span></label>
-					<label><input name="keys_mZoomLock"> <span data-lng="SC_MZOOMLOCK"></span></label>
-				</li>
+				<div class="shortcuts">
+					<li><label><input name="keys_prefs" value="P"> <span data-lng="SC_PREFS"></span></label></li>
+					<li><label><input name="keys_flipH" value="Q"> <span data-lng="SC_FLIPV"></span></label></li>
+					<li><label><input name="keys_flipV" value="W"> <span data-lng="SC_FLIPH"></span></label></li>
+					<li><label><input name="keys_rotL" value="E"> <span data-lng="SC_ROTL"></span></label></li>
+					<li><label><input name="keys_rotR" value="R"> <span data-lng="SC_ROTR"></span></label></li>
+					<li><label><input name="keys_send" value="S"> <span data-lng="SC_SENDTO"></span></label></li>
+					<li><label><input name="keys_mOrig"> <span data-lng="SC_MORIG"></span></label></li>
+					<li><label><input name="keys_mFit"> <span data-lng="SC_MFIT"></span></label></li>
+					<li><label><input name="keys_mFitBoth"> <span data-lng="SC_MFITBOTH"></span></label></li>
+					<li><label><input name="keys_mFitW"> <span data-lng="SC_MFITW"></span></label></li>
+					<li><label><input name="keys_mFitH"> <span data-lng="SC_MFITH"></span></label></li>
+					<li><label><input name="keys_mZoomLock"> <span data-lng="SC_MZOOMLOCK"></span></label></li>
+				</div>
 
-				<li style="list-style-type: none"><h4>In album</h4></li>
+				<div><h4>In album</h4></div>
 				<li><b>Space</b>, <b>Right</b>, <b>PageDown</b>, <b>Wheel Down</b> Step forward</li>
 				<li><b>Shift + Space</b>, <b>Left</b>, <b>PageUp</b>, <b>Wheel Up</b> Step backward</li>
 				<li><b>Shift + Left/Right, <b>Shift + PageUp/PageDown</b></b> Step 5 items backward/forward</li>
 				<li><b>Home</b>, <b>End</b> Jump to start/end</li>
 				<li><b>Shift + End</b> Jump to number, or search for captions</li>
 
-				<li style="list-style-type: none"><h4>On media (audio/video)</h4></li>
+				<div><h4>On media (audio/video)</h4></div>
 				<li><b>Click the top 2/3</b> Close</li>
 				<li><b>Click the bottom 1/3</b> Play/Pause</li>
 				<li><label for="keys_pause"><input id="keys_pause" name="keys_pause">, <b>Ctrl + Space</b> Play/Pause, <b>hold</b> to increase playback rate</label></li>
@@ -658,7 +663,7 @@
 					<label for="hz_singleArrowTimeJumpInAlbum" data-lng="">Use single <b>Right/Left</b> in albums</label>
 				</li>
 
-				<li style="list-style-type: none"><h4>Full-Zoom mode</h4></li>
+				<div><h4>Full-Zoom mode</h4></div>
 				<li><b>Wheel</b> to Zoom-in/Zoom-out:</li>
 				<ul>
 					<li>Over the image/media</li>
