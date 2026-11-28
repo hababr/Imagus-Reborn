@@ -721,10 +721,12 @@ var sieve_sec,
                     if (name) {
                         const rule = cfg.sieve[name] || {};
                         let matched =
-                            what.test(name) ||
-                            isOneSpaceAdded && what.test(`${name} ${rule.note}`.replace(/\n/g, " ")) ||
-                            isTwoSpaceAdded && what.test([name, rule.to, rule.url, rule.img, rule.link, rule.res, rule.note]
-                                .filter(Boolean).join(" ").replace(/\n/g, " "));
+                            isTwoSpaceAdded ?
+                                what.test([name, rule.to, rule.url, rule.img, rule.link, rule.res, rule.note]
+                                    .filter(Boolean).join(" ").replace(/\n/g, " ")) :
+                            isOneSpaceAdded ?
+                                what.test(`${name} ${rule.note}`.replace(/\n/g, " ")) :
+                                what.test(name);
                         if (invert) matched = !matched;
                         list[i].classList[matched ? "remove" : "add"]("hidden");
                     }
