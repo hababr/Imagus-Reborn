@@ -1,4 +1,11 @@
 /**
+ * Modifications:
+ * 1. Initial player width/height are set to equal window's width/height
+ *    so the best quality is always choosen (simpleSelector())
+ * 2. Fixes for Firefox
+ */
+
+/**
  * @license
  * Video.js 8.23.9 <http://videojs.com/>
  * Copyright 2010-present Video.js contributors
@@ -56862,7 +56869,7 @@
    */
 
   let simpleSelector = function (settings) {
-    const {
+    let {
       main,
       bandwidth: playerBandwidth,
       playerWidth,
@@ -56875,6 +56882,11 @@
     if (!main) {
       return;
     }
+
+    // set equal to window width
+    playerWidth = window.innerWidth * settings.pixelRatio || playerWidth;
+    playerHeight = window.innerHeight * settings.pixelRatio || playerHeight;
+
     const options = {
       bandwidth: playerBandwidth,
       width: playerWidth,
@@ -57036,6 +57048,7 @@
       bandwidth: this.systemBandwidth,
       playerWidth: parseInt(safeGetComputedStyle(this.tech_.el(), 'width'), 10) * pixelRatio,
       playerHeight: parseInt(safeGetComputedStyle(this.tech_.el(), 'height'), 10) * pixelRatio,
+      pixelRatio,
       playerObjectFit: this.usePlayerObjectFit ? safeGetComputedStyle(this.tech_.el(), 'objectFit') : '',
       limitRenditionByPlayerDimensions: this.limitRenditionByPlayerDimensions,
       playlistController: this.playlistController_
@@ -57083,6 +57096,7 @@
       return simpleSelector({
         main: this.playlists.main,
         bandwidth: average,
+        pixelRatio,
         playerWidth: parseInt(safeGetComputedStyle(this.tech_.el(), 'width'), 10) * pixelRatio,
         playerHeight: parseInt(safeGetComputedStyle(this.tech_.el(), 'height'), 10) * pixelRatio,
         playerObjectFit: this.usePlayerObjectFit ? safeGetComputedStyle(this.tech_.el(), 'objectFit') : '',
@@ -68464,7 +68478,7 @@ ${segmentInfoString(segmentInfo)}`); // If there's an init segment associated wi
   Vhs.xhr.offResponse = function (callback) {
     removeOnResponseHook(Vhs.xhr, callback);
   };
-  const Component = videojs.getComponent('Component');
+  const VjsComponent = videojs.getComponent('Component');
   /**
    * The Vhs Handler object, where we orchestrate all of the parts
    * of VHS to interact with video.js
@@ -68476,7 +68490,7 @@ ${segmentInfoString(segmentInfo)}`); // If there's an init segment associated wi
    * @param {Object} options optional and required options
    */
 
-  class VhsHandler extends Component {
+  class VhsHandler extends VjsComponent {
     constructor(source, tech, options) {
       super(tech, options.vhs); // if a tech level `initialBandwidth` option was passed
       // use that over the VHS level `bandwidth` option
