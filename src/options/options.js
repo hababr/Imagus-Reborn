@@ -331,7 +331,19 @@ var load = function () {
                     if (m && m.nodeName === "OUTPUT") fill_output(fld);
                     m = m.previousElementSibling;
                     if (m && m.getAttribute("type") === "color") m.style.opacity = fld.value;
-                    fld.addEventListener("change", fill_output, false);
+                    fld.addEventListener("input", fill_output, false);
+                    fld.addEventListener("wheel", function (e) {
+                        if (e.deltaY < 0) {
+                            e.target.valueAsNumber += 1;
+                        } else {
+                            e.target.valueAsNumber -= 1;
+                        }
+                        e.target.dispatchEvent(new Event('change', { bubbles: true }));
+                        fill_output(e);
+                        e.preventDefault();
+                        e.stopPropagation();
+                    });
+
                 } else if (fld_type === "text" && fld.previousElementSibling && fld.previousElementSibling.getAttribute("type") === "color") {
                     fld.addEventListener("input", color_text_input, false);
                     color_text_input(fld);

@@ -460,6 +460,7 @@ input[type="number"] {
 input[type="range"] {
     height: 24px;
     vertical-align: middle;
+    cursor: ns-resize;
 }
 output {
     display: inline-block;
