@@ -1013,6 +1013,7 @@
                 PVI.VIDEOJS = PVI.VID.parentElement;
                 PVI.VIDEOJS.classList.add("content");
                 PVI.PLAYER = videojs.getPlayer(PVI.VID) || PVI.VIDEOJS.player;
+                PVI.setPlayerSize(400, 300);
                 const qLevels = PVI.PLAYER.qualityLevels();
                 const mqSelector = PVI.PLAYER.maxQualitySelector({
                     autoLabel: "Auto ",
@@ -1031,6 +1032,7 @@
                 }
 
                 PVI.PLAYER.on("loadstart", () => {
+                    PVI.show(true);
                     PVI.PLAYER.muted(false);
                 });
 
@@ -2168,7 +2170,7 @@
                 return;
             }
             if (isVideoUrl(src)) {
-                PVI.show("load");
+                if (!PVI.VIDEOJS) PVI.show("load");
                 PVI.openVideojs(src);
                 return;
             }
@@ -2259,7 +2261,9 @@
             } else {
                 if (PVI.CAP) PVI.CAP.style.display = "none";
                 delete t.IMGS_c_resolved;
-                PVI.show("R_load");
+                if (this !== PVI.PLAYER) {
+                    PVI.show("R_load");
+                }
             }
             console.info(`${cfg.app?.name}: Load error > ${src}`, e);
         },

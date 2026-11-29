@@ -438,6 +438,10 @@ div:hover > #imagus-toolbar:hover {
     cursor: unset;
 }
 
+#imagus-videojs .vjs-error-display .vjs-modal-dialog-content {
+    align-content: center;
+}
+
 .transition-all {
     transition: all .1s !important;
 }
