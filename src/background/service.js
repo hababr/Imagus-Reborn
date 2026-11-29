@@ -2,7 +2,8 @@
 
 var manifest = chrome.runtime.getManifest();
 var cachedSieveRes = [],
-    cachedPrefs = {};
+    cachedPrefs = {},
+    asyncRequest = "";
 
 const platform = navigator.userAgent.includes('Firefox') ? "firefox" : "chrome";
 
@@ -393,6 +394,16 @@ function onMessage(message, sender, sendResponse) {
             fetch(`${chrome.runtime.getURL(message.file)}`)
                 .then(r => r.text())
                 .then(text => sendResponse(text));
+            break;
+
+        case "transform_to_async":
+            try {
+                if (!asyncRequest) throw new Error("Async request code not loaded");
+                let code = transformToAsync(msg.code);
+                sendResponse({ code: asyncRequest + code });
+            } catch (error) {
+                sendResponse({ error: error.message });
+            }
             break;
 
         case "from_frame":
@@ -984,3 +995,8 @@ cfg.get("open_settings", ({ open_settings }) => {
         chrome.runtime.openOptionsPage();
     }
 });
+
+// this will be used as substitution for XMLHttpRequest
+fetch(`${chrome.runtime.getURL("/content/async_request.js")}`)
+    .then(r => r.text())
+    .then(text => asyncRequest = text);

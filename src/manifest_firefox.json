@@ -41,7 +41,11 @@
 	"incognito": "spanning",
 
 	"background": {
-		"scripts": [ "background/service.js" ]
+		"scripts": [
+			"lib/acorn.min.js",
+			"background/async_transform.js",
+			"background/service.js"
+		]
 	},
 
 	"options_ui": {

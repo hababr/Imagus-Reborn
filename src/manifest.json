@@ -29,7 +29,7 @@
 	"incognito": "split",
 
 	"background": {
-		"service_worker": "background/service.js"
+		"service_worker": "background/bg_wrapper.js"
 	},
 
 	"options_ui": {

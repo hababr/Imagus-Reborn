@@ -715,5 +715,8 @@
   },
   "CLEAR": {
     "message": "Clear"
+  },
+  "ASYNC_RULES": {
+    "message": "Force asynchronous requests"
   }
 }

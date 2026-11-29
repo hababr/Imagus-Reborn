@@ -2,6 +2,7 @@
 	"hz": {
 		"deactivate": 1,
 		"debugRules": false,
+		"asyncRules": true,
 		"grantUrlsEnabled": true,
 		"actTrigger": "ctrl",
 		"delay": 300,

@@ -45,6 +45,18 @@
         };
     }
 
+    async function transformToAsync(code) {
+        const m = /\bXMLHttpRequest\b[\s\S]+\.open\([^(),]+,[^(),]+,/.exec(code);
+        if (!cfg.hz.asyncRules || !m) return code;
+
+        const result = await chrome.runtime.sendMessage({ cmd: "transform_to_async", code });
+        if (result?.error) {
+            throw new Error(result.error);
+        }
+
+        return result.code;
+    }
+
     const _ = function (msg) {
         return cfg?.messages?.[msg] || msg;
     };
@@ -3836,7 +3848,7 @@
             else PVI.set(d.src);
         },
 
-        onMessage: function (d) {
+        onMessage: async function (d) {
             if (!d) return;
             if (d.cmd === "resolved") {
                 var trg = PVI.resolving[d.id] || PVI.TRG;
@@ -3846,15 +3858,22 @@
                 if (!d.cache && (d.m === true || d.params.rule.skip_resolve)) {
                     try {
                         if (rule.res === 1 && typeof d.params.rule.req_res === "string") {
-                            rule.res = Function(
-                                "$",
-                                (cfg.hz.debugRules ? "debugger;\n" : "") +
-                                d.params.rule.req_res
-                            );
+                            const AsyncFunction = (async function() {}).constructor;
+                            const debug = cfg.hz.debugRules ? "debugger;\n" : "";
+                            try {
+                                // TODO: this async translation and all related code can be removed when
+                                // XMLHttpRequest is replaced with fetch in all rules
+                                const asyncCode = await transformToAsync(d.params.rule.req_res);
+                                rule.res = AsyncFunction("$", `${debug}${asyncCode}`);
+                            } catch (ex) {
+                                if (cfg.hz.debugRules) PVI.showMsg("❓ " + ex.message);
+                                rule.res = AsyncFunction("$", `${debug}${d.params.rule.req_res}`);
+                            }
                         }
                         PVI.node = trg;
-                        d.m = rule.res.call(PVI, d.params);
+                        d.m = await rule.res.call(PVI, d.params);
                     } catch (ex) {
+                        if (cfg.hz.debugRules) PVI.showMsg("❌ " + ex.message);
                         console.error(cfg.app?.name + ": [rule " + d.params.rule.id + "] " + ex.message);
                         if (!d.return_url && trg === PVI.TRG) PVI.show("R_js");
                         return 1;
