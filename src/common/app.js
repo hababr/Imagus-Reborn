@@ -5,6 +5,7 @@ let cfg;
 window.catchEvent = {};
 const app = {};
 const platform = navigator.userAgent.includes('Firefox') ? "firefox" : "chrome";
+const isExtensionPage = typeof location !== "undefined" && location.protocol.endsWith("-extension:");
 
 function buildNodes(element, nodes) {
     if (!element || !Array.isArray(nodes)) {
@@ -54,45 +55,50 @@ function buildNodes(element, nodes) {
     return element;
 }
 
-// Message event listener
-window.addEventListener(
-    "message",
-    function (event) {
-        if (event.data?.vdfDpshPtdhhd) {
-            event.stopImmediatePropagation();
-            catchEvent?.onmessage?.(event);
-        }
-    },
-    true
-);
-
-// Keydown event listener
-window.addEventListener(
-    "keydown",
-    function (event) {
-        catchEvent?.onkeydown?.(event);
-    },
-    true
-);
-
 // Port handling
 const Port = {
+    port: null,
+    listener: null,
+
+    connect: function () {
+        if (this.port || !chrome.runtime?.connect) return;
+        try {
+            this.port = chrome.runtime.connect({ name: "imagus" });
+            this.port.onDisconnect.addListener(() => {
+                this.port = null;
+                if (this.listener) {
+                    setTimeout(() => {
+                        if (this.listener && !this.port) {
+                            Port.connect();
+                        }
+                    }, 500);
+                }
+            });
+            if (this.listener) {
+                this.port.onMessage.addListener(this.listener);
+            }
+        } catch (e) {
+            this.port = null;
+        }
+    },
+
     listen: function (callback) {
         if (this.listener) {
             chrome.runtime.onMessage?.removeListener(this.listener);
+            this.port?.onMessage?.removeListener(this.listener);
         }
 
         if (typeof callback === "function") {
-            if (platform === "firefox") {
-                this.listener = function (message, sender) {
-                    if (!sender) {
-                        callback(message);
-                    }
-                };
+            this.listener = callback;
+            if (platform === "firefox" && !isExtensionPage) {
+                if (!this.port) {
+                    this.connect();
+                } else {
+                    this.port.onMessage.addListener(this.listener);
+                }
             } else {
-                this.listener = callback;
+                chrome.runtime.onMessage?.addListener(this.listener);
             }
-            chrome.runtime.onMessage?.addListener(this.listener);
         } else {
             this.listener = null;
         }
@@ -106,6 +112,10 @@ const Port = {
         }
     },
 };
+
+if (platform === "firefox" && !isExtensionPage) {
+    Port.connect();
+}
 
 async function readCfg() {
     let resp = await Port.send({ cmd: "cfg_get", keys: ["hz", "keys", "tls", "grants", "grantUrls", "sieve", "sieveUpdateLast", "sieveRepository"] });

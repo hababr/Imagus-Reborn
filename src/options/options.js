@@ -414,7 +414,7 @@ var save = async function () {
     // to avoid conflicts with EXTENSION
     prefs.keys.hz_open = "";
 
-    await Port.send({ cmd: "savePrefs", prefs: prefs });
+    await chrome.runtime.sendMessage({ cmd: "savePrefs", prefs: prefs });
     await readCfg();
     applyCustomCssOptions();
     updateSavedValues();
@@ -423,7 +423,7 @@ var save = async function () {
 var download = function (data, filename, exportAsText) {
     var a = document.createElement("a");
     if (exportAsText || a.download === void 0 || !URL.createObjectURL) {
-        Port.send({ cmd: "open", url: "data:text/plain;charset=utf-8," + encodeURIComponent(data) });
+        chrome.runtime.sendMessage({ cmd: "open", url: "data:text/plain;charset=utf-8," + encodeURIComponent(data) });
         return;
     }
     var blobUrl = URL.createObjectURL(new Blob([data], { type: "text/plain" }));
@@ -440,8 +440,8 @@ var prefs = function (data, options, ev) {
         pref_keys = ["hz", "keys", "tls", "grants", "grantUrls"];
     if (typeof data === "object") {
         if (JSON.stringify(data) === "{}") return false;
-        if ((options || {}).clear) Port.send({ cmd: "cfg_del", keys: Object.keys(data) });
-        Port.send({ cmd: "savePrefs", prefs: data });
+        if ((options || {}).clear) chrome.runtime.sendMessage({ cmd: "cfg_del", keys: Object.keys(data) });
+        chrome.runtime.sendMessage({ cmd: "savePrefs", prefs: data });
         location.reload(true);
         return;
     }
@@ -576,14 +576,13 @@ window.onhashchange = function () {
     section = $(hash + "_sec") || $("settings_sec");
     if (!section.lng_loaded)
         if (hash === "sieve") {
-            Port.listen(function (d) {
-                Port.listen(null);
+            chrome.runtime.sendMessage({ cmd: "cfg_get", keys: ["sieve"] })
+            .then(d => {
                 d = d.data || d;
                 cfg.sieve = d.cfg.sieve;
                 SieveUI.load();
                 $("sieve_search").focus();
             });
-            Port.send({ cmd: "cfg_get", keys: ["sieve"] });
         } else if (hash === "grants")
             section.querySelector(".action_buttons").onclick = function (e) {
                 if (e.target.dataset.action === "show-details") {
@@ -603,8 +602,8 @@ window.onhashchange = function () {
             }; */
             if (args[0]) $(args[0] === "0" ? "app_installed" : "app_updated").style.display = "block";
             // section.querySelector("h3:not([data-lng])").textContent = " v" + app.version;
-            Port.listen(function (response) {
-                Port.listen(null);
+            chrome.runtime.sendMessage({ cmd: "getLocaleList" })
+            .then(response => {
                 var alpha2,
                     td2,
                     locales = [];
@@ -635,7 +634,6 @@ window.onhashchange = function () {
                 }
                 buildNodes($("locales_table"), locales);
             });
-            Port.send({ cmd: "getLocaleList" });
         }
     if (old !== hash && (old = $(old + "_sec"))) old.style.display = "none";
     if (section) {
@@ -801,7 +799,7 @@ window.addEventListener(
                 await save();
                 color_trans(this, "green");
                 e.target.classList.remove("alert");
-                Port.send({ cmd: "deinit_tabs" });
+                chrome.runtime.sendMessage({ cmd: "deinit_tabs" });
             },
             false
         );
@@ -922,7 +920,7 @@ async function checkUserScripts() {
             msg.style.backgroundColor = "#dcfad7";
             return;
         } else {
-            Port.send({ cmd: "loadScripts" });
+            chrome.runtime.sendMessage({ cmd: "loadScripts" });
             showErrorMsg();
         }
     } catch(error) {

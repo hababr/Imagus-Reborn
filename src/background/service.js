@@ -6,6 +6,59 @@ var cachedSieveRes = [],
 
 const platform = navigator.userAgent.includes('Firefox') ? "firefox" : "chrome";
 
+const userScriptPorts = new Map();
+
+function onPortConnect(port) {
+    if (port.name !== "imagus") return;
+    const tabId = port.sender?.tab?.id;
+    const frameId = port.sender?.frameId ?? 0;
+    if (!tabId) return;
+
+    const key = `${tabId}:${frameId}`;
+    userScriptPorts.set(key, port);
+
+    port.onDisconnect.addListener(() => {
+        if (userScriptPorts.get(key) === port) {
+            userScriptPorts.delete(key);
+        }
+    });
+}
+
+chrome.runtime.onUserScriptConnect?.addListener(onPortConnect);
+
+chrome.tabs.onRemoved?.addListener((tabId) => {
+    for (const key of userScriptPorts.keys()) {
+        if (key.startsWith(`${tabId}:`)) {
+            userScriptPorts.delete(key);
+        }
+    }
+});
+
+function sendTabMessage(tabId, message, options) {
+    if (platform === "firefox") {
+        if (typeof options?.frameId === "number") {
+            const port = userScriptPorts.get(`${tabId}:${options.frameId}`);
+            try {
+                port?.postMessage(message);
+            } catch (e) {
+                userScriptPorts.delete(`${tabId}:${options.frameId}`);
+            }
+        } else {
+            for (const [key, port] of userScriptPorts.entries()) {
+                if (key.startsWith(`${tabId}:`)) {
+                    try {
+                        port.postMessage(message);
+                    } catch (e) {
+                        userScriptPorts.delete(key);
+                    }
+                }
+            }
+        }
+    } else {
+        chrome.tabs.sendMessage(tabId, message, options)?.catch?.(() => {});
+    }
+}
+
 const _ = function (msg) {
     try {
         return chrome.i18n.getMessage(msg) || msg;
@@ -342,6 +395,18 @@ function onMessage(message, sender, sendResponse) {
                 .then(text => sendResponse(text));
             break;
 
+        case "from_frame":
+            // send to parent document (top-level frame)
+            msg.frameId = sender.frameId;
+            sendTabMessage(sender.tab.id, msg, { frameId: 0 });
+            break;
+
+        case "to_frame":
+            if (msg.frameId) {
+                sendTabMessage(sender.tab.id, msg, { frameId: msg.frameId });
+            }
+            break;
+
         case "open":
             openUrl(msg, sender);
             break;
@@ -446,7 +511,7 @@ function onMessage(message, sender, sendResponse) {
 async function deinitTabs() {
     const tabs = await chrome.tabs.query({ url: "<all_urls>" });
     for (const tab of tabs) {
-        chrome.tabs.sendMessage(tab.id, { cmd: "reinit" });
+        sendTabMessage(tab.id, { cmd: "reinit" });
     }
 }
 
@@ -573,7 +638,7 @@ function suggestName(item, suggest) {
 
         // request alternative download method
         msg.alterDownload = true;
-        chrome.tabs.sendMessage(msg.tabId, msg);
+        sendTabMessage(msg.tabId, msg);
         delete downloadItems[item.id];
         return;
     }
@@ -700,7 +765,7 @@ function initTab(sender, sendResponse) {
     if (typeof sendResponse === "function") {
         sendResponse(resp);
     } else {
-        chrome.tabs.sendMessage(sender.tab.id, resp);
+        sendTabMessage(sender.tab.id, resp, { frameId: sender.frameId, frameSrc: sender.url });
     }
 }
 
@@ -733,7 +798,7 @@ async function toggleTab(tab) {
     // init/deinit tabs with the same origin
     let tabs = await chrome.tabs.query({ url: new URL(tab.url).origin + "/*" }) || [];
     tabs.forEach(t =>
-        chrome.tabs.sendMessage(t.id,
+        sendTabMessage(t.id,
             {
                 cmd: toAllow ? "enable" : "disable",
                 isIframe: !!t.frameId
@@ -908,7 +973,7 @@ if (chrome.contextMenus) {
         if (info.menuItemId === "open-options") {
             chrome.runtime.openOptionsPage();
         } else if (info.menuItemId === "ignore-element" && tab?.id) {
-            chrome.tabs.sendMessage(tab.id, { cmd: "ignore_element" });
+            sendTabMessage(tab.id, { cmd: "ignore_element" }, { frameId: info.frameId });
         }
     });
 }
