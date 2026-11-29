@@ -56,10 +56,7 @@
 		"hoverCss": "",
 		"scOffInInput": true,
 		"scrollVideoWithCtrl": false,
-		"singleArrowTimeJumpInAlbum": false,
-		"LDRdelay": 300,
-		"LDRbgOpacity": 100,
-		"LDRanimate": true
+		"singleArrowTimeJumpInAlbum": false
 	},
 	"tls": {
 		"advanced": false,

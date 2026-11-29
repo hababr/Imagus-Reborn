@@ -786,7 +786,6 @@
             PVI.LDR.alt = "";
             PVI.LDR.id = "imagus-loader";
             PVI.LDR.draggable = false;
-            PVI.LDR.style.display = "none";
             PVI.LDR.src =
                 "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOng9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWluWU1pbiBub25lIj48Zz48cGF0aCBpZD0icCIgZD0iTTMzIDQyYTEgMSAwIDAgMSA1NS0yMCAzNiAzNiAwIDAgMC01NSAyMCIvPjx1c2UgeDpocmVmPSIjcCIgdHJhbnNmb3JtPSJyb3RhdGUoNzIgNTAgNTApIi8+PHVzZSB4OmhyZWY9IiNwIiB0cmFuc2Zvcm09InJvdGF0ZSgxNDQgNTAgNTApIi8+PHVzZSB4OmhyZWY9IiNwIiB0cmFuc2Zvcm09InJvdGF0ZSgyMTYgNTAgNTApIi8+PHVzZSB4OmhyZWY9IiNwIiB0cmFuc2Zvcm09InJvdGF0ZSgyODggNTAgNTApIi8+PGFuaW1hdGVUcmFuc2Zvcm0gYXR0cmlidXRlTmFtZT0idHJhbnNmb3JtIiB0eXBlPSJyb3RhdGUiIHZhbHVlcz0iMzYwIDUwIDUwOzAgNTAgNTAiIGR1cj0iMS44cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48L2c+PC9zdmc+";
             x =
@@ -839,8 +838,8 @@
             );
 
             let docEl = PVI.ROOT.shadowRoot;
-            docEl.appendChild(PVI.DIV);
             docEl.appendChild(PVI.LDR);
+            docEl.appendChild(PVI.DIV);
             PVI.DBOX = {};
             x = win.getComputedStyle(PVI.DIV);
 
@@ -873,9 +872,6 @@
             }
             PVI.anim = {
                 maxDelay: 0,
-                opacityTransition: function () {
-                    PVI.BOX.style.opacity = PVI.BOX.opacity || "1";
-                },
             };
             y = "transition";
             if (x[y + "Property"]) {
@@ -1832,11 +1828,7 @@
             return ret;
         },
 
-        delayed_loader: function () {
-            if (PVI.TRG && PVI.state < 4) PVI.show(PVI.LDR_msg, true);
-        },
-
-        show: function (msg, delayed) {
+        show: function (msg) {
             if (PVI.iFrame) {
                 chrome.runtime.sendMessage({
                     cmd: "from_frame",
@@ -1848,20 +1840,14 @@
                 });
                 return;
             }
-            if (!delayed && typeof msg === "string") {
-                PVI.DIV.style.display = "none";
+            if (typeof msg === "string") {
+                PVI.DIV.classList.remove("show");
                 PVI.HD_cursor(true);
                 PVI.BOX = PVI.LDR;
-                PVI.LDR.style.backgroundColor =
-                    cfg.hz.LDRbgOpacity < 100 ? PVI.palette[msg].replace(/\(([^)]+)/, "a($1, " + cfg.hz.LDRbgOpacity / 100) : PVI.palette[msg];
-                if (cfg.hz.LDRdelay > 20) {
-                    clearTimeout(PVI.timers.delayed_loader);
-                    if (msg[0] !== "R" && PVI.state !== 3 && !PVI.fullZm) {
-                        PVI.setState(3);
-                        PVI.LDR_msg = msg;
-                        PVI.timers.delayed_loader = setTimeout(PVI.delayed_loader, cfg.hz.LDRdelay);
-                        return;
-                    }
+                PVI.LDR.style.backgroundColor = PVI.palette[msg];
+                if (msg[0] !== "R" && PVI.state !== 3 && !PVI.fullZm) {
+                    PVI.setState(3);
+                    PVI.LDR_msg = msg;
                 }
             }
             var box;
@@ -1874,8 +1860,7 @@
                 }
                 if (msg === true) {
                     PVI.BOX = PVI.DIV;
-                    PVI.LDR.style.display = "none";
-                    if (cfg.hz.LDRanimate) PVI.LDR.style.opacity = "0";
+                    PVI.LDR.classList.remove("show");
                     PVI.CNT.style.display = "block";
                     const el = (PVI.CNT === PVI.IMG ? PVI.VIDEOJS : PVI.IMG);
                     if (el) el.style.display = "none";
@@ -1890,18 +1875,15 @@
                 box = PVI.BOX.style;
                 if (
                     (PVI.state < 3 || PVI.BOX === PVI.LDR) &&
-                    box.display === "none" &&
-                    (((PVI.anim.left || PVI.anim.top) && PVI.BOX === PVI.DIV) || (cfg.hz.LDRanimate && PVI.BOX === PVI.LDR))
+                    !PVI.BOX.classList.contains("show") &&
+                    (((PVI.anim.left || PVI.anim.top) && PVI.BOX === PVI.DIV) || PVI.BOX === PVI.LDR)
                 )
                     PVI.show(null);
-                box.display = "block";
-                if (box.opacity === "0" && ((PVI.BOX === PVI.DIV && PVI.anim.opacity) || (PVI.BOX === PVI.LDR && cfg.hz.LDRanimate)))
-                    if (PVI.state === 2) PVI.anim.opacityTransition();
-                    else setTimeout(PVI.anim.opacityTransition, 0);
+                PVI.BOX.classList.add("show");
                 PVI.setState(PVI.BOX === PVI.LDR ? 3 : 4);
 
                 if (cfg.hz.fzDefault && PVI.state === 4) {
-                    PVI.fzEnable();
+                    win.requestAnimationFrame(PVI.fzEnable);
                 }
                 PVI.DIV.classList.toggle("album", !!PVI.TRG.IMGS_album);
             }
@@ -1930,10 +1912,7 @@
                 if (!PVI.BOX) PVI.BOX = PVI.LDR;
                 if (msg === false) {
                     box = PVI.DIV.style;
-                    box.visibility = "hidden";
                     PVI.resize(PVI.resizeMode || false);
-                    // PVI.m_move();
-                    box.visibility = "visible";
                     PVI.updateCaption();
                 } else PVI.m_move();
                 return;
@@ -2218,7 +2197,7 @@
                             PVI.stack[src] = [svg.naturalWidth, svg.naturalHeight];
                             PVI.IMG.src = src;
                             PVI.assign_src();
-                        } else PVI.show("Rload");
+                        } else PVI.show("R_load");
                         svg = null;
                     }
                 }, 100);
@@ -2453,27 +2432,14 @@
                 if (PVI.state >= 2) PVI.reset();
                 return;
             }
-            var animDIV = PVI.BOX === PVI.DIV && PVI.anim.maxDelay;
-            var animLDR = PVI.BOX === PVI.LDR && cfg.hz.LDRanimate;
-            if ((!animDIV && !animLDR) || PVI.fullZm) {
+            if (PVI.fullZm) {
                 if (!cfg.hz.waitHide) PVI.hideTime = Date.now();
                 PVI.reset();
                 return;
             }
             PVI.setState(2);
-            if (PVI.CAP) {
-                PVI.HLP.textContent = "";
-                PVI.CAP.style.display = "none";
-            }
-            if ((animDIV && PVI.anim.left) || animLDR)
-                PVI.BOX.style.left = (/* cfg.hz.follow ?  */e.clientX || PVI.x/*  : parseInt(PVI.BOX.style.left, 10) + PVI.BOX.offsetWidth / 2 */) + "px";
-            if ((animDIV && PVI.anim.top) || animLDR)
-                PVI.BOX.style.top = (/* cfg.hz.follow ?  */e.clientY || PVI.y/*  : parseInt(PVI.BOX.style.top, 10) + PVI.BOX.offsetHeight / 2 */) + "px";
-            if (animDIV) {
-                if (PVI.anim.width) PVI.DIV.style.width = "0";
-                if (PVI.anim.height) PVI.DIV.style.height = "0";
-            }
-            if ((animDIV && PVI.anim.opacity) || animLDR) PVI.BOX.style.opacity = "0";
+            PVI.LDR.classList.remove("show");
+            PVI.DIV.classList.remove("show");
             PVI.timers.anim_end = setTimeout(PVI.reset, PVI.anim.maxDelay, null, e.relatedTarget);
         },
 
@@ -2483,7 +2449,6 @@
             if (PVI.state > 0) win.removeEventListener("mousemove", PVI.m_move, true);
             PVI.node = null;
             PVI.LDR_msg = null;
-            clearTimeout(PVI.timers.delayed_loader);
             win.removeEventListener("wheel", PVI.onWheel, true);
 
             if (wheelRAF) {
@@ -2494,21 +2459,15 @@
             albumDeltaAccum = 0;
             clearTimeout(albumDeltaTimer);
 
-            PVI.DIV.style.display = PVI.LDR.style.display = "none";
-            PVI.DIV.style.width = PVI.DIV.style.height = "0";
-            PVI.DIV.style.transition = "";
+            PVI.LDR.classList.remove("show");
+            PVI.DIV.classList.remove("show");
             PVI.DIV.classList.remove("video1", "video2", "album");
             if (PVI.CNT === PVI.IMG) PVI.CNT.removeAttribute("src");
             PVI.TBAR.style.display = "";
             PVI.PLAYER?.pause();
+            PVI.PLAYER?.poster("");
             if (PVI.VIDEOJS) PVI.VIDEOJS.IMGS_src = undefined;
             if (PVI.anim.left || PVI.anim.top) PVI.DIV.style.left = PVI.DIV.style.top = "auto";
-            if (PVI.anim.opacity) PVI.DIV.style.opacity = "0";
-            if (cfg.hz.LDRanimate) {
-                PVI.LDR.style.left = "auto";
-                PVI.LDR.style.top = "auto";
-                PVI.LDR.style.opacity = "0";
-            }
             if (PVI.CAP) {
                 PVI.CAP.style.display = "none";
                 PVI.CAP.children[0].style.display = "none";
@@ -2523,7 +2482,7 @@
             PVI.DIV.curdeg = 0;
             PVI.DIV.style.transform = "";
             PVI.DIV.dataset.rotate = "";
-            PVI.DIV.classList.remove("fz");
+            PVI.DIV.classList.remove("fz", "fz1", "fz2");
             PVI.HD_cursor(true);
             if (PVI.fullZm) {
                 PVI.fullZm = false;
@@ -2760,9 +2719,8 @@
                     }
 
                 } else if (key === cfg.keys.hz_fullZm || key === "Enter") {
-                    if (PVI.fullZm)
-                        if (e.shiftKey) PVI.fullZm = PVI.fullZm === 1 ? 2 : 1;
-                        else PVI.reset(true);
+                    if (PVI.fullZm && !e.shiftKey)
+                        PVI.reset(true);
                     else {
                         PVI.fzEnable(e);
                     }
@@ -3011,29 +2969,30 @@
             win.removeEventListener("mouseover", PVI.m_over, true);
             doc.removeEventListener("wheel", PVI.onPageScroll, true);
             doc.documentElement.removeEventListener("mouseleave", PVI.m_leave, false);
-            PVI.fullZm = (cfg.hz.fzMode !== 1) !== !e?.shiftKey ? 1 : 2;
+            if (!PVI.fullZm && !cfg.hz.fzDefault && (e || !PVI.galleryState)) transitionOnce();
+            PVI.fullZm = PVI.fullZm || cfg.hz.fzMode;
+            if (e?.shiftKey) PVI.fullZm = PVI.fullZm === 1 ? 2 : 1;
             PVI.switchToHiResInFZ();
             if (PVI.anim.maxDelay)
                 setTimeout(function () {
                     if (PVI.fullZm) PVI.DIV.style.transition = "all 0s";
                 }, PVI.anim.maxDelay);
-            if (e) transitionOnce();
             if (PVI.state > 2) {
-                PVI.DIV.style.visibility = "hidden";
-
                 if (!mode && cfg.hz.resizeModeType === "memory") {
                     mode = cfg.hz.resizeMode;
                 }
                 PVI.resizeMode = mode || cfg.hz.resizeModeType || RESIZE_MODE.ORIG;
-
-                PVI.resize(PVI.resizeMode || false);
-                PVI.m_move();
-                PVI.DIV.style.visibility = "visible";
+                if (PVI.fullZm !== 2) {
+                    PVI.resize(PVI.resizeMode || false);
+                } else {
+                    PVI.resize(PVI.resizeMode || false, [0, 0]);
+                }
             }
             if (!PVI.iFrame) win.addEventListener("mousemove", PVI.m_move, true);
             win.addEventListener("click", PVI.fzClickAct, true);
             PVI.DIV.addEventListener("click", PVI.fzClickAct, true);
-            PVI.DIV.classList.add("fz");
+            PVI.DIV.classList.remove(`fz${PVI.fullZm === 1 ? 2 : 1}`);
+            PVI.DIV.classList.add("fz", `fz${PVI.fullZm}`);
             if (PVI.frameId) {
                 chrome.runtime.sendMessage({ cmd: "to_frame", frameId: PVI.frameId, fullZm: PVI.fullZm });
             }
@@ -3649,7 +3608,7 @@
                     PVI.timers.preview = setTimeout(PVI.load, cfg.hz.delay);
                 }
             } else if (
-                ((trg?.IMGS_ || trg === PVI.ROOT) && PVI.TBOX &&
+                ((trg?.IMGS_ || trg === PVI.ROOT || PVI.DIV.contains(trg)) && PVI.TBOX &&
                     (PVI.TBOX.Left > e.pageX || PVI.TBOX.Right < e.pageX || PVI.TBOX.Top > e.pageY || PVI.TBOX.Bottom < e.pageY)
                 ) ||
                 (!trg?.IMGS_ && trg !== PVI.ROOT && PVI.TRG !== trg && !PVI.DIV.contains(trg))
