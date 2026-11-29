@@ -2118,7 +2118,8 @@
         },
 
         parseExtensionItem(item) {
-            const m = /<imagus-extension type="videojs" url="(.+)">.*<\/imagus-extension>(.*)/i.exec(item?.[1]);
+            if (typeof item?.[1] !== "string") return;
+            const m = /<imagus-extension type="videojs" url="(.+)">.*<\/imagus-extension>(.*)/i.exec(item[1]);
             if (m) return [m[1], m[2], item[2]];
         },
 
@@ -2290,7 +2291,7 @@
             manual = manual !== undefined;
             if (!manual && PVI.TRG.IMGS_nohistory) return;
             if (PVI.TRG.IMGS_album) {
-                url = PVI.stack[PVI.TRG.IMGS_album];
+                url = PVI.stack[PVI.TRG.IMGS_album] || '';
                 if (!manual && (url.in_history || (url.length > 4 && url[0] === 1))) return;
                 url.in_history = !url.in_history;
             }
