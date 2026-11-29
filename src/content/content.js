@@ -3292,7 +3292,7 @@
                     }
                     x = typeof x === "number" ?
                         Math.max(0.25, Math.min(4, Math.exp(-x * 0.002877))) :
-                        x === "+" ? 4 / 3 : 0.75;
+                        x === "+" ? 1.25 : 1/1.25;
                     s[0] = x * Math.max(16, k[rot ? 1 : 0]);
                     s[1] = x * Math.max(16, k[rot ? 0 : 1]);
                     if (xy_img) {
