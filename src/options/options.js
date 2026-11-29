@@ -733,7 +733,7 @@ window.addEventListener(
             document.forms[0].onchange(e);
         }
         document.forms[0].addEventListener("keydown", keyHandler, false);
-        document.forms[0].addEventListener("mouseup", keyHandler, false);
+        document.forms[0].addEventListener("mousedown", keyHandler, false);
 
         document.forms[0].addEventListener(
             "contextmenu",

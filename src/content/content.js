@@ -490,8 +490,11 @@
             return;
         }
 
-        if (e.button === 1 && PVI.TBAR.contains(e.target)) {
-            // middle click on the toolbar
+        // middle button pressed
+        if (e.button === 1 &&
+                (PVI.TBAR.contains(e.target) || // on the toolbar
+                PVI.state === 4 && Object.values(cfg.keys).some(k => k === "M1")) // visible and M1 key is assigned
+        ) {
             e.preventDefault();
             return;
         }
