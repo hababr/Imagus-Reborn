@@ -189,25 +189,32 @@
     z-index: 20 !important;
 }
 
-#imagus-message {
+#imagus-message-area {
     position: fixed;
     pointer-events: none;
-    opacity: 0;
-    transition: opacity .3s;
     bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
+    max-width: 50%;
+    z-index: 2147483647;
+}
+
+@keyframes message {
+    0% { opacity: 0; margin-top: -40px; }
+    5% { opacity: 1; margin-top: 4px; }
+    90% { opacity: 1; margin-top: 4px; }
+    100% { opacity: 0; margin-top: 4px;}
+}
+.imagus-message {
+    font: 16px "Trebuchet MS", sans-serif;
     padding: 10px 10px;
     background: rgba(0, 0, 0, 0.6);
     color: #fff;
     border-radius: 4px;
-    max-width: 50%;
-    font-size: 16px;
-    z-index: 20;
-}
-#imagus-message.visible {
-    opacity: 1;
-    transition: opacity .1s;
+    animation: message 2s ease-in forwards;
+    height: 40px;
+    margin: 0;
+    box-sizing: border-box;
 }
 
 #imagus-preview {

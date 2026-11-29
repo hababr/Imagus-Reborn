@@ -934,19 +934,23 @@
             PVI.TBAR.addEventListener("mousedown", PVI.tbarClick);
 
             // append message container
-            PVI.MSG.id = "imagus-message";
-            PVI.DIV.appendChild(PVI.MSG);
+            PVI.MSG.id = "imagus-message-area";
+            docEl.appendChild(PVI.MSG);
 
             PVI.reset();
         },
 
         showMsg: function(text) {
-            clearTimeout(PVI.timers.message);
-            PVI.MSG.textContent = text;
-            PVI.MSG.classList.add("visible");
-            PVI.timers.message = setTimeout(() => {
-                PVI.MSG.classList.remove("visible");
-            }, 2000);
+            if (PVI.iFrame) {
+                chrome.runtime.sendMessage({ cmd: "from_frame", message: text });
+                return;
+            }
+            if (!PVI.MSG) return;
+            const msg = doc.createElement("p");
+            msg.classList.add("imagus-message");
+            msg.textContent = text;
+            PVI.MSG.appendChild(msg);
+            setTimeout(() => msg.remove(), 10_000);
         },
 
         openVideojs: async function(src) {
