@@ -715,5 +715,8 @@
   },
   "SC_COPY_IMG": {
     "message": "görüntüyü veya video çerçevesini panoya kopyala"
+  },
+  "ASYNC_RULES": {
+    "message": "Eşzamansız istekleri zorla"
   }
 }

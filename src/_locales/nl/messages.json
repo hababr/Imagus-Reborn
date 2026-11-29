@@ -715,5 +715,8 @@
   },
   "SC_COPY_IMG": {
     "message": "kopieer afbeelding of videoframe naar klembord"
+  },
+  "ASYNC_RULES": {
+    "message": "Forceer asynchrone verzoeken"
   }
 }

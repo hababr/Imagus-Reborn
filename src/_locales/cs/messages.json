@@ -715,5 +715,8 @@
   },
   "SC_COPY_IMG": {
     "message": "zkopírujte snímek nebo snímek videa do schránky"
+  },
+  "ASYNC_RULES": {
+    "message": "Vynutit asynchronní požadavky"
   }
 }

@@ -715,5 +715,8 @@
   },
   "SC_COPY_IMG": {
     "message": "copiar imagem ou quadro de vídeo para a área de transferência"
+  },
+  "ASYNC_RULES": {
+    "message": "Forçar solicitações assíncronas"
   }
 }

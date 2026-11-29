@@ -715,5 +715,8 @@
   },
   "SC_COPY_IMG": {
     "message": "másolja a képet vagy a videókockát a vágólapra"
+  },
+  "ASYNC_RULES": {
+    "message": "Aszinkron kérések kényszerítése"
   }
 }

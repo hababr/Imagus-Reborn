@@ -715,5 +715,8 @@
   },
   "SC_COPY_IMG": {
     "message": "将图像或视频帧复制到剪贴板"
+  },
+  "ASYNC_RULES": {
+    "message": "强制异步请求"
   }
 }

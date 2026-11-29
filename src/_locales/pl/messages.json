@@ -715,5 +715,8 @@
   },
   "SC_COPY_IMG": {
     "message": "skopiuj obraz lub klatkę wideo do schowka"
+  },
+  "ASYNC_RULES": {
+    "message": "Wymuś żądania asynchroniczne"
   }
 }

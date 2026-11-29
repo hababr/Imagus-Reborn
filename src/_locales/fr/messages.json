@@ -715,5 +715,8 @@
   },
   "SC_COPY_IMG": {
     "message": "copier une image ou une image vidéo dans le presse-papiers"
+  },
+  "ASYNC_RULES": {
+    "message": "Forcer les requêtes asynchrones"
   }
 }

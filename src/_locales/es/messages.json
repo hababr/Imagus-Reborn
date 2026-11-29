@@ -715,5 +715,8 @@
   },
   "SC_COPY_IMG": {
     "message": "copiar fotograma de imagen o vídeo al portapapeles"
+  },
+  "ASYNC_RULES": {
+    "message": "Forzar solicitudes asincrónicas"
   }
 }

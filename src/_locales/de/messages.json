@@ -715,5 +715,8 @@
   },
   "SC_COPY_IMG": {
     "message": "Bild oder Videobild in die Zwischenablage kopieren"
+  },
+  "ASYNC_RULES": {
+    "message": "Erzwingen Sie asynchrone Anfragen"
   }
 }
