@@ -654,8 +654,9 @@
 
         } else {
             const album = PVI.stack[PVI.TRG.IMGS_album] || [];
-            const filename = album[album[0]]?.[3] || PVI.TRG.IMGS_filename ||
-                PVI.CNT.filename || PVI.VID.filename || PVI.IMG.filename;
+            const filename = album.length ?
+                album[album[0]]?.[3] :
+                PVI.TRG.IMGS_filename || PVI.CNT.filename || PVI.VID.filename || PVI.IMG.filename;
 
             const topDomain = /^.*?((?:[^./]*\.)?(?:[^./]{2,3}\.)?[^./?#]+)($|\?|\/|#).*/;
             const urlPrefix = /^(https?:\/\/)?(www\.)?/;
@@ -3842,6 +3843,11 @@
                         }
                         PVI.node = trg;
                         d.m = await rule.res.call(PVI, d.params);
+
+                        if (PVI.CNT.filename && PVI.TRG) {
+                            PVI.TRG.IMGS_filename = PVI.CNT.filename;
+                        }
+
                     } catch (ex) {
                         if (cfg.hz.debugRules) PVI.showMsg("❌ " + ex.message);
                         console.error(cfg.app?.name + ": [rule " + d.params.rule.id + "] " + ex.message);
