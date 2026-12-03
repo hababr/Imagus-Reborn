@@ -36,7 +36,7 @@ chrome.tabs.onRemoved?.addListener((tabId) => {
 });
 
 function sendTabMessage(tabId, message, options) {
-    if (platform === "firefox") {
+    if (platform === "firefox" || userScriptPorts.size) {
         if (typeof options?.frameId === "number") {
             const port = userScriptPorts.get(`${tabId}:${options.frameId}`);
             try {
@@ -701,20 +701,13 @@ async function registerContentScripts() {
         await chrome.userScripts.unregister();
         await chrome.userScripts.register([
             {
-                id: "app.js",
-                allFrames: true,
-                matches: ["<all_urls>"],
-                world: "USER_SCRIPT",
-                runAt: "document_start",
-                js: [{ file: "common/app.js" }],
-            },
-            {
                 id: "content.js",
                 allFrames: true,
                 matches: ["<all_urls>"],
                 runAt: "document_idle",
                 world: "USER_SCRIPT",
-                js: [{ file: "content/content.js" }],
+                // Search wraps each registered entry in a separate lexical scope.
+                js: [{ file: "common/app.js" }, { file: "content/content.js" }],
             },
         ]);
     } catch(error) {
@@ -928,9 +921,7 @@ chrome.action.onClicked.addListener(toggleTab);
 // update badge on tab update
 chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
     if (changeInfo.url) {
-        chrome.tabs
-            .sendMessage(tabId, { cmd: grantsIsBlocked(changeInfo.url) ? "disable" : "enable" })
-            .catch(() => {});
+        sendTabMessage(tabId, { cmd: grantsIsBlocked(changeInfo.url) ? "disable" : "enable" });
     }
 
     if (!tab.active) return;
