@@ -694,7 +694,16 @@ function keepAlive() {
 }
 
 let optionsOpened = false;
-async function registerContentScripts() {
+let registering = null;
+function registerContentScripts() {
+    // overlapping unregister/register calls fail with a duplicate script ID
+    registering ??= doRegisterContentScripts().finally(() => {
+        registering = null;
+    });
+    return registering;
+}
+
+async function doRegisterContentScripts() {
     try {
         await chrome.userScripts.configureWorld({ csp: "script-src 'self' 'unsafe-eval'", messaging: true });
 
@@ -719,7 +728,7 @@ async function registerContentScripts() {
             },
         ]);
     } catch(error) {
-        if (error?.message?.includes("is already registered")) {
+        if (/is already registered|Duplicate script ID/.test(error?.message)) {
             return;
         }
         console.error("Failed to register user scripts:", error);
