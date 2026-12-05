@@ -3458,8 +3458,8 @@
             PVI.create();
             if (!PVI.HVR) return;
             clearTimeout(PVI.timers.hvr_hide);
-            if (!visible){
-                if (PVI.HVR?.style.opacity !== "0" && (!target || target === PVI.TRG || PVI.ROOT.contains(target))) {
+            if (!visible) {
+                if (PVI.HVR?.style.opacity !== "0" && (!target || !PVI.TRG || target === PVI.TRG || PVI.ROOT.contains(target))) {
                     PVI.timers.hvr_hide = setTimeout(() => PVI.HVR.style.opacity = "0", 0);
                 }
                 win.removeEventListener("scrollend", PVI.updateHVR, { passive: true });
