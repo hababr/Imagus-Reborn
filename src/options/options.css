@@ -287,7 +287,7 @@ nav > .active {
 .prow > span:not(.clean) {
     box-sizing: border-box;
     display: inline-block;
-    line-height: 18px;
+    line-height: 30px;
     flex-shrink: 0;
 }
 .prow.left {
@@ -370,6 +370,9 @@ textarea:not(.ace_text-input) {
 }
 .prow textarea {
     font-family: monospace;
+}
+.prow > label + textarea {
+  margin: -4px 2px 6px 0;
 }
 textarea:disabled {
     color: #999;
@@ -727,7 +730,7 @@ textarea.expand {
     transition: min-height .2s;
 }
 textarea.expanded {
-    min-height: 50vh;
+    height: 50vh;
 }
 #sieve_container > div pre {
     font-size: 14px;
