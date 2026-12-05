@@ -159,6 +159,7 @@ async function updateSieve(local, updateState) {
         if (!local) {
             await cfg.set({ sieveUpdateLast: Date.now() });
         }
+        deinitTabs();
         console.info(manifest.name + ": Sieve updated from " + (local ? "local" : "remote") + " repository.");
         return { updated_sieve: newSieve };
 
