@@ -3267,6 +3267,7 @@
                     x = RESIZE_MODE.FITH;
                 }
             }
+            let incrementalZoom;
             switch (typeof x === "number" ? "num" : x) {
                 case RESIZE_MODE.FITW:
                     s[1] *= winWI / s[0];
@@ -3281,6 +3282,7 @@
                 case "+":
                 case "-":
                 case "num": {
+                    incrementalZoom = true;
                     let k = [parseInt(PVI.DIV.style.width, 10), 0];
                     k[1] = (k[0] * s[rot ? 0 : 1]) / s[rot ? 1 : 0];
                     if (xy_img) {
@@ -3319,7 +3321,7 @@
             }
             if (!xy_img) xy_img = [true, null];
             xy_img.push(Math.floor(s[rot ? 1 : 0]), Math.ceil(s[rot ? 0 : 1]));
-            PVI.m_move(xy_img);
+            PVI.m_move(xy_img, incrementalZoom);
         },
 
         m_leave: function (e) {
@@ -3534,7 +3536,7 @@
             PVI.set(src);
         },
 
-        m_move: function (e) {
+        m_move: function (e, incrementalZoom) {
             if (e && PVI.x === e.clientX && PVI.y === e.clientY || doc.fullscreenElement || PVI.state < 0) return;
             rotate(0);
             let trg = e?.target;
@@ -3603,6 +3605,16 @@
                 if (e[2] !== undefined) {
                     w = Math.floor(e[2]);
                     h = Math.ceil(e[3]);
+                    if (PVI.fullZm === 2 && !incrementalZoom && x !== null) {
+                        const { wpb, hpb, ml, mt } = PVI.DBOX;
+                        const boxWidth = w + wpb;
+                        const boxHeight = h + hpb;
+                        const shift = rot ? (boxHeight - boxWidth) / 2 : 0;
+                        const fit = (position, space) =>
+                            Math.max(Math.min(position, Math.max(0, space)), Math.min(0, space));
+                        x = fit(x + ml - shift, winW - (rot ? boxHeight : boxWidth)) + shift - ml;
+                        y = fit(y + mt + shift, winH - (rot ? boxWidth : boxHeight)) - shift - mt;
+                    }
                     PVI.BOX.style.width = w + "px";
                     PVI.BOX.style.height = h + "px";
                     PVI.updateCaption(null, w, h);
