@@ -32,6 +32,13 @@
 		"service_worker": "background/bg_wrapper.js"
 	},
 
+	"content_scripts": [
+		{
+			"matches": ["<all_urls>"],
+			"css": ["content/content.css"]
+		}
+	],
+
 	"options_ui": {
 		"page": "options/options.html",
 		"open_in_tab": true

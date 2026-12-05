@@ -462,6 +462,7 @@
             if (PVI.isVideo() && e.target?.closest(".vjs-control-bar")) return;
 
             if (PVI.fullZm) {
+                if (e.fromIframe) return;
                 if (e.ctrlKey || PVI.CAP.contains(e.target) || PVI.fullZm === 2) {
                     mdownstart = true;
                     pdsp(e);
@@ -713,8 +714,8 @@
         setState: function (state, force) {
             if (PVI.state !== -1 || force) {
                 PVI.state = state;
-                if (PVI.frameId !== undefined) {
-                    chrome.runtime.sendMessage({ cmd: "to_frame", frameId: PVI.frameId, state: PVI.state });
+                if (!PVI.iFrame) {
+                    chrome.runtime.sendMessage({ cmd: "to_frame", state: PVI.state, fullZm: PVI.fullZm });
                 }
             }
         },
@@ -940,7 +941,7 @@
             PVI.MSG.id = "imagus-message-area";
             docEl.appendChild(PVI.MSG);
 
-            PVI.reset();
+            if (!PVI.iFrame) PVI.reset();
         },
 
         showMsg: function(text) {
@@ -2495,6 +2496,7 @@
             PVI.DIV.style.transform = "";
             PVI.DIV.dataset.rotate = "";
             PVI.DIV.classList.remove("fz", "fz1", "fz2");
+            doc.documentElement.classList.remove("imagus-fz");
             PVI.HD_cursor(true);
             if (PVI.fullZm) {
                 PVI.fullZm = false;
@@ -2514,10 +2516,8 @@
             PVI.gallery(0);
             PVI.setState(1);
 
-            // send reset event to the latest iframe we communicated with
-            if (PVI.frameId !== undefined) {
-                chrome.runtime.sendMessage({ cmd: "to_frame", frameId: PVI.frameId, reset: true });
-                PVI.frameId = undefined;
+            if (!PVI.iFrame) {
+                chrome.runtime.sendMessage({ cmd: "to_frame", reset: true });
             }
         },
 
@@ -2984,6 +2984,7 @@
             if (!PVI.fullZm && !cfg.hz.fzDefault && (e || !PVI.galleryState)) transitionOnce();
             PVI.fullZm = PVI.fullZm || cfg.hz.fzMode;
             if (e?.shiftKey) PVI.fullZm = PVI.fullZm === 1 ? 2 : 1;
+            if (PVI.iFrame) return;
             PVI.switchToHiResInFZ();
             if (PVI.anim.maxDelay)
                 setTimeout(function () {
@@ -3005,8 +3006,9 @@
             PVI.DIV.addEventListener("click", PVI.fzClickAct, true);
             PVI.DIV.classList.remove(`fz${PVI.fullZm === 1 ? 2 : 1}`);
             PVI.DIV.classList.add("fz", `fz${PVI.fullZm}`);
-            if (PVI.frameId) {
-                chrome.runtime.sendMessage({ cmd: "to_frame", frameId: PVI.frameId, fullZm: PVI.fullZm });
+            doc.documentElement.classList.add("imagus-fz");
+            if (!PVI.iFrame) {
+                chrome.runtime.sendMessage({ cmd: "to_frame", fullZm: PVI.fullZm });
             }
         },
 
@@ -3321,7 +3323,7 @@
         },
 
         m_leave: function (e) {
-            if (!PVI.fireHide || e.relatedTarget) return;
+            if (!PVI.fireHide || e.relatedTarget || PVI.iFrame) return;
             if (PVI.x === e.clientX && PVI.y === e.clientY) return;
             PVI.m_over({ relatedTarget: PVI.TRG, clientX: e.clientX, clientY: e.clientY });
         },
@@ -3745,10 +3747,10 @@
 
         // handle messages from iframes
         onIframeMessage: function (d) {
-            PVI.frameId = PVI.frameId || d.frameId;
             if (d.event) {
                 const event = {
                     ...d.event,
+                    fromIframe: true,
                     preventDefault: () => {},
                     stopPropagation: () => {},
                     stopImmediatePropagation: () => {},
@@ -3771,7 +3773,6 @@
             if (PVI.fullZm) return;
 
             if (d.reset) {
-            PVI.frameId = undefined;
                 PVI.reset();
                 return;
             }
@@ -4003,18 +4004,20 @@
             } else if (d.cmd === "download_failed") {
                 PVI.showMsg(_("DOWNLOAD_FAILED"));
 
+            } else if (d.cmd === "new_frame") {
+                chrome.runtime.sendMessage({ cmd: "to_frame", frameId: d.frameId, state: PVI.state, fullZm: PVI.fullZm });
+
             } else if (d.cmd === "from_frame") {
                 PVI.onIframeMessage?.(d);
 
             } else if (d.cmd === "to_frame") {
                 if (!PVI.iFrame) return;
-                if (d.state !== undefined) {
-                    PVI.setState(d.state, true);
-                } else if (d.reset) {
+                if (d.reset) {
                     PVI.reset(undefined, undefined, false);
-                } else if (d.fullZm) {
-                    PVI.fzEnable();
+                    return;
                 }
+                if (d.state !== undefined) PVI.setState(d.state, true);
+                if (d.fullZm) PVI.fzEnable();
             }
         },
 

@@ -414,9 +414,7 @@ function onMessage(message, sender, sendResponse) {
             break;
 
         case "to_frame":
-            if (msg.frameId) {
-                sendTabMessage(sender.tab.id, msg, { frameId: msg.frameId });
-            }
+            sendTabMessage(sender.tab.id, msg, { frameId: msg.frameId });
             break;
 
         case "open":
@@ -778,7 +776,15 @@ function initTab(sender, sendResponse) {
     if (typeof sendResponse === "function") {
         sendResponse(resp);
     } else {
-        sendTabMessage(sender.tab.id, resp, { frameId: sender.frameId, frameSrc: sender.url });
+        sendTabMessage(sender.tab.id, resp, { frameId: sender.frameId });
+    }
+
+    if (sender.frameId) {
+        sendTabMessage(
+            sender.tab.id,
+            { cmd: "new_frame", frameId: sender.frameId }, // message to the parent frame
+            { frameId: 0 } // target the top-level frame (parent)
+        );
     }
 }
 
