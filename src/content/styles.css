@@ -199,6 +199,10 @@
     z-index: 2147483647;
 }
 
+#imagus-popup.no-messages ~ #imagus-message-area {
+    display: none;
+}
+
 @keyframes message {
     0% { opacity: 0; margin-top: -40px; }
     5% { opacity: 1; margin-top: 4px; }
@@ -451,4 +455,11 @@ div:hover > #imagus-toolbar:hover {
 
 .transition-all {
     transition: all .1s !important;
+}
+
+#imagus-popup.no-animations,
+#imagus-popup.no-animations ~ *,
+#imagus-popup.no-animations * {
+    animation: none !important;
+    transition: none !important;
 }

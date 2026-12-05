@@ -718,5 +718,11 @@
   },
   "ASYNC_RULES": {
     "message": "Force asynchronous requests"
+  },
+  "HZ_DISPLAYMESSAGES": {
+    "message": "Display messages"
+  },
+  "HZ_USEANIMATIONS": {
+    "message": "Use animations"
   }
 }

@@ -771,6 +771,8 @@
             await injectCss("", cfg.hz.customCss);
 
             PVI.DIV.id = "imagus-popup";
+            if (!cfg.hz.displayMessages) PVI.DIV.classList.add("no-messages");
+            if (!cfg.hz.useAnimations) PVI.DIV.classList.add("no-animations");
             PVI.DIV.IMGS_ = PVI.DIV.IMGS_c = PVI.LDR.IMGS_ = PVI.LDR.IMGS_c = PVI.VID.IMGS_ = PVI.VID.IMGS_c = PVI.IMG.IMGS_ = PVI.IMG.IMGS_c = true;
             PVI.DIV.curdeg = 0;
             PVI.LDR.wh = [35, 35];
