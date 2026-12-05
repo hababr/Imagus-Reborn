@@ -1,6 +1,7 @@
 "use strict";
 
-let cfg;
+// Function-compiled sieve rules resolve these bindings in the isolated global scope.
+var cfg;
 
 window.catchEvent = {};
 const app = {};
@@ -55,8 +56,10 @@ function buildNodes(element, nodes) {
     return element;
 }
 
+const useUserScriptPort = !isExtensionPage && (platform === "firefox" || !chrome.runtime.onMessage);
+
 // Port handling
-const Port = {
+var Port = {
     port: null,
     listener: null,
 
@@ -90,7 +93,7 @@ const Port = {
 
         if (typeof callback === "function") {
             this.listener = callback;
-            if (platform === "firefox" && !isExtensionPage) {
+            if (useUserScriptPort) {
                 if (!this.port) {
                     this.connect();
                 } else {
@@ -113,7 +116,7 @@ const Port = {
     },
 };
 
-if (platform === "firefox" && !isExtensionPage) {
+if (useUserScriptPort) {
     Port.connect();
 }
 
