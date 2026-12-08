@@ -718,5 +718,65 @@
   },
   "ASYNC_RULES": {
     "message": "Force asynchronous requests"
+  },
+  "SIV_TITLE_VIDEO": {
+    "message": "Video on title hover"
+  },
+  "SIV_COVER_VIDEO": {
+    "message": "Video on cover hover"
+  },
+  "SIV_HOVER_HELP": {
+    "message": "These switches control where this sieve runs, including image results from mixed image/video sieves."
+  },
+  "SIV_COVER_HEADING": {
+    "message": "High-resolution cover fallback"
+  },
+  "SIV_COVER_HELP": {
+    "message": "Supplemental sieves apply only to cover hovers matching this sieve, when Video on cover hover is off. Leave empty to try other image sieves; supported X.COM sieves also use posters present in the post."
+  },
+  "SIV_COVER_LABEL": {
+    "message": "Supplemental cover sieves (Imagus JSON)"
+  },
+  "SIV_COVER_PLACEHOLDER": {
+    "message": "Paste a complete sieve, e.g. {\"Name\": {\"img\": \"matching expression\", \"to\": \"high-resolution image URL\"}}"
+  },
+  "SIV_COVER_VALIDATE": {
+    "message": "Check format"
+  },
+  "SIV_COVER_EMPTY": {
+    "message": "Empty"
+  },
+  "SIV_COVER_VIDEO_FIRST": {
+    "message": "Saved input · video takes priority"
+  },
+  "SIV_COVER_ENABLED": {
+    "message": "Enabled"
+  },
+  "SIV_COVER_VALID": {
+    "message": "Valid supplemental sieves: {count}."
+  },
+  "SIV_COVER_NONE": {
+    "message": "Empty; other image sieves and supported poster fallbacks will be tried."
+  },
+  "SIV_COVER_ERROR": {
+    "message": "Cover sieves: "
+  },
+  "SIV_COVER_OBJECT": {
+    "message": "Paste a sieve object or a JSON object containing named sieves."
+  },
+  "SIV_COVER_RULE_OBJECT": {
+    "message": "{name}: the sieve must be an object."
+  },
+  "SIV_COVER_TEXT": {
+    "message": "{name}: {key} must be text."
+  },
+  "SIV_COVER_FLAG": {
+    "message": "{name}: {key} must be a number or boolean."
+  },
+  "SIV_COVER_MATCH": {
+    "message": "{name}: a Link or Img matching expression is required."
+  },
+  "SIV_COVER_RESULT": {
+    "message": "{name}: Res or To is required to extract a cover URL."
   }
 }

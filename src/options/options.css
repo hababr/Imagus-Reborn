@@ -929,3 +929,30 @@ section.warning {
 #sieve_container.moving .move-target {
   display: block;
 }
+/* Per-rule hover controls share the title row and wrap on narrow windows. */
+#sieve_container > .opened > span { margin-right: 470px; text-align: left; }
+#sieve_container > .opened > .hover_controls {
+    display: flex; position: absolute; top: 6px; right: 205px; gap: 10px;
+    font: 12px/22px Arial, "Microsoft YaHei", sans-serif;
+}
+#sieve_container .hover_toggle { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+#sieve_container .hover_toggle input[type=checkbox] {
+    display: inline-block; appearance: auto; position: static; opacity: 1;
+    width: 15px; height: 15px; margin: 0; accent-color: #327b67; cursor: pointer;
+}
+#sieve_container .cover_details { clear: both; margin: 12px 0 2px; padding: 0 12px 10px; border: 1px solid #cdded7; border-radius: 6px; background: #f5faf7; }
+#sieve_container .cover_details:not([open]) { padding-bottom: 0; }
+#sieve_container .cover_details summary { padding: 10px 0; font-weight: bold; cursor: pointer; color: #245f50; }
+#sieve_container .cover_badge { margin-left: 12px; font-size: 11px; font-weight: normal; color: #5b7269; }
+#sieve_container .cover_help { margin: 0 0 10px; line-height: 1.7; color: #59625e; }
+#sieve_container .cover_label { display: block; margin-bottom: 6px; }
+#sieve_container .cover_details textarea { display: block; box-sizing: border-box; width: 100%; min-height: 155px; resize: vertical; padding: 10px; background: white; border: 1px solid #c3d1c9; border-radius: 4px; font: 13px/1.6 Consolas, monospace; }
+#sieve_container .cover_details textarea:focus { outline: 2px solid #82bda6; outline-offset: 1px; }
+#sieve_container .cover_tools { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+#sieve_container .cover_validate { padding: 5px 12px; border: 1px solid #b7c9bf; border-radius: 4px; cursor: pointer; background: white; }
+#sieve_container .cover_feedback { color: #356e55; }
+#sieve_container .cover_feedback.error { color: #b02e32; }
+@media (max-width: 850px) {
+    #sieve_container > .opened > span { margin-right: 195px; margin-bottom: 42px; }
+    #sieve_container > .opened > .hover_controls { top: 38px; left: 8px; right: auto; }
+}

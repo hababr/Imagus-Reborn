@@ -28,6 +28,7 @@ module.exports = {
         "app": true,
         "readCfg": true,
         "SieveUI": true,
+        "HoverRules": true,
         "_": true,
         "ace": true,
         "onValueChange": true,

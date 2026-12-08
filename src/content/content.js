@@ -741,6 +741,7 @@
         convertSieveRegexes: function () {
             let s = cfg.sieve,
                 i;
+            cfg._hasHoverControls = Array.isArray(s) && s.some(rule => rule.titleVideo === false || rule.coverVideo === false || rule._coverScope);
             if (!Array.isArray(s) || !(i = s.length) || typeof (s[0].link || s[0].img) !== "string") return;
             while (i--) {
                 if (s[i].link) s[i].link = RegExp(s[i].link, s[i].ci && s[i].ci & 1 ? "i" : "");
@@ -1310,6 +1311,7 @@
         },
 
         resetNode: function (node, keepAlbum) {
+            if (!keepAlbum) delete node.IMGS_hoverContext;
             delete node.IMGS_c;
             delete node.IMGS_c_resolved;
             delete node.IMGS_thumb;
@@ -1526,12 +1528,17 @@
         },
 
         find: function (trg, x, y, srcOnly) {
+            const hoverContext = HoverRules.context(trg, x, y, win);
+            if (trg.nodeType === 1 && !srcOnly) trg.IMGS_hoverContext = hoverContext;
             var i = 0,
                 n = trg,
                 ret = false,
                 URL,
                 rule,
-                imgs,
+                // A virtual target is a rule-to-rule URL resolution, not a
+                // fresh hover. Reusing the thumbnail here loops useimg rules
+                // (X.COM Img -> To -> Link) back into the same Img branch.
+                imgs = trg.nodeType === 1 && hoverContext.cover ? hoverContext.media : null,
                 use_img,
                 tmp_el,
                 attrModNode;
@@ -1560,7 +1567,8 @@
                                     trgRect.top - 10 <= elRect.top &&
                                     trgRect.bottom + 10 >= elRect.bottom
                                 )
-                                    imgs = PVI.getImages(tmp_el[i], true);
+                                    imgs = tmp_el[i].localName === "video" && hoverContext.media.imgSRC_o
+                                        ? hoverContext.media : PVI.getImages(tmp_el[i], true);
                             }
                             if (PVI.TRG) PVI.TRG.IMGS_MEDIA = tmp_el[i];
                             break;
@@ -1579,6 +1587,7 @@
                 URL = n.href.replace(PVI.rgxHTTPs, "");
                 if (imgs && (URL === imgs.imgSRC || URL === imgs.imgBG)) break;
                 for (i = 0; (rule = cfg.sieve[i]); ++i) {
+                    if (!HoverRules.allowed(rule, hoverContext)) continue;
                     if (!(rule.link && rule.link.test(URL))) {
                         if (!rule.img) continue;
                         tmp_el = rule.img.test(URL);
@@ -1642,7 +1651,7 @@
                 break;
             } while (++i < 5 && (n = n.parentNode));
             if (!ret && ret !== null) {
-                imgs = PVI.getImages(trg) || imgs;
+                imgs = imgs || PVI.getImages(trg);
                 if (imgs && (imgs.imgSRC || imgs.imgBG)) {
                     if (typeof use_img === "object") {
                         i = use_img[0];
@@ -1652,6 +1661,7 @@
                         use_img = [];
                     }
                     for (; (rule = cfg.sieve[i]); ++i) {
+                        if (!HoverRules.allowed(rule, hoverContext)) continue;
                         let mImg = "";
                         if (
                             use_img[0] ||
@@ -3324,6 +3334,27 @@
             PVI.m_over({ relatedTarget: PVI.TRG, clientX: e.clientX, clientY: e.clientY });
         },
 
+        onHoverAreaMove: function (e) {
+            if (!cfg?._hasHoverControls || PVI.fullZm || PVI.state < 0 || doc.fullscreenElement) return;
+            const target = e.target;
+            const previous = target?.IMGS_hoverContext;
+            if (!previous || target.IMGS_) return;
+            const current = HoverRules.context(target, e.clientX, e.clientY, win);
+            if (previous.cover === current.cover && previous.link === current.link && previous.primary === current.primary) return;
+            // Some cards use one transparent link over both the title and the image.
+            // Crossing those areas does not dispatch another mouseover event.
+            for (let i = 0; i < PVI.resolving.length; i++) {
+                if (PVI.resolving[i] === target) PVI.resolving[i] = false;
+            }
+            PVI.resetNode(target);
+            PVI.m_over({
+                target, relatedTarget: PVI.TRG, clientX: e.clientX, clientY: e.clientY,
+                screenX: e.screenX, screenY: e.screenY, ctrlKey: e.ctrlKey,
+                shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey,
+                preventDefault() {}
+            });
+        },
+
         m_over: function (e) {
             if (cfg.hz.deactivate && (PVI.freeze || e[cfg._freezeTriggerEventKey]) || PVI.fullZm || doc.fullscreenElement || PVI.state < 0) return;
 
@@ -3381,6 +3412,15 @@
             }
 
             trg = e.target;
+            if (trg.IMGS_hoverContext) {
+                const currentHover = HoverRules.context(trg, e.clientX, e.clientY, win);
+                if (currentHover.cover !== trg.IMGS_hoverContext.cover || currentHover.link !== trg.IMGS_hoverContext.link || currentHover.primary !== trg.IMGS_hoverContext.primary) {
+                    for (let i = 0; i < PVI.resolving.length; i++) {
+                        if (PVI.resolving[i] === trg) PVI.resolving[i] = false;
+                    }
+                    PVI.resetNode(trg);
+                }
+            }
             if (trg.IMGS_c === true || trg.IMGS_m_over) {
                 if (PVI.fireHide) PVI.hide(e);
                 PVI.showHVR(false);
@@ -3823,7 +3863,12 @@
         onMessage: async function (d) {
             if (!d) return;
             if (d.cmd === "resolved") {
+                if (d.id >= 0 && PVI.resolving[d.id] === false) {
+                    delete PVI.resolving[d.id];
+                    return;
+                }
                 var trg = PVI.resolving[d.id] || PVI.TRG;
+                const hoverAtResolve = trg?.IMGS_hoverContext;
                 var rule = cfg.sieve[d.params.rule.id];
                 delete PVI.resolving[d.id];
                 if (!d.return_url) PVI.create();
@@ -3844,6 +3889,7 @@
                         }
                         PVI.node = trg;
                         d.m = await rule.res.call(PVI, d.params);
+                        if (trg?.IMGS_hoverContext !== hoverAtResolve) return;
 
                         if (PVI.CNT.filename && PVI.TRG) {
                             PVI.TRG.IMGS_filename = PVI.CNT.filename;
@@ -4079,6 +4125,7 @@
             doc[e]("visibilitychange", PVI.onVisibilityChange, true);
             win[e]("contextmenu", onContextMenu, true);
             win[e]("mouseover", PVI.m_over, true);
+            win[e]("mousemove", PVI.onHoverAreaMove, { capture: true, passive: true });
             win[e]("mousedown", onMouseDown, true);
             win[e]("mouseup", releaseFreeze, true);
             win[e]("dragend", releaseFreeze, true);

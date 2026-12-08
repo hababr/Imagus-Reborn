@@ -718,5 +718,65 @@
   },
   "ASYNC_RULES": {
     "message": "强制异步请求"
+  },
+  "SIV_TITLE_VIDEO": {
+    "message": "标题显示视频"
+  },
+  "SIV_COVER_VIDEO": {
+    "message": "封面显示视频"
+  },
+  "SIV_HOVER_HELP": {
+    "message": "这两个开关控制当前规则在哪种悬停位置生效；混合图片和视频的规则也会受到影响。"
+  },
+  "SIV_COVER_HEADING": {
+    "message": "自动获得高清封面"
+  },
+  "SIV_COVER_HELP": {
+    "message": "补充规则只用于匹配当前规则的封面悬停，关闭“封面显示视频”后生效。留空则尝试其他图片规则；支持的 X.COM 规则也会使用帖子中已有的封面图片。"
+  },
+  "SIV_COVER_LABEL": {
+    "message": "高清封面补充规则（Imagus JSON）"
+  },
+  "SIV_COVER_PLACEHOLDER": {
+    "message": "粘贴完整规则，例如：{\"规则名\": {\"img\": \"匹配表达式\", \"to\": \"高清图片地址\"}}"
+  },
+  "SIV_COVER_VALIDATE": {
+    "message": "检查格式"
+  },
+  "SIV_COVER_EMPTY": {
+    "message": "待填写"
+  },
+  "SIV_COVER_VIDEO_FIRST": {
+    "message": "已填写 · 视频优先"
+  },
+  "SIV_COVER_ENABLED": {
+    "message": "已启用"
+  },
+  "SIV_COVER_VALID": {
+    "message": "格式正确，共 {count} 条补充规则。"
+  },
+  "SIV_COVER_NONE": {
+    "message": "未填写，将尝试其他图片规则及支持的封面回退。"
+  },
+  "SIV_COVER_ERROR": {
+    "message": "高清封面规则："
+  },
+  "SIV_COVER_OBJECT": {
+    "message": "请粘贴规则对象或包含规则名称的 JSON 对象。"
+  },
+  "SIV_COVER_RULE_OBJECT": {
+    "message": "{name}：规则必须是对象。"
+  },
+  "SIV_COVER_TEXT": {
+    "message": "{name}：{key} 必须是文本。"
+  },
+  "SIV_COVER_FLAG": {
+    "message": "{name}：{key} 必须是数字或布尔值。"
+  },
+  "SIV_COVER_MATCH": {
+    "message": "{name}：需要 Link 或 Img 匹配表达式。"
+  },
+  "SIV_COVER_RESULT": {
+    "message": "{name}：需要 Res 或 To 来提取封面地址。"
   }
 }

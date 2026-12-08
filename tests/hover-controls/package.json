@@ -1,0 +1,11 @@
+{
+  "name": "imagus-hover-controls-tests",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node options.cjs && node x-regression.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

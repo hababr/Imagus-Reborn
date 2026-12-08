@@ -242,6 +242,25 @@ var sieve_sec,
                 for (let j = 0; j < params.length; ++j) {
                     let name = params[j].dataset.name;
                     switch (name) {
+                        case "titleVideo":
+                        case "coverVideo":
+                            rule[name] = params[j].checked;
+                            break;
+                        case "coverRules": {
+                            const text = params[j].value.trim();
+                            try {
+                                HoverRules.parseCoverRules(text);
+                                if (text) rule.coverRules = JSON.parse(text);
+                                params[j].setCustomValidity("");
+                            } catch (error) {
+                                params[j].closest("details").open = true;
+                                params[j].setCustomValidity(_("SIV_COVER_ERROR") + error.message);
+                                params[j].reportValidity();
+                                params[j].focus();
+                                return null;
+                            }
+                            break;
+                        }
                         case "useimg":
                             if (params[j].checked) rule[name] = 1;
                             break;
@@ -310,6 +329,64 @@ var sieve_sec,
                     ]
                 }
             ]);
+
+            const controls = document.createElement("div");
+            controls.className = "hover_controls";
+            controls.title = _("SIV_HOVER_HELP");
+            for (const [key, title] of [["titleVideo", _("SIV_TITLE_VIDEO")], ["coverVideo", _("SIV_COVER_VIDEO")]]) {
+                const label = document.createElement("label");
+                label.className = "hover_toggle";
+                const input = document.createElement("input");
+                input.type = "checkbox";
+                input.id = key + c;
+                input.dataset.name = key;
+                input.defChecked = input.checked = sd[key] !== false;
+                label.append(input, document.createTextNode(title));
+                controls.append(label);
+                input.addEventListener("change", () => {
+                    $("save_button").classList.add("alert");
+                    updateCoverStatus();
+                });
+            }
+            container.append(controls);
+            const details = document.createElement("details");
+            details.className = "cover_details";
+            buildNodes(details, [
+                { tag: "summary", nodes: [_("SIV_COVER_HEADING"), { tag: "span", attrs: { class: "cover_badge" } }] },
+                { tag: "p", attrs: { class: "cover_help" }, nodes: [_("SIV_COVER_HELP")] },
+                { tag: "label", attrs: { for: "coverRules" + c, class: "cover_label" }, nodes: [_("SIV_COVER_LABEL")] },
+                { tag: "textarea", attrs: { id: "coverRules" + c, "data-name": "coverRules", spellcheck: "false", placeholder: _("SIV_COVER_PLACEHOLDER") } },
+                { tag: "div", attrs: { class: "cover_tools" }, nodes: [
+                    { tag: "button", attrs: { type: "button", class: "cover_validate" }, nodes: [_("SIV_COVER_VALIDATE")] },
+                    { tag: "span", attrs: { class: "cover_feedback", role: "status", "aria-live": "polite" } }
+                ] }
+            ]);
+            const coverInput = details.querySelector("textarea");
+            coverInput.defValue = coverInput.value = sd.coverRules
+                ? (typeof sd.coverRules === "string" ? sd.coverRules : JSON.stringify(sd.coverRules, null, 2)) : "";
+            const feedback = details.querySelector(".cover_feedback");
+            const updateCoverStatus = () => {
+                const hasRule = !!coverInput.value.trim();
+                const videoOn = controls.querySelector('[data-name="coverVideo"]').checked;
+                details.querySelector(".cover_badge").textContent = !hasRule ? _("SIV_COVER_EMPTY") : videoOn ? _("SIV_COVER_VIDEO_FIRST") : _("SIV_COVER_ENABLED");
+            };
+            coverInput.addEventListener("input", () => {
+                coverInput.setCustomValidity("");
+                feedback.textContent = "";
+                onValueChange({ target: coverInput });
+                updateCoverStatus();
+            });
+            details.querySelector(".cover_validate").addEventListener("click", () => {
+                try {
+                    const parsed = HoverRules.parseCoverRules(coverInput.value);
+                    feedback.textContent = parsed.length ? _("SIV_COVER_VALID").replace("{count}", parsed.length) : _("SIV_COVER_NONE");
+                    feedback.classList.remove("error");
+                } catch (error) {
+                    feedback.textContent = error.message;
+                    feedback.classList.add("error");
+                }
+            });
+            updateCoverStatus();
 
             buildNodes(vals, [
                 {
@@ -390,8 +467,10 @@ var sieve_sec,
                     ]
                 }
             ]);
+            vals.append(details);
             vals = vals.querySelectorAll("input, textarea, [data-name]");
             for (const el of vals) {
+                if (el.dataset.name === "coverRules") continue;
                 if (el.id?.includes('_')) {
                     const inp_name = el.id.split("_");
                     el.defChecked = el.checked = !!(sd[inp_name[1]] && sd[inp_name[1]] & (inp_name[0] === "img" ? 2 : 1));

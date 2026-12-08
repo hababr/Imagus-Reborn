@@ -153,7 +153,7 @@ async function updateSieve(local, updateState) {
                     merged[key].off = curSieve[key].off;
                 }
             }
-            newSieve = merged;
+            newSieve = HoverRules.preserveSettings(curSieve, merged);
         }
         await updatePrefs({ sieve: newSieve });
         if (!local) {
@@ -182,8 +182,8 @@ function cacheSieve(newSieve) {
     const cachedSieve = [];
     cachedSieveRes = [];
 
-    for (var ruleName in newSieve) {
-        var rule = newSieve[ruleName];
+    for (var rule of HoverRules.expandRules(newSieve)) {
+        const ruleName = rule.link || rule.img || "rule";
         if ((!rule.link && !rule.img) || (rule.img && !rule.to && !rule.res)) continue;
         try {
             if (rule.off) throw ruleName + " is off";
@@ -714,7 +714,7 @@ async function registerContentScripts() {
                 matches: ["<all_urls>"],
                 runAt: "document_idle",
                 world: "USER_SCRIPT",
-                js: [{ file: "content/content.js" }],
+                js: [{ file: "common/hover-rules.js" }, { file: "content/content.js" }],
             },
         ]);
     } catch(error) {

@@ -44,6 +44,7 @@
 		"scripts": [
 			"lib/acorn.min.js",
 			"background/async_transform.js",
+			"common/hover-rules.js",
 			"background/service.js"
 		]
 	},

@@ -363,7 +363,11 @@ var save = async function () {
     var prefs = {};
     var rgxNewLine = /[\r\n]+/;
     var rgxGrant = /^(?:(;.+)|([!~]{1,2}):(.+))/;
-    if (SieveUI.loaded) prefs.sieve = JSON.stringify(SieveUI.prepareRules());
+    if (SieveUI.loaded) {
+        const rules = SieveUI.prepareRules();
+        if (!rules) return false;
+        prefs.sieve = JSON.stringify(rules);
+    }
     for (i = 0; i < fields.length; ++i) {
         fld = fields[i];
         if (fld.readOnly) continue;
@@ -418,6 +422,7 @@ var save = async function () {
     await readCfg();
     applyCustomCssOptions();
     updateSavedValues();
+    return true;
 };
 
 var download = function (data, filename, exportAsText) {
@@ -796,7 +801,7 @@ window.addEventListener(
             "click",
             async function (e) {
                 e.preventDefault();
-                await save();
+                if (await save() === false) return;
                 color_trans(this, "green");
                 e.target.classList.remove("alert");
                 chrome.runtime.sendMessage({ cmd: "deinit_tabs" });
