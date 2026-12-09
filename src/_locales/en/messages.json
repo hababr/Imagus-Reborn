@@ -724,5 +724,8 @@
   },
   "HZ_USEANIMATIONS": {
     "message": "Use animations"
+  },
+  "SC_OPENTABINBG": {
+    "message": "Open images in a background tab by default (<b>+ Shift</b> for foreground tab)"
   }
 }

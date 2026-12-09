@@ -58,6 +58,7 @@
 		"hoverCss": "",
 		"scOffInInput": true,
 		"scrollVideoWithCtrl": false,
+		"openTabInBackground": false,
 		"singleArrowTimeJumpInAlbum": false
 	},
 	"tls": {

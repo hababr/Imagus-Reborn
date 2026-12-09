@@ -307,10 +307,17 @@
             if (PVI.isVideo()) {
                 src += "#imagus_time=" + Math.floor(PVI.PLAYER.currentTime());
             }
+            // Shift (keyboard) or Ctrl + click (toolbar) swaps the default foreground/background tab choice.
+            // Middle-click always opens a background tab, matching browser link behavior.
+            const isKeyboardEvent = e.button === undefined;
+            const swapsTabFocus = isKeyboardEvent ? e.shiftKey : e.ctrlKey && e.button === 0;
+            const defaultTabMode = cfg.hz.openTabInBackground ? "bg" : "tab";
+            const swappedTabMode = cfg.hz.openTabInBackground ? "tab" : "bg";
             const how =
-                e.shiftKey && e.button === undefined || e.ctrlKey && e.button === 0 || e.button === 1 ? "bg" :
+                e.button === 1 ? "bg" :
+                swapsTabFocus ? swappedTabMode :
                 e.shiftKey && e.button === 0 || e.ctrlKey ? "popup" :
-                "tab";
+                defaultTabMode;
 
             if (how === "bg") {
                 Port.send({ cmd: "open", url: src, active: false });
