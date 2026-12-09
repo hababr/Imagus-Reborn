@@ -555,14 +555,19 @@ function getDownloadDirectory(msg) {
     return dir;
 }
 
+// Media extensions that a sieve-supplied filename may already end with.  Any other trailing
+// ".something" (e.g., "Mr. Bean") is treated as part of the name.
+const mediaFileExtension = /\.(?:jpe?g|jfif|png|apng|gif|webp|avif|heic|heif|bmp|svg|tiff?|ico|mp4|m4v|webm|mov|mkv|ogv|avi|mp3|m4a|aac|ogg|oga|opus|flac|wav)$/i;
+
 const downloadItems = {};
 async function download(msg, tab, sendResponse) {
     if (!msg.url) return;
 
     const ext = msg.priorityExt ?? msg.ext;
+    const filenameHasExtension = mediaFileExtension.test(msg.filename?.trim() ?? "");
 
     let filename =
-        msg.filename && ext
+        msg.filename && ext && !filenameHasExtension
             ? `${msg.filename}.${ext}`
             : msg.filename || msg.urlName;
 
