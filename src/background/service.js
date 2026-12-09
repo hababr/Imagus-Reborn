@@ -525,9 +525,18 @@ async function deinitTabs() {
     }
 }
 
+// Produces a filename that passes both browsers' downloads API validation, which rejects
+// (rather than fixes) names that their own sanitizers would change.
 function sanitizeFilename(filename) {
-    // replace invalid chars (\ / : * ? " < > |) + control chars
-    return filename.replace(/[\\/:*?"<>|\r\n\x00-\x1f]/g, "_");
+    return filename
+        // invisible format characters (e.g., the zero-width joiner in emoji sequences)
+        .replace(/\p{Cf}/gu, "")
+        // invalid chars (\ / : * ? " < > |), control chars, and line/paragraph separators
+        .replace(/[\\/:*?"<>|\p{Cc}\p{Zl}\p{Zp}]/gu, "_")
+        // Firefox normalizes other space separators (e.g., no-break space) to a plain space
+        .replace(/\p{Zs}/gu, " ")
+        // leading/trailing whitespace, periods, and tildes
+        .replace(/^[\s.~]+|[\s.~]+$/gu, "");
 }
 
 function getDownloadDirectory(msg) {
@@ -572,8 +581,9 @@ async function download(msg, tab, sendResponse) {
             filename = await getFilenameFromHeaders(msg.url) || getFilenameFromUrl(msg.url);
         }
 
+        filename = filename && sanitizeFilename(filename);
         if (filename) {
-            filename = `${dir}/${sanitizeFilename(filename)}`;
+            filename = `${dir}/${filename}`;
         }
 
     } else if (filename) {
