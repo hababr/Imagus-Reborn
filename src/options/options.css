@@ -472,23 +472,6 @@ output {
 h3 {
     clear: left;
 }
-.shortcuts {
-    column-count: 2;
-    column-gap: 50px;
-    padding: 10px 30px;
-}
-.shortcuts > label {
-    display: block;
-}
-.shortcuts > label:hover input {
-    border: 1px solid #aaa;
-}
-.shortcuts input,
-.sub_shortcuts input {
-    text-align: center;
-    width: 50px;
-    box-shadow: 1px 1px 0 0 #8080804d;
-}
 .sub_shortcuts li {
     line-height: 200%;
 }

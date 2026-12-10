@@ -4,11 +4,11 @@
 // `keybindings` settings replaced.  It converts a stored or imported `keys` object into
 // keybinding overrides, and builds the read-only `cfg.keys` view that sieve rules may read.
 //
-// To remove the legacy support later, delete this file and every line tagged LEGACY-KEYS
-// (search the repository for that tag), plus this file's entry in the "background" scripts of
-// manifest_firefox.json, which can't carry the tag because JSON has no comments.  Stored `keys`
-// values are left in place on purpose, so a downgrade keeps working; removing the support
-// doesn't need to delete them.
+// To remove the legacy support later, delete this file and all code tagged LEGACY-KEYS (search
+// the repository for the tag; it marks a line, or the block it introduces).  Also remove this
+// file from the "background" scripts in manifest_firefox.json, which can't carry the tag
+// because JSON has no comments.  Stored `keys` values are left in place on purpose, so a
+// downgrade keeps working; removing the support doesn't need to delete them.
 var LegacyKeys = (() => {
     // The `keys` defaults from defaults.json at the time of the change.  The old prefs loader
     // filled any missing key from these, so the migration does the same.
