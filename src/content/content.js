@@ -70,18 +70,6 @@
         ZOOMLOCK: "zoomlock",
     };
 
-    function keyToResizeMode(key) {
-        if (!key) return RESIZE_MODE.ORIG;
-        switch(key) {
-            case cfg.keys.mOrig:     return RESIZE_MODE.ORIG;
-            case cfg.keys.mFit:      return RESIZE_MODE.FIT;
-            case cfg.keys.mFitW:     return RESIZE_MODE.FITW;
-            case cfg.keys.mFitH:     return RESIZE_MODE.FITH;
-            case cfg.keys.mFitBoth:  return RESIZE_MODE.FITBOTH;
-            case cfg.keys.mZoomLock: return RESIZE_MODE.ZOOMLOCK;
-        }
-    }
-
     function savePointerPos(e) {
         PVI.x = e.clientX;
         PVI.y = e.clientY;
@@ -352,7 +340,9 @@
         return urls;
     }
 
-    var openTab = async function (e) {
+    // `how` is "tab", "bg" (background tab), or "popup" (popup window).  Without it, the
+    // toolbar click's button and modifiers decide.
+    var openTab = async function (e, how) {
         let src = getSrc();
         if (PVI.galleryState === 2 && PVI.TRG?.href) {
             src = PVI.TRG.href
@@ -362,7 +352,7 @@
             if (PVI.isVideo()) {
                 src += "#imagus_time=" + Math.floor(PVI.PLAYER.currentTime());
             }
-            const how =
+            how ??=
                 e.shiftKey && e.button === undefined || e.ctrlKey && e.button === 0 || e.button === 1 ? "bg" :
                 e.shiftKey && e.button === 0 || e.ctrlKey ? "popup" :
                 "tab";
@@ -552,7 +542,7 @@
         // middle button pressed
         if (e.button === 1 && (
                 PVI.TBAR.contains(target) || // on the toolbar
-                PVI.state === 4 && Object.values(cfg.keys).some(k => k === "M1") // visible and M1 key is assigned
+                PVI.state === 4 && PVI.keymap?.usesKey("M1") // visible and the middle button is bound
             )
         ) {
             e.preventDefault();
@@ -750,6 +740,290 @@
             /#(mp[34]|og[gv]|webm|video)$/i.test(src)
         )
     }
+
+    function isTextInput(target) {
+        const nodeName = target?.nodeName?.toUpperCase();
+        return !!target && (!!target.isContentEditable || nodeName === "INPUT" || nodeName === "TEXTAREA");
+    }
+
+    function seekMediaBy(seconds, e) {
+        const time = PVI.PLAYER.currentTime() + seconds;
+        PVI.PLAYER.currentTime(Math.max(0, time));
+        PVI.PLAYER.userActive(true);
+        e.preventDefault?.();
+    }
+
+    function changeMediaVolume(delta) {
+        PVI.PLAYER.volume(Math.max(0, Math.min(1, PVI.PLAYER.volume() + delta)));
+        PVI.PLAYER.userActive(true);
+        if (delta > 0) {
+            PVI.PLAYER.muted(false);
+        }
+    }
+
+    function changeMediaSpeed(delta) {
+        const rate = Math.round((PVI.PLAYER.playbackRate() + delta) * 100) / 100;
+        PVI.PLAYER.playbackRate(rate);
+    }
+
+    function stepMediaFrame(direction) {
+        if (PVI.isAudio) {
+            PVI.PLAYER.currentTime(PVI.PLAYER.currentTime() + direction * 4);
+        } else {
+            PVI.PLAYER.pause();
+            PVI.PLAYER.currentTime(PVI.PLAYER.currentTime() + direction / 30);
+        }
+    }
+
+    function setResizeMode(mode, e) {
+        PVI.resizeMode = cfg.hz.resizeMode = mode;
+        if (cfg.hz.resizeModeType === "memory") {
+            Port.send({ cmd: "savePrefs", prefs: { hz: { resizeMode: PVI.resizeMode } } });
+        }
+
+        if (PVI.fullZm) {
+            transitionOnce();
+            PVI.resize(PVI.resizeMode);
+        } else {
+            PVI.fzEnable(e, PVI.resizeMode);
+        }
+    }
+
+    // What each action in common/keybindings.js does when its shortcut is pressed.  A handler
+    // that returns false leaves the event to the page; otherwise the event stops here.
+    var shortcutActions = {
+        "popup.cancel": function () {
+            PVI.m_over({ relatedTarget: PVI.TRG });
+            return false;
+        },
+        "media.playPause": function (e) {
+            if (e.repeat) {
+                // held down: play at double speed until it's released (see keyup_pause)
+                if (PVI.pauseIsDown === 1) {
+                    PVI.pauseIsDown = 2;
+                    PVI.playerIsPaused = PVI.PLAYER.paused();
+                    PVI.PLAYER.play();
+                    PVI.PLAYER.playbackRate(2);
+                    PVI.PLAYER.options({ inactivityTimeout: 0 });
+                    PVI.PLAYER.controls(true);
+                    PVI.PLAYER.userActive(true);
+                }
+            } else {
+                PVI.pauseIsDown = 1;
+                PVI.pauseKey = shortcut.key(e)[0];
+                win.addEventListener("keyup", PVI.keyup_pause, true);
+            }
+        },
+        "general.preload": function () {
+            PVI.preload();
+        },
+        "general.toggleSite": function () {
+            chrome.runtime.sendMessage({ cmd: "toggle" });
+        },
+        "save.save": function (e) {
+            if (!e.repeat) {
+                download(null, e);
+            }
+        },
+        "save.copyImage": function () {
+            copyImg();
+        },
+        "save.copyUrl": function (e) {
+            copyUrls(e);
+        },
+        "view.zoomIn": function () {
+            PVI.resize("+");
+        },
+        "view.zoomOut": function () {
+            PVI.resize("-");
+        },
+        "album.grid": function () {
+            PVI.gallery();
+        },
+        "view.hiRes": function () {
+            PVI.hiResToggle({ shiftKey: false });
+        },
+        "view.hiResDefault": function () {
+            PVI.hiResToggle({ shiftKey: true });
+        },
+        "popup.hide": function () {
+            // leave the key to the browser, so it can exit fullscreen
+            if (PVI.isFullscreenVideo()) return false;
+            PVI.reset(true);
+        },
+        "view.fullZoom": function () {
+            if (PVI.fullZm) {
+                PVI.reset(true);
+            } else {
+                PVI.fzEnable({ shiftKey: false });
+            }
+        },
+        "view.fullZoomOtherMode": function () {
+            PVI.fzEnable({ shiftKey: true });
+        },
+        "media.controls": function () {
+            PVI.PLAYER.controls(!PVI.PLAYER.controls());
+        },
+        "media.forward": function (e) {
+            seekMediaBy(5, e);
+        },
+        "media.back": function (e) {
+            seekMediaBy(-5, e);
+        },
+        "media.forwardLong": function (e) {
+            seekMediaBy(15, e);
+        },
+        "media.backLong": function (e) {
+            seekMediaBy(-15, e);
+        },
+        "media.volumeUp": function () {
+            changeMediaVolume(0.05);
+        },
+        "media.volumeDown": function () {
+            changeMediaVolume(-0.05);
+        },
+        "media.faster": function () {
+            changeMediaSpeed(0.05);
+        },
+        "media.slower": function () {
+            changeMediaSpeed(-0.05);
+        },
+        "album.next": function () {
+            PVI.album(1, true);
+        },
+        "album.previous": function () {
+            PVI.album(-1, true);
+        },
+        "album.forward5": function () {
+            PVI.album(5, true);
+        },
+        "album.back5": function () {
+            PVI.album(-5, true);
+        },
+        "album.first": function () {
+            PVI.album(true, true);
+        },
+        "album.last": function () {
+            PVI.album(false, true);
+        },
+        "album.jump": function () {
+            const album = PVI.stack[PVI.TRG.IMGS_album];
+            const search = prompt("#", album.search || "") || null;
+            if (search) {
+                album.search = search;
+                PVI.album(search, true);
+            } else {
+                // cancelling the prompt goes to the last item
+                PVI.album(false, true);
+            }
+        },
+        "media.nextFrame": function () {
+            stepMediaFrame(1);
+        },
+        "media.previousFrame": function () {
+            stepMediaFrame(-1);
+        },
+        ...Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(tenths => ["media.jumpTo" + tenths * 10, function () {
+            PVI.PLAYER.currentTime(PVI.PLAYER.duration() * (tenths / 10));
+            PVI.PLAYER.userActive(true);
+        }])),
+        "view.sizeNatural": function (e) {
+            setResizeMode(RESIZE_MODE.ORIG, e);
+        },
+        "view.sizeFit": function (e) {
+            setResizeMode(RESIZE_MODE.FIT, e);
+        },
+        "view.sizeFitWidth": function (e) {
+            setResizeMode(RESIZE_MODE.FITW, e);
+        },
+        "view.sizeFitHeight": function (e) {
+            setResizeMode(RESIZE_MODE.FITH, e);
+        },
+        "view.sizeFitBoth": function (e) {
+            setResizeMode(RESIZE_MODE.FITBOTH, e);
+        },
+        "view.sizeZoomLock": function (e) {
+            setResizeMode(RESIZE_MODE.ZOOMLOCK, e);
+        },
+        "view.scaleUp": function () {
+            if (!PVI.fullZm && PVI.state > 2) {
+                cfg.hz.scaleUp = !cfg.hz.scaleUp;
+                Port.send({ cmd: "savePrefs", prefs: { hz: { scaleUp: cfg.hz.scaleUp } } });
+                PVI.show();
+            }
+        },
+        "view.fullSpace": function () {
+            cfg.hz.fullspace = !cfg.hz.fullspace;
+            Port.send({ cmd: "savePrefs", prefs: { hz: { fullspace: cfg.hz.fullspace } } });
+            PVI.show();
+        },
+        "view.fullscreen": function () {
+            PVI.toggleFullscreen();
+        },
+        "view.flipVertical": function () {
+            flip(PVI.CNT, 0);
+        },
+        "view.flipHorizontal": function () {
+            flip(PVI.CNT, 1);
+        },
+        "view.rotateLeft": function () {
+            rotate(false);
+        },
+        "view.rotateRight": function () {
+            rotate(true);
+        },
+        "caption.wrap": function () {
+            if (PVI.CAP) PVI.CAP.style.whiteSpace = PVI.CAP.style.whiteSpace === "nowrap" ? "normal" : "nowrap";
+            cfg.hz.capWrapByDef = !cfg.hz.capWrapByDef;
+            Port.send({ cmd: "savePrefs", prefs: { hz: { capWrapByDef: cfg.hz.capWrapByDef } } });
+        },
+        "caption.cycle": function () {
+            let captionState;
+            switch (PVI.CAP.state) {
+                case 0:
+                    captionState = cfg.hz.capWH || cfg.hz.capText ? 1 : 2;
+                    break;
+                case 2:
+                    captionState = 0;
+                    break;
+                default:
+                    captionState = cfg.hz.capWH && cfg.hz.capText ? 0 : 2;
+            }
+            PVI.CAP.state = captionState;
+            PVI.CAP.style.display = "none";
+            PVI.updateCaption();
+            PVI.show();
+        },
+        "general.history": function () {
+            PVI.history(false);
+        },
+        "general.autoHistory": function () {
+            PVI.history(true);
+        },
+        "open.sendTo": function () {
+            if (PVI.CNT === PVI.IMG) imageSendTo({ url: PVI.CNT.src, active: true });
+        },
+        "open.sendToBackground": function () {
+            if (PVI.CNT === PVI.IMG) imageSendTo({ url: PVI.CNT.src, active: false });
+        },
+        "open.tab": function (e) {
+            openTab(e, "tab");
+        },
+        "open.backgroundTab": function (e) {
+            openTab(e, "bg");
+        },
+        "open.window": function (e) {
+            openTab(e, "popup");
+        },
+        "general.preferences": function () {
+            Port.send({ cmd: "options" });
+            if (!PVI.fullZm) PVI.reset();
+        },
+        "media.mute": function () {
+            if (PVI.CNT !== PVI.VIDEOJS) return false;
+            PVI.PLAYER.muted(!PVI.PLAYER.muted());
+        },
+    };
 
 
     var PVI = {
@@ -2621,8 +2895,7 @@
 
         keyup_pause: function (e) {
             if (!PVI.pauseIsDown) return;
-            const k = shortcut.key(e)[0];
-            if (k !== cfg.keys.pause && !(k === "Space" && e.ctrlKey)) return;
+            if (shortcut.key(e)[0] !== PVI.pauseKey) return;
 
             PVI.PLAYER.options({ inactivityTimeout: PVI.PLAYER._isAudio ? 0 : cfg.hz.hideControlsDelay });
             PVI.PLAYER.controls(cfg.hz.hideControlsDelay >= 0 || PVI.PLAYER._isAudio);
@@ -2642,7 +2915,6 @@
         },
 
         key_action: function (e) {
-            var pv;
             if (!cfg) return;
             if (e?.type) PVI.lastEvent = e;
 
@@ -2681,244 +2953,12 @@
                 PVI.mover({ target: PVI.lastScrollTRG });
             }
 
-            let [key, sc] = shortcut.key(e);
-            if (PVI.state < 3 && PVI.fireHide && key === "Esc") {
-                PVI.m_over({ relatedTarget: PVI.TRG });
-            }
-            pv = e.target;
-
-            if (cfg.hz.scOffInInput && pv && (pv.isContentEditable || ((pv = pv.nodeName.toUpperCase()) && (pv[2] === "X" || pv === "INPUT")))) {
-                return;
-            }
-
-            if (PVI.state === 4 && PVI.isVideo() && !e.shiftKey &&
-                (key === cfg.keys.pause && !e.ctrlKey || key === "Space" && e.ctrlKey)
-            ) {
-                if (e.repeat) {
-                    if (PVI.pauseIsDown === 1) {
-                        PVI.pauseIsDown = 2;
-                        PVI.playerIsPaused = PVI.PLAYER.paused();
-                        PVI.PLAYER.play();
-                        PVI.PLAYER.playbackRate(2);
-                        PVI.PLAYER.options({ inactivityTimeout: 0 });
-                        PVI.PLAYER.controls(true);
-                        PVI.PLAYER.userActive(true);
-                    }
-                } else {
-                    PVI.pauseIsDown = 1;
-                    win.addEventListener("keyup", PVI.keyup_pause, true);
-                }
-
-            } else if (e.altKey && e.shiftKey) {
-                pv = true;
-                if (key === cfg.keys.hz_preload) {
-                    PVI.preload();
-                } else if (key === cfg.keys.hz_toggle) {
-                    chrome.runtime.sendMessage({ cmd: "toggle" });
-                } else {
-                    pv = false;
-                }
-
-            } else if (PVI.state === 4 && (sc === cfg.keys.fullscreen || sc === cfg.keys.fullscreen2)) {
-                PVI.toggleFullscreen();
-                pv = true;
-
-            } else if (!(e.altKey || e.metaKey) && (PVI.state > 2 || PVI.LDR_msg)) {
-                pv = !e.ctrlKey;
-                if (e.ctrlKey && !e.shiftKey && key === "S" || !e.ctrlKey && !e.shiftKey && key === cfg.keys.hz_save) {
-                    if (!e.repeat) {
-                        download(null, e);
-                    }
-                    pv = true;
-
-                } else if (PVI.state === 4 && sc === cfg.keys.copyImg) {
-                    pv = true;
-                    copyImg();
-                } else if (PVI.state === 4 && !e.shiftKey &&
-                    (e.ctrlKey && key === "C" || !e.ctrlKey && key === cfg.keys.hz_copy)
-                ) {
-                    pv = true;
-                    copyUrls(e);
-                } else if (e.ctrlKey) {
-                    if (PVI.state === 4) {
-                        if (key === cfg.keys.openTab) {
-                            openTab(e);
-                            pv = true;
-                        } else if (PVI.isVideo()) {
-                            if (key === "Left" || key === "Right") {
-                                let delta = (key === "Left" ? -5 : 5) * (e.shiftKey ? 3 : 1);
-                                let time = PVI.PLAYER.currentTime() + delta;
-                                PVI.PLAYER.currentTime(Math.max(0, time));
-                                PVI.PLAYER.userActive(true);
-                                e.preventDefault?.();
-                            } else if (key === "Up" || key === "Down") {
-                                const delta = key === "Down" ? -0.05 : 0.05;
-                                PVI.PLAYER.volume(Math.max(0, Math.min(1, PVI.PLAYER.volume() + delta)));
-                                PVI.PLAYER.userActive(true);
-                                if (delta > 0) {
-                                    PVI.PLAYER.muted(false);
-                                }
-                            }
-                        }
-                    }
-
-                } else if (key === "-" || key === "+" || key === "=") {
-                    PVI.resize(key === "-" ? "-" : "+");
-
-                } else if (key === cfg.keys.gallery) {
-                    PVI.gallery();
-
-                } else if (key === cfg.keys.hiResToggle) {
-                    PVI.hiResToggle(e);
-
-                } else if (sc === "Esc" || sc === cfg.keys.hz_reset) {
-                    if (PVI.isVideo() && (win.fullScreen || doc.fullscreenElement || (topWinW === win.screen.width && topWinH === win.screen.height))) {
-                        pv = false;
-                    } else {
-                        PVI.reset(true);
-                    }
-
-                } else if (key === cfg.keys.hz_fullZm || key === cfg.keys.hz_fullZm2) {
-                    if (PVI.fullZm && !e.shiftKey)
-                        PVI.reset(true);
-                    else {
-                        PVI.fzEnable(e);
-                    }
-                } else if (e.which > 31 && e.which < 41) {
-                    pv = null;
-                    if (PVI.isVideo()) {
-                        pv = true;
-                        if (key === "Space" && e.shiftKey) {
-                            PVI.PLAYER.controls(!PVI.PLAYER.controls());
-                        } else if (key === "Space" && e.ctrlKey) {
-                            PVI.PLAYER.controls(!PVI.PLAYER.controls());
-                        } else if (
-                            (key === "Right" || key === "Left") &&
-                            (!PVI.TRG.IMGS_album || PVI.TRG.IMGS_album && (e.ctrlKey || cfg.hz.singleArrowTimeJumpInAlbum))
-                        ) {
-                            let delta = (key === "Left" ? -5 : 5) * (e.shiftKey ? 3 : 1);
-                            let time = PVI.PLAYER.currentTime() + delta;
-                            PVI.PLAYER.currentTime(Math.max(0, time));
-                            PVI.PLAYER.userActive(true);
-                            e.preventDefault?.();
-
-                        } else if (key === "Up" || key === "Down") {
-                            if (e.shiftKey) {
-                                let rate = PVI.PLAYER.playbackRate() + (key === "Up" ? 0.05 : -0.05);
-                                rate = Math.round(rate * 100) / 100;
-                                PVI.PLAYER.playbackRate(rate);
-                            } else {
-                                const delta = key === "Down" ? -0.05 : 0.05;
-                                PVI.PLAYER.volume(Math.max(0, Math.min(1, PVI.PLAYER.volume() + delta)));
-                                PVI.PLAYER.userActive(true);
-                                if (delta > 0) {
-                                    PVI.PLAYER.muted(false);
-                                }
-                            }
-
-                        } else pv = null;
-                    }
-                    if (!pv && PVI.TRG.IMGS_album) {
-                        switch (key) {
-                            case "End":
-                                if (e.shiftKey && (pv = prompt("#", PVI.stack[PVI.TRG.IMGS_album].search || "") || null))
-                                    PVI.stack[PVI.TRG.IMGS_album].search = pv;
-                                else pv = false;
-                                break;
-                            case "Home":
-                                pv = true;
-                                break;
-                            case "Up":
-                            case "Down":
-                                pv = null;
-                                break;
-                            default:
-                                pv = ((key === "Space" && !e.shiftKey) || key === "Right" || key === "PgDn" ? 1 : -1) * (e.shiftKey && key !== "Space" ? 5 : 1);
-                        }
-                        if (pv !== null) {
-                            PVI.album(pv, true);
-                            pv = true;
-                        }
-                    }
-
-                } else if (key === cfg.keys.frameNext || key === cfg.keys.framePrev) {
-                    if (PVI.isVideo()) {
-                        if (PVI.isAudio) {
-                            PVI.PLAYER.currentTime(PVI.PLAYER.currentTime() + (key === cfg.keys.frameNext ? 4 : -4));
-                        } else {
-                            PVI.PLAYER.pause();
-                            PVI.PLAYER.currentTime(PVI.PLAYER.currentTime() + (key === cfg.keys.frameNext ? 1 : -1) / 30);
-                        }
-                        pv = true;
-                    }
-
-                // Shift + 0-9
-                } else if (e.shiftKey && e.keyCode >= 48 && e.keyCode <= 57 && PVI.isVideo()) {
-                    PVI.PLAYER.currentTime(PVI.PLAYER.duration() * ((e.keyCode - 48) / 10));
-                    PVI.PLAYER.userActive(true);
-
-                } else if (keyToResizeMode(key)) {
-                    PVI.resizeMode = cfg.hz.resizeMode = keyToResizeMode(key);
-                    if (cfg.hz.resizeModeType === "memory") {
-                        Port.send({ cmd: "savePrefs", prefs: { hz: { resizeMode: PVI.resizeMode } } });
-                    }
-
-                    if (PVI.fullZm) {
-                        transitionOnce();
-                        PVI.resize(PVI.resizeMode);
-                    } else {
-                        PVI.fzEnable(e, PVI.resizeMode);
-                    }
-                } else if (key === cfg.keys.toggleScaleUp) {
-                    if (!PVI.fullZm && PVI.state > 2) {
-                        cfg.hz.scaleUp = !cfg.hz.scaleUp;
-                        Port.send({ cmd: "savePrefs", prefs: { hz: { scaleUp: cfg.hz.scaleUp } } });
-                        PVI.show();
-                    }
-                } else if (key === cfg.keys.hz_fullSpace) {
-                    cfg.hz.fullspace = !cfg.hz.fullspace;
-                    Port.send({ cmd: "savePrefs", prefs: { hz: { fullspace: cfg.hz.fullspace } } });
-                    PVI.show();
-                } else if (key === cfg.keys.flipH) flip(PVI.CNT, 0);
-                else if (key === cfg.keys.flipV) flip(PVI.CNT, 1);
-                else if (key === cfg.keys.rotL || key === cfg.keys.rotR) {
-                    rotate(key === cfg.keys.rotR);
-                } else if (key === cfg.keys.hz_caption)
-                    if (e.shiftKey) {
-                        switch (PVI.CAP.state) {
-                            case 0:
-                                key = cfg.hz.capWH || cfg.hz.capText ? 1 : 2;
-                                break;
-                            case 2:
-                                key = 0;
-                                break;
-                            default:
-                                key = cfg.hz.capWH && cfg.hz.capText ? 0 : 2;
-                        }
-                        PVI.CAP.state = key;
-                        PVI.CAP.style.display = "none";
-                        PVI.updateCaption();
-                        PVI.show();
-                    } else {
-                        if (PVI.CAP) PVI.CAP.style.whiteSpace = PVI.CAP.style.whiteSpace === "nowrap" ? "normal" : "nowrap";
-                        cfg.hz.capWrapByDef = !cfg.hz.capWrapByDef;
-                        Port.send({ cmd: "savePrefs", prefs: { hz: { capWrapByDef: cfg.hz.capWrapByDef } } });
-                    }
-                else if (key === cfg.keys.hz_history) PVI.history(e.shiftKey);
-                else if (key === cfg.keys.send) {
-                    if (PVI.CNT === PVI.IMG) imageSendTo({ url: PVI.CNT.src, active: !e.shiftKey });
-                } else if (key === cfg.keys.openTab) {
-                    openTab(e);
-                } else if (key === cfg.keys.prefs) {
-                    Port.send({ cmd: "options" });
-                    if (!PVI.fullZm) PVI.reset();
-
-                } else if (key === "M" && PVI.CNT === PVI.VIDEOJS) {
-                    PVI.PLAYER.muted(!PVI.PLAYER.muted());
-
-                } else pv = false;
-            } else pv = false;
-            if (pv) pdsp(e);
+            const chord = shortcut.chord(e);
+            if (!chord || !PVI.keymap) return;
+            const inTextInput = !!cfg.hz.scOffInInput && isTextInput(e.target);
+            const match = PVI.keymap.resolve(chord, PVI.shortcutContext(), { inTextInput });
+            if (!match) return;
+            if (shortcutActions[match.action.id](e) !== false) pdsp(e);
         },
 
         gallery: function (state) {
@@ -3203,6 +3243,29 @@
 
         isVideo: function() {
             return PVI.CNT === PVI.VID || PVI.CNT === PVI.VIDEOJS;
+        },
+
+        isFullscreenVideo: function () {
+            return PVI.isVideo() && !!(win.fullScreen || doc.fullscreenElement || (topWinW === win.screen.width && topWinH === win.screen.height));
+        },
+
+        // The flags that `when` expressions in common/keybindings.js test.
+        shortcutContext: function () {
+            return {
+                pending: PVI.state < 3 && !!PVI.fireHide,
+                popup: PVI.state > 2 || !!PVI.LDR_msg,
+                visible: PVI.state === 4,
+                fullZm: !!PVI.fullZm,
+                album: !!PVI.TRG?.IMGS_album,
+                video: PVI.isVideo(),
+                image: PVI.CNT === PVI.IMG,
+                singleArrowSeek: !!cfg.hz.singleArrowTimeJumpInAlbum,
+            };
+        },
+
+        loadKeymap: function () {
+            // LEGACY-KEYS: bindings come from the old `keys` settings until they're stored
+            PVI.keymap = Keybindings.createKeymap(LegacyKeys.toOverrides(cfg.keys));
         },
 
         // for backward compatibility with Extension rule
@@ -4223,6 +4286,7 @@
                     PVI.freeze = !cfg.hz.deactivate;
                     cfg._freezeTriggerEventKey = cfg.hz.actTrigger.toLowerCase() + "Key";
                     PVI.convertSieveRegexes();
+                    PVI.loadKeymap();
                     var pageLoaded = function () {
                         doc.removeEventListener("DOMContentLoaded", pageLoaded);
                         if (doc.body) doc.body.IMGS_c = true;
