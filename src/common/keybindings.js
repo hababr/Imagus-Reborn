@@ -445,7 +445,7 @@ var Keybindings = (() => {
                     actionId: entry.action.id,
                     binding: entry.binding,
                     severity: shadowedCount === activeContexts.length ? "conflict" : "overlap",
-                    shadowedBy: [...winners],
+                    shadowedBy: [...winners].sort((first, second) => actionById.get(first).priority - actionById.get(second).priority),
                 });
             });
         }

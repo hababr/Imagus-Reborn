@@ -2,8 +2,9 @@
 
 // The options page's shortcut editor.  It lists every action from common/keybindings.js by
 // group, and lets the user search them, add bindings by pressing keys, remove bindings, and
-// restore defaults.  It edits a working copy; options.js saves `getOverrides()` with the rest
-// of the settings.
+// restore defaults.  It reports bindings that share a key with a higher-priority action, and
+// offers to remove one side.  It edits a working copy; options.js saves `getOverrides()` with
+// the rest of the settings.
 var ShortcutEditor = (() => {
     const isMac = /Mac/.test(navigator.platform);
     const formatChord = chord => Keybindings.formatChord(chord, { mac: isMac });
@@ -16,6 +17,9 @@ var ShortcutEditor = (() => {
     let recording = null;
     let chordFilter = null;
     let elements = {};
+    // the latest overlap analysis: shadowed bindings, and the bindings that shadow them
+    let findingsByAction = new Map();
+    let sharingByAction = new Map();
 
     function element(tag, attributes = {}, children = []) {
         const node = document.createElement(tag);
@@ -51,12 +55,16 @@ var ShortcutEditor = (() => {
             onclick: () => startRecording({ forSearch: true }),
         });
         elements.modifiedOnly = element("input", { type: "checkbox", id: "shortcut_modified_only", onchange: render });
+        elements.problemsOnly = element("input", { type: "checkbox", id: "shortcut_problems_only", onchange: render });
+        elements.summary = element("span", { className: "shortcut-summary" });
         elements.list = element("div", { className: "shortcut-list" });
         container.append(
             element("div", { className: "shortcut-toolbar" }, [
                 elements.search,
                 elements.recordSearch,
                 element("label", {}, [elements.modifiedOnly, " Changed only"]),
+                element("label", {}, [elements.problemsOnly, " Conflicts and overlaps only"]),
+                elements.summary,
                 element("span", { className: "shortcut-toolbar-spacer" }),
                 element("button", { type: "button", className: "shortcut-reset-all", text: "Restore all defaults", onclick: resetAll }),
             ]),
@@ -125,6 +133,7 @@ var ShortcutEditor = (() => {
 
     function matchesFilters(action) {
         if (elements.modifiedOnly.checked && !isModified(action.id)) return false;
+        if (elements.problemsOnly.checked && !findingsByAction.has(action.id) && !sharingByAction.has(action.id)) return false;
         const bindings = workingBindings.get(action.id);
         if (chordFilter) return bindings.some(binding => binding.key === chordFilter);
         const query = elements.search.value.trim().toLowerCase();
@@ -136,7 +145,39 @@ var ShortcutEditor = (() => {
 
     // ---- Rendering ----
 
+    function isDefaultBinding(actionId, chord) {
+        return Keybindings.defaultBindings(actionId).some(binding => binding.key === chord);
+    }
+
+    // Finds the bindings that share a key with a higher-priority action.  Overlaps where every
+    // binding involved is a default are left out, because the defaults are designed that way.
+    function analyze() {
+        const settings = { singleArrowSeek: !!$("hz_singleArrowTimeJumpInAlbum")?.checked };
+        const findings = Keybindings.analyzeOverlaps(Keybindings.createKeymap(getOverrides()), settings)
+            .filter(finding => finding.severity === "conflict" ||
+                !isDefaultBinding(finding.actionId, finding.chord) ||
+                finding.shadowedBy.some(winnerId => !isDefaultBinding(winnerId, finding.chord)));
+        findingsByAction = new Map();
+        sharingByAction = new Map();
+        for (const finding of findings) {
+            if (!findingsByAction.has(finding.actionId)) findingsByAction.set(finding.actionId, []);
+            findingsByAction.get(finding.actionId).push(finding);
+            for (const winnerId of finding.shadowedBy) {
+                if (!sharingByAction.has(winnerId)) sharingByAction.set(winnerId, []);
+                sharingByAction.get(winnerId).push(finding);
+            }
+        }
+        const conflictCount = findings.filter(finding => finding.severity === "conflict").length;
+        const overlapCount = findings.length - conflictCount;
+        const parts = [];
+        if (conflictCount) parts.push(`${conflictCount} conflict${conflictCount === 1 ? "" : "s"}`);
+        if (overlapCount) parts.push(`${overlapCount} overlap${overlapCount === 1 ? "" : "s"}`);
+        elements.summary.textContent = parts.length ? "⚠ " + parts.join(" · ") : "";
+        elements.summary.classList.toggle("has-conflicts", conflictCount > 0);
+    }
+
     function render() {
+        analyze();
         const groups = Keybindings.GROUPS.map(group => {
             const rows = Keybindings.ACTIONS.filter(action => action.group === group.id && matchesFilters(action)).map(renderRow);
             if (!rows.length) return null;
@@ -171,12 +212,44 @@ var ShortcutEditor = (() => {
                 disabled: !modified,
                 onclick: () => resetAction(action.id),
             }),
+            ...(findingsByAction.get(action.id) || []).map(finding => renderFinding(action, finding)),
+        ]);
+    }
+
+    const quotedLabel = actionId => `“${Keybindings.getAction(actionId).label}”`;
+
+    function renderFinding(action, finding) {
+        const chordText = formatChord(finding.chord);
+        const winners = finding.shadowedBy.map(quotedLabel).join(" and ");
+        const message = finding.severity === "conflict"
+            ? `${chordText} never runs this action: ${winners} has priority wherever it applies.`
+            : `${chordText} runs ${winners} instead where both apply.`;
+        return element("div", { className: "shortcut-finding " + finding.severity }, [
+            element("span", { text: message }),
+            element("button", { type: "button", text: `Remove ${chordText} here`, onclick: () => removeBinding(action.id, finding.chord) }),
+            ...finding.shadowedBy.map(winnerId => element("button", {
+                type: "button",
+                text: `Remove it from ${quotedLabel(winnerId)}`,
+                onclick: () => removeBinding(winnerId, finding.chord),
+            })),
         ]);
     }
 
     function renderChip(action, binding) {
-        const narrowed = binding.when ? `Only when: ${Keybindings.describeWhen(binding.when)}` : "";
-        return element("span", { className: "shortcut-chip" + (binding.when ? " narrowed" : ""), title: narrowed || undefined }, [
+        const notes = [];
+        const classes = ["shortcut-chip"];
+        if (binding.when) {
+            classes.push("narrowed");
+            notes.push(`Only when: ${Keybindings.describeWhen(binding.when)}`);
+        }
+        const ownFinding = (findingsByAction.get(action.id) || []).find(finding => finding.chord === binding.key);
+        if (ownFinding) classes.push(ownFinding.severity);
+        const sharedWith = (sharingByAction.get(action.id) || []).filter(finding => finding.chord === binding.key);
+        if (sharedWith.length) {
+            classes.push("shared");
+            notes.push(`Takes priority over ${sharedWith.map(finding => quotedLabel(finding.actionId)).join(" and ")}`);
+        }
+        return element("span", { className: classes.join(" "), title: notes.join("\n") || undefined }, [
             element("kbd", { text: formatChord(binding.key) }),
             element("button", { type: "button", className: "shortcut-remove", title: "Remove", text: "×", onclick: () => removeBinding(action.id, binding.key) }),
         ]);

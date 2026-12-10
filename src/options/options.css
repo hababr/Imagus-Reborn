@@ -1037,3 +1037,35 @@ section.warning {
 .shortcut-empty {
     color: #888;
 }
+.shortcut-summary {
+    color: #a66b00;
+}
+.shortcut-summary.has-conflicts {
+    color: #c00;
+}
+.shortcut-chip.conflict {
+    border-color: #d33;
+    background: #fff0f0;
+}
+.shortcut-chip.overlap {
+    border-color: #e0a030;
+    background: #fff8e8;
+}
+.shortcut-chip.shared {
+    border-style: dashed;
+}
+.shortcut-finding {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 2px 12px;
+    font-size: 12px;
+}
+.shortcut-finding.conflict > span {
+    color: #c00;
+}
+.shortcut-finding.overlap > span {
+    color: #8a5a00;
+}
