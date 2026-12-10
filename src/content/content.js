@@ -616,7 +616,7 @@
         const shouldFullZoom = PVI.state > 2 && ((elapsed && cfg.hz.fzOnPress === 2) || (!elapsed && !PVI.fullZm && cfg.hz.fzOnPress === 1));
 
         if (shouldFullZoom) {
-            PVI.key_action({ which: 13, shiftKey: PVI.fullZm ? true : e.shiftKey });
+            PVI.runShortcutAction(PVI.fullZm || e.shiftKey ? "view.fullZoomOtherMode" : "view.fullZoom");
             pdsp(e);
             return;
         }
@@ -2864,7 +2864,7 @@
                     download();
                     break;
                 case "goto":
-                    PVI.key_action({ which: 35, shiftKey: true });
+                    PVI.runShortcutAction("album.jump");
                     break;
                 case "preferences":
                     Port.send({ cmd: "options" });
@@ -3263,6 +3263,21 @@
             };
         },
 
+        // Runs an action directly, for the toolbar, the mouse wheel, and right-click full-zoom,
+        // so they keep working however the action's keys are bound.  Like a key press, it's
+        // forwarded from an iframe to the top frame, and it does nothing outside the action's
+        // context.
+        runShortcutAction: function (actionId, e = {}) {
+            if (PVI.iFrame) {
+                chrome.runtime.sendMessage({ cmd: "from_frame", shortcutAction: actionId, event: serializeEvent(e) });
+                return;
+            }
+            if (!e.repeat && PVI.keyup_freeze_on) PVI.keyup_freeze();
+            const isActive = Keybindings.compileWhen(Keybindings.getAction(actionId).when);
+            if (!isActive(PVI.shortcutContext())) return;
+            return shortcutActions[actionId](e);
+        },
+
         loadKeymap: function () {
             // LEGACY-KEYS: bindings come from the old `keys` settings until they're stored
             PVI.keymap = Keybindings.createKeymap(LegacyKeys.toOverrides(cfg.keys));
@@ -3301,9 +3316,9 @@
                 let wheelDown = cfg.hz.invertWheel ? e.deltaY < 0 : e.deltaY > 0;
                 if (target.closest(".vjs-volume-panel")) {
                     if (cfg.hz.mediaVolOrient === "vertical" && !cfg.hz.invertWheel) wheelDown = !wheelDown;
-                    PVI.key_action({ which: wheelDown ? 38 : 40, target: PVI.CNT });
-                } else {
-                    PVI.key_action({ which: wheelDown ? 39 : 37, ctrlKey: true, target: PVI.CNT });
+                    PVI.runShortcutAction(wheelDown ? "media.volumeUp" : "media.volumeDown");
+                } else if (PVI.state === 4) {
+                    PVI.runShortcutAction(wheelDown ? "media.forward" : "media.back");
                 }
                 return;
 
@@ -3977,7 +3992,9 @@
                     stopPropagation: () => {},
                     stopImmediatePropagation: () => {},
                 };
-                if (event.type === "keydown" || d.action === "key_action") {
+                if (d.shortcutAction) {
+                    PVI.runShortcutAction(d.shortcutAction, event);
+                } else if (event.type === "keydown" || d.action === "key_action") {
                     PVI.key_action(event);
                 } else if (event.type === "mousedown") {
                     onMouseDown(event);
