@@ -3279,8 +3279,9 @@
         },
 
         loadKeymap: function () {
-            // LEGACY-KEYS: bindings come from the old `keys` settings until they're stored
-            PVI.keymap = Keybindings.createKeymap(LegacyKeys.toOverrides(cfg.keys));
+            PVI.keymap = Keybindings.createKeymap(cfg.keybindings);
+            // LEGACY-KEYS: sieve rules may read the old single-key settings
+            cfg.keys = LegacyKeys.view(PVI.keymap);
         },
 
         // for backward compatibility with Extension rule

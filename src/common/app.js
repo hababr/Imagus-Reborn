@@ -121,7 +121,7 @@ if (useUserScriptPort) {
 }
 
 async function readCfg() {
-    let resp = await Port.send({ cmd: "cfg_get", keys: ["hz", "keys", "tls", "grants", "grantUrls", "sieve", "sieveUpdateLast", "sieveRepository"] });
+    let resp = await Port.send({ cmd: "cfg_get", keys: ["hz", "keybindings", "keys", "tls", "grants", "grantUrls", "sieve", "sieveUpdateLast", "sieveRepository"] });
 
     if (!resp?.cfg) return;
     cfg = resp.cfg;

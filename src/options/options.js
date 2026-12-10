@@ -293,12 +293,15 @@ var load = function () {
         fld = fields[i];
         if (fld.disabled || fld.readOnly) continue;
         pref = fld.name.split("_");
-        if (!prefs[pref[0]])
+        if (!prefs[pref[0]]) {
             try {
                 prefs[pref[0]] = JSON.parse(cfg[pref[0]] || "{}");
             } catch (ex) {
                 prefs[pref[0]] = cfg[pref[0]];
             }
+            // LEGACY-KEYS: new installs store no `keys`, so show the old defaults
+            if (pref[0] === "keys") prefs.keys = { ...LegacyKeys.DEFAULT_KEYS, ...prefs.keys };
+        }
         if (pref[0] === "tls" && pref[1] === "sendToHosts") {
             if (Array.isArray(prefs.tls[pref[1]])) {
                 const shosts = [];
@@ -353,7 +356,7 @@ var load = function () {
         }
     }
 
-    const fzExtra = [cfg.keys.mOrig, cfg.keys.mFit, cfg.keys.mFitBoth, cfg.keys.mFitW, cfg.keys.mFitH, cfg.keys.mZoomLock].filter(Boolean).map(k => `<b>${k}</b>`).join(", ");
+    const fzExtra = [prefs.keys.mOrig, prefs.keys.mFit, prefs.keys.mFitBoth, prefs.keys.mFitW, prefs.keys.mFitH, prefs.keys.mZoomLock].filter(Boolean).map(k => `<b>${k}</b>`).join(", ");
     document.querySelector("label[for='keys_hz-fullZm'] .extra").innerHTML = fzExtra ? ", " + fzExtra : "";
 };
 
@@ -436,8 +439,8 @@ var download = function (data, filename, exportAsText) {
 };
 
 var prefs = function (data, options, ev) {
-    var i,
-        pref_keys = ["hz", "keys", "tls", "grants", "grantUrls"];
+    // LEGACY-KEYS: `keys` is still exported, so older versions can import the file
+    var pref_keys = ["hz", "keybindings", "keys", "tls", "grants", "grantUrls"];
     if (typeof data === "object") {
         if (JSON.stringify(data) === "{}") return false;
         if ((options || {}).clear) chrome.runtime.sendMessage({ cmd: "cfg_del", keys: Object.keys(data) });
@@ -446,7 +449,7 @@ var prefs = function (data, options, ev) {
         return;
     }
     data = {};
-    for (i = 0; i < 5; ++i) if (pref_keys[i] in cfg) data[pref_keys[i]] = cfg[pref_keys[i]];
+    for (const key of pref_keys) if (key in cfg) data[key] = cfg[key];
     download(JSON.stringify(data, null, 2), app.name + "-conf.json", ev.ctrlKey);
 };
 

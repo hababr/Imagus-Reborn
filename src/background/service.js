@@ -242,9 +242,29 @@ async function updatePrefs(prefs, callback) {
     let newPrefs = {};
     let changes = {};
 
+    // LEGACY-KEYS: Shortcuts used to be stored as single keys in `keys`.  Convert them to
+    // keybinding overrides when settings exported before the change are imported, and once
+    // for stored settings.  The `keys` values themselves are kept as they were, so a
+    // downgrade still finds them.
+    if (prefs.keys && typeof prefs.keys === "object") {
+        changes.keys = prefs.keys;
+        if (prefs.keybindings === undefined) {
+            prefs.keybindings = LegacyKeys.toOverrides(prefs.keys);
+        }
+    } else if (prefs.keybindings === undefined && storedPrefs.keybindings === undefined) {
+        const { keys: storedKeys } = await cfg.get("keys");
+        if (storedKeys) {
+            prefs.keybindings = LegacyKeys.toOverrides(storedKeys);
+        }
+    }
+
     for (let key in defaults) {
         let isChanged = false;
-        if (typeof defaults[key] === "object") {
+        if (key === "keybindings") {
+            // replaced as a whole, so removing an action's override restores its defaults
+            newPrefs[key] = Keybindings.sanitizeOverrides(prefs[key] ?? storedPrefs[key] ?? defaults[key]);
+            isChanged = true;
+        } else if (typeof defaults[key] === "object") {
             isChanged = true;
             if (Array.isArray(defaults[key])) {
                 newPrefs[key] = prefs[key] || storedPrefs[key] || defaults[key];
@@ -787,7 +807,7 @@ function initTab(sender, sendResponse) {
             hz: cachedPrefs.hz,
             sieve: cachedPrefs.sieve,
             tls: cachedPrefs.tls,
-            keys: cachedPrefs.keys,
+            keybindings: cachedPrefs.keybindings,
             grantUrls: cachedPrefs.grantUrls,
             app: { name: manifest.name, version: manifest.version },
             messages: scriptMessages,
