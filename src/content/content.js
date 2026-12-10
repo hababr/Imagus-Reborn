@@ -2836,6 +2836,45 @@
                 if (PVI.fireHide) PVI.m_over({ relatedTarget: PVI.TRG });
             } else releaseFreeze(e);
         },
+        // A lone modifier bound as a shortcut (the chord "shift", say) runs when it's tapped:
+        // pressed and released with no other key, click, or wheel input in between.  That keeps it
+        // working as a modifier for every other shortcut, click, and wheel action.  The activation
+        // trigger can't be tapped this way, since holding it already means something.  In an
+        // iframe, the tap is tracked in the frame (where its clicks and wheel input happen), and
+        // only a completed tap's release is forwarded to the top frame, which runs the action.
+        trackModifierTap: function (e) {
+            if (e.repeat) return;
+            // a new modifier press ends any earlier tap, so a second modifier makes it a chord
+            PVI.cancelModifierTap();
+
+            const [modifier, combination] = shortcut.key(e);
+            if (combination !== modifier || e.metaKey) return;
+            if (modifier === cfg.hz.actTrigger || !PVI.keymap?.entriesFor(modifier).length) return;
+
+            PVI.tappedModifier = modifier;
+            win.addEventListener("keyup", PVI.keyup_modifierTap, true);
+            win.addEventListener("mousedown", PVI.cancelModifierTap, true);
+            win.addEventListener("wheel", PVI.cancelModifierTap, { capture: true, passive: true });
+        },
+        cancelModifierTap: function () {
+            if (!PVI.tappedModifier) return;
+            PVI.tappedModifier = null;
+            win.removeEventListener("keyup", PVI.keyup_modifierTap, true);
+            win.removeEventListener("mousedown", PVI.cancelModifierTap, true);
+            win.removeEventListener("wheel", PVI.cancelModifierTap, true);
+        },
+        keyup_modifierTap: function (e) {
+            const chord = PVI.tappedModifier;
+            if (!chord || shortcut.key(e)[0] !== chord) return;
+            PVI.cancelModifierTap();
+            if (PVI.iFrame) {
+                chrome.runtime.sendMessage({ cmd: "from_frame", event: serializeEvent(e) });
+                return;
+            }
+            const inTextInput = !!cfg.hz.scOffInInput && isTextInput(e.target);
+            const match = PVI.keymap.resolve(chord, PVI.shortcutContext(), { inTextInput });
+            if (match) shortcutActions[match.action.id](e);
+        },
         keyup_freeze: function (e) {
             if (!e || shortcut.key(e)[0] === cfg.hz.actTrigger) {
                 PVI.freeze = !cfg.hz.deactivate;
@@ -2925,6 +2964,11 @@
                         action: "key_action",
                         event: serializeEvent(e),
                     });
+                    // a release ends a tap in its own listener (keyup_modifierTap)
+                    if (e.type !== "keyup") {
+                        if (shortcut.isModifier(e)) PVI.trackModifierTap(e);
+                        else PVI.cancelModifierTap();
+                    }
                 }
                 return;
             }
@@ -2935,6 +2979,7 @@
             }
 
             if (shortcut.isModifier(e)) {
+                PVI.trackModifierTap(e);
                 if (PVI.keyup_freeze_on || typeof PVI.freeze === "number") return;
                 if (!e.repeat && PVI.fullZm && (e.shiftKey || e.altKey || e.ctrlKey)) PVI.m_move(e);
                 if (e.repeat || shortcut.key(e)[0] !== cfg.hz.actTrigger) return;
@@ -2946,6 +2991,8 @@
                 win.addEventListener("keyup", PVI.keyup_freeze, true);
                 return;
             }
+
+            PVI.cancelModifierTap();
 
             if (!e.repeat) {
                 if (PVI.keyup_freeze_on) PVI.keyup_freeze();
@@ -4001,6 +4048,8 @@
                     onMouseDown(event);
                 } else if (event.type === "contextmenu") {
                     onContextMenu(event);
+                } else if (event.type === "keyup") {
+                    PVI.keyup_modifierTap(event);
                 }
                 return;
             }

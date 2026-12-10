@@ -813,6 +813,7 @@ window.addEventListener(
         ShortcutEditor.init($("shortcut_editor"));
         ShortcutEditor.load(cfg.keybindings);
         $("hz_singleArrowTimeJumpInAlbum").addEventListener("change", ShortcutEditor.render);
+        document.querySelector('[name="hz_actTrigger"]').addEventListener("change", ShortcutEditor.render);
         applyCustomCssOptions();
 
         const { active_options_page } = await chrome.storage.local.get("active_options_page");

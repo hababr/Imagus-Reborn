@@ -157,6 +157,12 @@ var ShortcutEditor = (() => {
             .filter(finding => finding.severity === "conflict" ||
                 !isDefaultBinding(finding.actionId, finding.chord) ||
                 finding.shadowedBy.some(winnerId => !isDefaultBinding(winnerId, finding.chord)));
+        const activationTrigger = document.querySelector('[name="hz_actTrigger"]')?.value;
+        for (const [actionId, bindings] of workingBindings) {
+            if (bindings.some(binding => binding.key === activationTrigger)) {
+                findings.push({ chord: activationTrigger, actionId, severity: "conflict", shadowedBy: [], isActivationTrigger: true });
+            }
+        }
         findingsByAction = new Map();
         sharingByAction = new Map();
         for (const finding of findings) {
@@ -201,7 +207,7 @@ var ShortcutEditor = (() => {
             element("div", { className: "shortcut-bindings" }, [
                 ...chips,
                 isRecordingHere
-                    ? element("span", { className: "shortcut-chip recording", tabindex: "0", text: "Press a key or mouse button (Esc cancels)" })
+                    ? element("span", { className: "shortcut-chip recording", tabindex: "0", text: "Press a key or mouse button, or tap a modifier (Esc cancels)" })
                     : element("button", { type: "button", className: "shortcut-add", title: "Add a shortcut", text: "+", onclick: () => startRecording({ actionId: action.id }) }),
             ]),
             element("button", {
@@ -220,6 +226,12 @@ var ShortcutEditor = (() => {
 
     function renderFinding(action, finding) {
         const chordText = formatChord(finding.chord);
+        if (finding.isActivationTrigger) {
+            return element("div", { className: "shortcut-finding conflict" }, [
+                element("span", { text: `${chordText} never runs this action: holding that key activates pop-ups, so tapping it can't be a shortcut.` }),
+                element("button", { type: "button", text: `Remove ${chordText} here`, onclick: () => removeBinding(action.id, finding.chord) }),
+            ]);
+        }
         const winners = finding.shadowedBy.map(quotedLabel).join(" and ");
         const message = finding.severity === "conflict"
             ? `${chordText} never runs this action: ${winners} has priority wherever it applies.`
@@ -259,6 +271,8 @@ var ShortcutEditor = (() => {
 
     const MOUSE_BUTTONS = new Set([1, 3, 4]);
     let swallowsMouseRelease = false;
+    // a modifier pressed by itself during recording; releasing it untouched records a tap
+    let pendingTap = null;
 
     function startRecording(target) {
         stopRecording();
@@ -266,13 +280,15 @@ var ShortcutEditor = (() => {
         if (target.forSearch) {
             elements.recordSearch.classList.add("active");
             elements.search.value = "";
-            elements.search.placeholder = "Press a key or mouse button (Esc cancels)";
+            elements.search.placeholder = "Press a key or mouse button, or tap a modifier (Esc cancels)";
         } else {
             render();
             elements.list.querySelector(".shortcut-chip.recording")?.focus();
         }
         // capture phase on window, ahead of the page's own shortcuts (such as Ctrl+S to save)
+        pendingTap = null;
         window.addEventListener("keydown", onRecordKeyDown, true);
+        window.addEventListener("keyup", onRecordKeyUp, true);
         window.addEventListener("mousedown", onRecordMouseDown, true);
         window.addEventListener("mouseup", swallowMouseRelease, true);
         window.addEventListener("auxclick", swallowMouseRelease, true);
@@ -285,6 +301,7 @@ var ShortcutEditor = (() => {
         recording = null;
         elements.recordSearch?.classList.toggle("active", !!chordFilter);
         window.removeEventListener("keydown", onRecordKeyDown, true);
+        window.removeEventListener("keyup", onRecordKeyUp, true);
         window.removeEventListener("mousedown", onRecordMouseDown, true);
         swallowsMouseRelease = keepSwallowingRelease;
         if (!keepSwallowingRelease) {
@@ -313,13 +330,25 @@ var ShortcutEditor = (() => {
     function onRecordKeyDown(e) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        if (e.repeat || shortcut.isModifier(e)) return;
+        if (e.repeat) return;
+        if (shortcut.isModifier(e)) {
+            const [modifier, combination] = shortcut.key(e);
+            pendingTap = combination === modifier && !e.metaKey ? modifier : null;
+            return;
+        }
+        pendingTap = null;
         const hasModifiers = e.ctrlKey || e.shiftKey || e.altKey || e.metaKey;
         if (e.key === "Escape" && !hasModifiers) {
             finishRecording(null);
             return;
         }
         finishRecording(shortcut.chord(e) || null);
+    }
+
+    function onRecordKeyUp(e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (pendingTap && shortcut.key(e)[0] === pendingTap) finishRecording(pendingTap);
     }
 
     function onRecordMouseDown(e) {
