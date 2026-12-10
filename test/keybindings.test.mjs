@@ -78,6 +78,12 @@ test("when expressions compile and evaluate", () => {
     }
 });
 
+test("when expressions describe themselves readably", () => {
+    assert.equal(Keybindings.describeWhen("popup && video"), "Pop-up · Video/audio");
+    assert.equal(Keybindings.describeWhen("!album || singleArrowSeek"), "not Album, or Single-arrow seeking");
+    assert.equal(Keybindings.describeWhen(""), "");
+});
+
 test("stock bindings have no conflicts", () => {
     for (const singleArrowSeek of [false, true]) {
         const findings = Keybindings.analyzeOverlaps(Keybindings.createKeymap({}), { singleArrowSeek });

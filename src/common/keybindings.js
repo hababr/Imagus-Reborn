@@ -255,6 +255,26 @@ var Keybindings = (() => {
         return evaluate;
     }
 
+    const CONTEXT_LABELS = {
+        pending: "Pending pop-up",
+        popup: "Pop-up",
+        visible: "Shown pop-up",
+        fullZm: "Full-zoom",
+        album: "Album",
+        video: "Video/audio",
+        image: "Image",
+        singleArrowSeek: "Single-arrow seeking",
+    };
+
+    // Short, readable form of a when expression for the options page, e.g.,
+    // "!album || singleArrowSeek" → "not Album, or Single-arrow seeking".
+    function describeWhen(expression) {
+        const tokens = (expression || "").match(/&&|\|\||[!()]|[A-Za-z]+/g) || [];
+        return tokens
+            .map(token => ({ "&&": " · ", "||": ", or ", "!": "not ", "(": "(", ")": ")" })[token] ?? CONTEXT_LABELS[token] ?? token)
+            .join("");
+    }
+
     function combineWhen(actionWhen, bindingWhen) {
         if (!actionWhen) return bindingWhen || "";
         if (!bindingWhen) return actionWhen;
@@ -453,6 +473,7 @@ var Keybindings = (() => {
         formatChord,
         compileWhen,
         combineWhen,
+        describeWhen,
         defaultBindings,
         sanitizeOverrides,
         overridesFromBindings,
