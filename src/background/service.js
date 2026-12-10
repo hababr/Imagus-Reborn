@@ -730,7 +730,12 @@ async function doRegisterContentScripts() {
                 matches: ["<all_urls>"],
                 runAt: "document_idle",
                 world: "USER_SCRIPT",
-                js: [{ file: "common/app.js" }, { file: "content/content.js" }],
+                js: [
+                    { file: "common/app.js" },
+                    { file: "common/keybindings.js" },
+                    { file: "common/keybindings-legacy.js" }, // LEGACY-KEYS
+                    { file: "content/content.js" },
+                ],
             },
         ]);
     } catch(error) {
