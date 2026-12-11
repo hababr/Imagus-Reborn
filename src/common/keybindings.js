@@ -40,15 +40,23 @@ var Keybindings = (() => {
         { id: "general", label: "General" },
     ];
 
-    const visibleOnly = when => ({ key: when, when: "visible" });
-    const seekInAlbumOnlyIfSet = key => ({ key, when: "!album || singleArrowSeek" });
+    // Right/Left seek a video, but in an album they step through the items instead, unless the
+    // single-arrow option is on.
+    const seekInAlbumOnlyIfSet = key => ({
+        key,
+        when: "!album || singleArrowSeek",
+        // (a word joiner after the slash keeps "Right/Left" on one line)
+        note: "in albums, only when “Use single Right/\u2060Left keys to seek videos in albums” is on",
+    });
 
     // The order of this list is the priority order: when one chord is bound to several actions
     // that are active at the same time, the first one listed runs.
     //
     // Fields:
     // - `when`: where the action works (all of its bindings).
-    // - `defaults`: chords, or { key, when } objects whose `when` further narrows that binding.
+    // - `defaults`: chords, or { key, when, note } objects.  The `when` narrows that binding
+    //   further, and the `note` explains it in the shortcut editor.  Only defaults can narrow a
+    //   binding this way; the editor adds plain bindings.
     // - `shiftFallback: false`: Shift + an unbound chord never falls back to this action
     //   (see `resolve()`).
     // - `inTextInput: true`: runs even while typing, when shortcuts are otherwise off there.
@@ -70,12 +78,12 @@ var Keybindings = (() => {
         { id: "view.fullZoom", group: "view", label: "Enter or leave full-zoom", when: "popup", defaults: ["Z", "Enter"] },
         { id: "view.fullZoomOtherMode", group: "view", label: "Enter full-zoom in the other move mode, or switch modes", when: "popup", defaults: ["shift+Z", "shift+Enter"] },
         { id: "media.controls", group: "media", label: "Show or hide the player controls", when: "popup && video", defaults: ["shift+Space"] },
-        { id: "media.forward", group: "media", label: "Forward 5 seconds", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("Right"), visibleOnly("ctrl+Right")] },
-        { id: "media.back", group: "media", label: "Back 5 seconds", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("Left"), visibleOnly("ctrl+Left")] },
-        { id: "media.forwardLong", group: "media", label: "Forward 15 seconds", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("shift+Right"), visibleOnly("ctrl+shift+Right")] },
-        { id: "media.backLong", group: "media", label: "Back 15 seconds", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("shift+Left"), visibleOnly("ctrl+shift+Left")] },
-        { id: "media.volumeUp", group: "media", label: "Volume up", when: "popup && video", defaults: ["Up", visibleOnly("ctrl+Up"), visibleOnly("ctrl+shift+Up")] },
-        { id: "media.volumeDown", group: "media", label: "Volume down", when: "popup && video", defaults: ["Down", visibleOnly("ctrl+Down"), visibleOnly("ctrl+shift+Down")] },
+        { id: "media.forward", group: "media", label: "Forward 5 seconds", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("Right"), "ctrl+Right"] },
+        { id: "media.back", group: "media", label: "Back 5 seconds", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("Left"), "ctrl+Left"] },
+        { id: "media.forwardLong", group: "media", label: "Forward 15 seconds", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("shift+Right"), "ctrl+shift+Right"] },
+        { id: "media.backLong", group: "media", label: "Back 15 seconds", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("shift+Left"), "ctrl+shift+Left"] },
+        { id: "media.volumeUp", group: "media", label: "Volume up", when: "popup && video", defaults: ["Up", "ctrl+Up"] },
+        { id: "media.volumeDown", group: "media", label: "Volume down", when: "popup && video", defaults: ["Down", "ctrl+Down"] },
         { id: "media.faster", group: "media", label: "Faster", when: "popup && video", defaults: ["shift+Up"] },
         { id: "media.slower", group: "media", label: "Slower", when: "popup && video", defaults: ["shift+Down"] },
         { id: "album.next", group: "album", label: "Next item", when: "popup && album", defaults: ["Space", "Right", "PgDn"] },
@@ -113,7 +121,7 @@ var Keybindings = (() => {
         { id: "open.sendTo", group: "open", label: "Send the image to the marked sites", when: "popup && image", defaults: ["S"] },
         { id: "open.sendToBackground", group: "open", label: "Send the image to the marked sites, in background tabs", when: "popup && image", defaults: ["shift+S"] },
         { id: "open.tab", group: "open", label: "Open in a new tab", when: "popup", defaults: ["O"] },
-        { id: "open.backgroundTab", group: "open", label: "Open in a background tab", when: "popup", defaults: ["shift+O", visibleOnly("ctrl+shift+O")] },
+        { id: "open.backgroundTab", group: "open", label: "Open in a background tab", when: "popup", defaults: ["shift+O", "ctrl+shift+O"] },
         { id: "open.window", group: "open", label: "Open in a popup window", when: "visible", defaults: ["ctrl+O"] },
         { id: "general.preferences", group: "general", label: "Open the preferences", when: "popup", defaults: ["P"] },
         { id: "media.mute", group: "media", label: "Mute or unmute", when: "popup && video", defaults: ["M"] },
@@ -273,6 +281,15 @@ var Keybindings = (() => {
         return tokens
             .map(token => ({ "&&": " · ", "||": ", or ", "!": "not ", "(": "(", ")": ")" })[token] ?? CONTEXT_LABELS[token] ?? token)
             .join("");
+    }
+
+    // Explains a binding's own context, in a sentence fragment: the matching default's note, or a
+    // generic description for a narrowed binding that came from elsewhere (an import, say).
+    function bindingNote(actionId, binding) {
+        if (!binding.when) return "";
+        const matchingDefault = actionById.get(actionId)?.defaults.find(entry =>
+            typeof entry === "object" && normalizeChord(entry.key) === binding.key && entry.when === binding.when);
+        return matchingDefault?.note || `only when: ${describeWhen(binding.when)}`;
     }
 
     function combineWhen(actionWhen, bindingWhen) {
@@ -474,6 +491,7 @@ var Keybindings = (() => {
         compileWhen,
         combineWhen,
         describeWhen,
+        bindingNote,
         defaultBindings,
         sanitizeOverrides,
         overridesFromBindings,

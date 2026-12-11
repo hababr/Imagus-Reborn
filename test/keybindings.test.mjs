@@ -84,6 +84,20 @@ test("when expressions describe themselves readably", () => {
     assert.equal(Keybindings.describeWhen(""), "");
 });
 
+test("only the arrow-key seek defaults have their own context, each with a note", () => {
+    const narrowed = Keybindings.ACTIONS.flatMap(action =>
+        Keybindings.defaultBindings(action.id).filter(binding => binding.when).map(binding => `${action.id} ${binding.key}`));
+    assert.deepEqual(plain(narrowed), ["media.forward Right", "media.back Left", "media.forwardLong shift+Right", "media.backLong shift+Left"]);
+    for (const entry of narrowed) {
+        const [actionId, chord] = entry.split(" ");
+        const binding = Keybindings.defaultBindings(actionId).find(candidate => candidate.key === chord);
+        assert.match(Keybindings.bindingNote(actionId, binding), /^in albums, only when “Use single Right\/\u2060Left keys to seek videos in albums” is on$/);
+    }
+    // a narrowed binding that isn't a default gets a generic note; a plain one gets none
+    assert.equal(Keybindings.bindingNote("view.rotateLeft", { key: "J", when: "album" }), "only when: Album");
+    assert.equal(Keybindings.bindingNote("view.rotateLeft", { key: "E", when: "" }), "");
+});
+
 test("stock bindings have no conflicts", () => {
     for (const singleArrowSeek of [false, true]) {
         const findings = Keybindings.analyzeOverlaps(Keybindings.createKeymap({}), { singleArrowSeek });
@@ -186,7 +200,7 @@ test("customized legacy keys migrate with their implied variants", () => {
         "open.sendTo": [],
         "open.sendToBackground": [],
         "open.tab": ["T"],
-        "open.backgroundTab": ["shift+T", { key: "ctrl+shift+T", when: "visible" }],
+        "open.backgroundTab": ["shift+T", "ctrl+shift+T"],
         "open.window": ["ctrl+T"],
     });
 });
@@ -204,7 +218,7 @@ test("the second full-zoom key and the fullscreen keys migrate", () => {
 test("a mouse button for opening tabs keeps its old tab types", () => {
     const middle = plain(LegacyKeys.toOverrides({ openTab: "M1" }));
     assert.deepEqual(middle["open.tab"], []);
-    assert.deepEqual(middle["open.backgroundTab"], ["M1", { key: "ctrl+M1", when: "visible" }]);
+    assert.deepEqual(middle["open.backgroundTab"], ["M1", "ctrl+M1"]);
     assert.deepEqual(middle["open.window"], []);
     const back = plain(LegacyKeys.toOverrides({ openTab: "M3" }));
     assert.deepEqual(back["open.tab"], ["M3"]);

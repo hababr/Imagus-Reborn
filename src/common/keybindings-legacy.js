@@ -57,7 +57,6 @@ var LegacyKeys = (() => {
         }
         const key = name => (typeof merged[name] === "string" && merged[name].trim()) || null;
         const prefixed = (prefix, name) => key(name) && prefix + key(name);
-        const visibleOnly = chord => chord && { key: chord, when: "visible" };
 
         // The old open-tab handler picked the tab type from the event: Shift chose a background
         // tab and Ctrl a popup window for keys, but the middle button always opened a
@@ -66,13 +65,13 @@ var LegacyKeys = (() => {
         const openTabButton = openTabKey && MOUSE_KEYS.has(openTabKey.toUpperCase()) ? openTabKey.toUpperCase() : null;
         let openBindings;
         if (openTabButton === "M1") {
-            openBindings = { tab: [], backgroundTab: ["M1", visibleOnly("ctrl+M1")], window: [] };
+            openBindings = { tab: [], backgroundTab: ["M1", "ctrl+M1"], window: [] };
         } else if (openTabButton) {
             openBindings = { tab: [openTabButton], backgroundTab: [], window: ["ctrl+" + openTabButton] };
         } else {
             openBindings = {
                 tab: [openTabKey],
-                backgroundTab: [prefixed("shift+", "openTab"), visibleOnly(prefixed("ctrl+shift+", "openTab"))],
+                backgroundTab: [prefixed("shift+", "openTab"), prefixed("ctrl+shift+", "openTab")],
                 window: [prefixed("ctrl+", "openTab")],
             };
         }

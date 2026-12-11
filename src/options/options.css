@@ -1098,6 +1098,15 @@ section.warning {
     font-size: 11px;
     color: #888;
 }
+/* Explains each default binding with its own context, under the row's shortcuts.  Size
+   containment keeps its natural width from widening the page (whose sections size to their
+   content); it wraps to the shortcuts column instead. */
+.shortcut-binding-notes {
+    margin-top: 4px;
+    contain: inline-size;
+    font-size: 11px;
+    color: #888;
+}
 .shortcut-bindings {
     display: flex;
     flex-wrap: wrap;
@@ -1133,10 +1142,6 @@ section.warning {
 }
 .shortcut-chip kbd {
     font: inherit;
-}
-.shortcut-chip.narrowed kbd::after {
-    content: "*";
-    color: #888;
 }
 /* a binding the user just recorded again, which the action already has */
 .shortcut-chip.flash {

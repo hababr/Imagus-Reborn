@@ -385,12 +385,24 @@ var ShortcutEditor = (() => {
                 element("span", { text: action.label }),
                 action.when && element("span", { className: "shortcut-context", text: Keybindings.describeWhen(action.when) }),
             ]),
-            element("div", { className: "shortcut-bindings" }, [
-                ...chips,
-                isRecordingHere ? rowListeningField(action) : rowRecordButton(action),
+            element("div", { className: "shortcut-bindings-cell" }, [
+                element("div", { className: "shortcut-bindings" }, [
+                    ...chips,
+                    isRecordingHere ? rowListeningField(action) : rowRecordButton(action),
+                ]),
+                renderBindingNotes(action),
             ]),
             ...(shadowedFindingsByAction.get(action.id) || []).map(finding => renderFinding(action, finding)),
         ]);
+    }
+
+    // A caption under the shortcuts, for each binding with its own context, naming its key, e.g.,
+    // "Right: in albums, only when … is on."
+    function renderBindingNotes(action) {
+        const notes = workingBindings.get(action.id)
+            .filter(binding => binding.when)
+            .map(binding => element("div", { text: `${formatChord(binding.key)}: ${Keybindings.bindingNote(action.id, binding)}.` }));
+        return notes.length ? element("div", { className: "shortcut-binding-notes" }, notes) : null;
     }
 
     function rowRecordButton(action) {
@@ -430,10 +442,6 @@ var ShortcutEditor = (() => {
     function renderChip(action, binding) {
         const notes = [];
         const classes = ["shortcut-chip"];
-        if (binding.when) {
-            classes.push("narrowed");
-            notes.push(`Only when: ${Keybindings.describeWhen(binding.when)}`);
-        }
         const shadowedFinding = (shadowedFindingsByAction.get(action.id) || []).find(finding => finding.chord === binding.key);
         if (shadowedFinding) classes.push(shadowedFinding.severity);
         const winningFindings = (winningFindingsByAction.get(action.id) || []).filter(finding => finding.chord === binding.key);
