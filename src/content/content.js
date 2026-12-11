@@ -3037,7 +3037,6 @@
             if (!e && PVI.fullZm) return;
             win.removeEventListener("mouseover", PVI.m_over, true);
             doc.removeEventListener("wheel", PVI.onPageScroll, true);
-            doc.documentElement.removeEventListener("mouseleave", PVI.m_leave, false);
             if (!PVI.fullZm && !cfg.hz.fzDefault && (e || !PVI.galleryState)) transitionOnce();
             PVI.fullZm = PVI.fullZm || cfg.hz.fzMode;
             if (e?.shiftKey) PVI.fullZm = PVI.fullZm === 1 ? 2 : 1;
@@ -4246,7 +4245,10 @@
             }
             e = (deinit ? "remove" : "add") + "EventListener";
             doc[e]("wheel", PVI.onPageScroll, { capture: true, passive: true });
-            if (!PVI.iFrame) doc.documentElement[e]("mouseleave", PVI.m_leave, false);
+            if (!PVI.iFrame) {
+                doc.documentElement[e]("mouseleave", PVI.m_leave, false);
+                doc[e]("mouseleave", PVI.m_leave, false);
+            }
             doc[e]("visibilitychange", PVI.onVisibilityChange, true);
             win[e]("blur", PVI.onBlur, true);
             win[e]("contextmenu", onContextMenu, true);
