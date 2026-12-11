@@ -588,7 +588,7 @@
     "message": "Niemals eine Schleife machen"
   },
   "HZ_TOOLBAR_BTNS_TIP": {
-    "message": "Mögliche Schaltflächen:\n<b>X</b> - Symbolleiste ausblenden\n<b>S</b> - Speichern (herunterladen)\n<b>O</b> - In neuem Tab/Fenster öffnen\n<b>C</b> - URL (oder Album) kopieren\n<b>T</b> - Beschriftungstext kopieren\n<b>I</b> - Bild oder Videobild kopieren\n<b>G</b> - Galerie-Modus\n<b>#</b> - Gehe zu / Suchen\n<b>R</b> - Drehen\n<b>P</b> - Einstellungen öffnen\n\nStandard: XSOCTIG#RP"
+    "message": "Mögliche Schaltflächen:\n<b>X</b> - Symbolleiste ausblenden\n<b>S</b> - Speichern (herunterladen)\n<b>O</b> - In neuem Tab/Fenster öffnen\n<b>C</b> - URL (oder Album) kopieren\n<b>T</b> - Beschriftungstext kopieren\n<b>I</b> - Bild oder Videobild kopieren\n<b>G</b> - Galerie-Modus\n<b>#</b> - Gehe zu / Suchen\n<b>R</b> - Drehen\n<b>F</b> - Vollbildmodus umschalten\n<b>P</b> - Einstellungen öffnen\n\nStandard: XSOCTIG#RP"
   },
   "IGNORE_ELEMENT": {
     "message": "Element ignorieren..."
@@ -718,5 +718,23 @@
   },
   "ASYNC_RULES": {
     "message": "Erzwingen Sie asynchrone Anfragen"
+  },
+  "FULLSCREEN": {
+    "message": "Vollbild"
+  },
+  "HZ_CURSORHINTS": {
+    "message": "Mausrad-Aktionshinweise anzeigen"
+  },
+  "HZ_DISPLAYMESSAGES": {
+    "message": "Nachrichten anzeigen"
+  },
+  "HZ_USEANIMATIONS": {
+    "message": "Verwenden Sie Animationen"
+  },
+  "SC_FULLSCREEN": {
+    "message": "Vollbild umschalten"
+  },
+  "TOOLBAR_EXPANDED": {
+    "message": "immer ausgeklappt"
   }
 }

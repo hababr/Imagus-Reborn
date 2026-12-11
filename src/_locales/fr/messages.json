@@ -588,7 +588,7 @@
     "message": "Ne jamais boucler"
   },
   "HZ_TOOLBAR_BTNS_TIP": {
-    "message": "Boutons possibles :\n<b>X</b> - masquer la barre d'outils\n<b>S</b> - enregistrer (télécharger)\n<b>O</b> - ouvrir dans un nouvel onglet/fenêtre\n<b>C</b> - copier l'URL (ou l'album)\n<b>T</b> - copier le texte de la légende\n<b>I</b> - copier une image ou une image vidéo\n<b>G</b> - mode galerie\n<b>#</b> - aller à / rechercher\n<b>R</b> - faire pivoter\n<b>P</b> - ouvrir les préférences\n\nPar défaut : XSOCTIG#RP"
+    "message": "Boutons possibles :\n<b>X</b> - masquer la barre d'outils\n<b>S</b> - enregistrer (télécharger)\n<b>O</b> - ouvrir dans un nouvel onglet/fenêtre\n<b>C</b> - copier l'URL (ou l'album)\n<b>T</b> - copier le texte de la légende\n<b>I</b> - copier une image ou une image vidéo\n<b>G</b> - mode galerie\n<b>#</b> - aller à / rechercher\n<b>R</b> - faire pivoter\n<b>F</b> - basculer en plein écran\n<b>P</b> - ouvrir les préférences\n\nPar défaut : XSOCTIG#RP"
   },
   "IGNORE_ELEMENT": {
     "message": "Ignorer l'élément..."
@@ -718,5 +718,23 @@
   },
   "ASYNC_RULES": {
     "message": "Forcer les requêtes asynchrones"
+  },
+  "FULLSCREEN": {
+    "message": "Plein écran"
+  },
+  "HZ_CURSORHINTS": {
+    "message": "Afficher les indications d'action de la molette de la souris"
+  },
+  "HZ_DISPLAYMESSAGES": {
+    "message": "Afficher les messages"
+  },
+  "HZ_USEANIMATIONS": {
+    "message": "Utiliser des animations"
+  },
+  "SC_FULLSCREEN": {
+    "message": "basculer en plein écran"
+  },
+  "TOOLBAR_EXPANDED": {
+    "message": "toujours déployée"
   }
 }

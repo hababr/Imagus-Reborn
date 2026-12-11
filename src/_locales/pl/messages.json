@@ -588,7 +588,7 @@
     "message": "Nigdy nie pętluj"
   },
   "HZ_TOOLBAR_BTNS_TIP": {
-    "message": "Możliwe przyciski:\n<b>X</b> - ukryj pasek narzędzi\n<b>S</b> - zapisz (pobierz)\n<b>O</b> - otwórz w nowej karcie/oknie\n<b>C</b> - kopiuj URL (lub album)\n<b>T</b> - kopiuj tekst podpisu\n<b>I</b> - kopiuj obraz lub klatkę wideo\n<b>G</b> - tryb galerii\n<b>#</b> - przejdź do / szukaj\n<b>R</b> - obróć\n<b>P</b> - otwórz preferencje\n\nDomyślnie: XSOCTIG#RP"
+    "message": "Możliwe przyciski:\n<b>X</b> - ukryj pasek narzędzi\n<b>S</b> - zapisz (pobierz)\n<b>O</b> - otwórz w nowej karcie/oknie\n<b>C</b> - kopiuj URL (lub album)\n<b>T</b> - kopiuj tekst podpisu\n<b>I</b> - kopiuj obraz lub klatkę wideo\n<b>G</b> - tryb galerii\n<b>#</b> - przejdź do / szukaj\n<b>R</b> - obróć\n<b>F</b> - przełącz pełny ekran\n<b>P</b> - otwórz preferencje\n\nDomyślnie: XSOCTIG#RP"
   },
   "IGNORE_ELEMENT": {
     "message": "Ignoruj ​​element..."
@@ -718,5 +718,23 @@
   },
   "ASYNC_RULES": {
     "message": "Wymuś żądania asynchroniczne"
+  },
+  "FULLSCREEN": {
+    "message": "Pełny ekran"
+  },
+  "HZ_CURSORHINTS": {
+    "message": "Pokaż wskazówki akcji kółka myszy"
+  },
+  "HZ_DISPLAYMESSAGES": {
+    "message": "Wyświetlaj komunikaty"
+  },
+  "HZ_USEANIMATIONS": {
+    "message": "Użyj animacji"
+  },
+  "SC_FULLSCREEN": {
+    "message": "przełącz pełny ekran"
+  },
+  "TOOLBAR_EXPANDED": {
+    "message": "zawsze rozwinięty"
   }
 }

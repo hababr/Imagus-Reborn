@@ -588,7 +588,7 @@
     "message": "Nikdy smyčka"
   },
   "HZ_TOOLBAR_BTNS_TIP": {
-    "message": "Možná tlačítka:\n<b>X</b> - skrýt panel nástrojů\n<b>S</b> - uložit (stáhnout)\n<b>O</b> - otevřít v novém panelu/okně\n<b>C</b> - zkopírovat URL (nebo album)\n<b>T</b> - zkopírovat text titulku\n<b>I</b> - kopírovat obrázek nebo snímek videa\n<b>G</b> - režim galerie\n<b>#</b> - přejít na / hledat\n<b>R</b> - otočit\n<b>P</b> - otevřít nastavení\n\nVýchozí: XSOCTIG#RP"
+    "message": "Možná tlačítka:\n<b>X</b> - skrýt panel nástrojů\n<b>S</b> - uložit (stáhnout)\n<b>O</b> - otevřít v novém panelu/okně\n<b>C</b> - zkopírovat URL (nebo album)\n<b>T</b> - zkopírovat text titulku\n<b>I</b> - kopírovat obrázek nebo snímek videa\n<b>G</b> - režim galerie\n<b>#</b> - přejít na / hledat\n<b>R</b> - otočit\n<b>F</b> - přepnout celou obrazovku\n<b>P</b> - otevřít nastavení\n\nVýchozí: XSOCTIG#RP"
   },
   "IGNORE_ELEMENT": {
     "message": "Ignorovat prvek..."
@@ -718,5 +718,23 @@
   },
   "ASYNC_RULES": {
     "message": "Vynutit asynchronní požadavky"
+  },
+  "FULLSCREEN": {
+    "message": "Celá obrazovka"
+  },
+  "HZ_CURSORHINTS": {
+    "message": "Zobrazovat nápovědy akcí kolečka myši"
+  },
+  "HZ_DISPLAYMESSAGES": {
+    "message": "Zobrazení zpráv"
+  },
+  "HZ_USEANIMATIONS": {
+    "message": "Používejte animace"
+  },
+  "SC_FULLSCREEN": {
+    "message": "přepnout na celou obrazovku"
+  },
+  "TOOLBAR_EXPANDED": {
+    "message": "vždy rozbalený"
   }
 }

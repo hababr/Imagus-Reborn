@@ -735,6 +735,6 @@
     "message": "Use animations"
   },
   "HZ_CURSORHINTS": {
-    "message": "Show cursor action hints"
+    "message": "Show mouse wheel action hints"
   }
 }

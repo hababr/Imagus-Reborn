@@ -588,7 +588,7 @@
     "message": "Nunca faça loop"
   },
   "HZ_TOOLBAR_BTNS_TIP": {
-    "message": "Botões possíveis:\n<b>X</b> - ocultar barra de ferramentas\n<b>S</b> - salvar (baixar)\n<b>O</b> - abrir em nova aba/janela\n<b>C</b> - copiar URL (ou álbum)\n<b>T</b> - copiar texto da legenda\n<b>I</b> - copiar imagem ou fotograma de vídeo\n<b>G</b> - modo galeria\n<b>#</b> - ir para / pesquisar\n<b>R</b> - girar\n<b>P</b> - abrir preferências\n\nPadrão: XSOCTIG#RP"
+    "message": "Botões possíveis:\n<b>X</b> - ocultar barra de ferramentas\n<b>S</b> - salvar (baixar)\n<b>O</b> - abrir em nova aba/janela\n<b>C</b> - copiar URL (ou álbum)\n<b>T</b> - copiar texto da legenda\n<b>I</b> - copiar imagem ou fotograma de vídeo\n<b>G</b> - modo galeria\n<b>#</b> - ir para / pesquisar\n<b>R</b> - girar\n<b>F</b> - alternar tela cheia\n<b>P</b> - abrir preferências\n\nPadrão: XSOCTIG#RP"
   },
   "IGNORE_ELEMENT": {
     "message": "Ignorar elemento..."
@@ -718,5 +718,23 @@
   },
   "ASYNC_RULES": {
     "message": "Forçar solicitações assíncronas"
+  },
+  "FULLSCREEN": {
+    "message": "Tela cheia"
+  },
+  "HZ_CURSORHINTS": {
+    "message": "Mostrar dicas de ação da roda do mouse"
+  },
+  "HZ_DISPLAYMESSAGES": {
+    "message": "Exibir mensagens"
+  },
+  "HZ_USEANIMATIONS": {
+    "message": "Usar animações"
+  },
+  "SC_FULLSCREEN": {
+    "message": "alternar tela cheia"
+  },
+  "TOOLBAR_EXPANDED": {
+    "message": "sempre expandida"
   }
 }

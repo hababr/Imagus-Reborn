@@ -354,7 +354,7 @@
     "message": "Araç çubuğunu göster"
   },
   "HZ_TOOLBAR_BTNS_TIP": {
-    "message": "Kullanılabilir düğmeler:\n<b>X</b> - araç çubuğunu gizle\n<b>S</b> - kaydet (indir)\n<b>O</b> - yeni sekmede/pencerede aç\n<b>C</b> - URL'yi (veya albümü) kopyala\n<b>T</b> - başlık metnini kopyala\n<b>I</b> - resmi veya video karesini kopyala\n<b>G</b> - galeri modu\n<b>#</b> - git / ara\n<b>R</b> - döndür\n<b>P</b> - tercihleri aç\n\nVarsayılan: XSOCTIG#RP"
+    "message": "Kullanılabilir düğmeler:\n<b>X</b> - araç çubuğunu gizle\n<b>S</b> - kaydet (indir)\n<b>O</b> - yeni sekmede/pencerede aç\n<b>C</b> - URL'yi (veya albümü) kopyala\n<b>T</b> - başlık metnini kopyala\n<b>I</b> - resmi veya video karesini kopyala\n<b>G</b> - galeri modu\n<b>#</b> - git / ara\n<b>R</b> - döndür\n<b>F</b> - tam ekranı aç/kapat\n<b>P</b> - tercihleri aç\n\nVarsayılan: XSOCTIG#RP"
   },
   "HZ_FZTOOLBAR_BTNS": {
     "message": "Araç çubuğu düğmeleri"
@@ -718,5 +718,23 @@
   },
   "ASYNC_RULES": {
     "message": "Eşzamansız istekleri zorla"
+  },
+  "FULLSCREEN": {
+    "message": "Tam ekran"
+  },
+  "HZ_CURSORHINTS": {
+    "message": "Fare tekerleği eylem ipuçlarını göster"
+  },
+  "HZ_DISPLAYMESSAGES": {
+    "message": "Mesajları görüntüle"
+  },
+  "HZ_USEANIMATIONS": {
+    "message": "Animasyonları kullanma"
+  },
+  "SC_FULLSCREEN": {
+    "message": "tam ekrana geçiş yap"
+  },
+  "TOOLBAR_EXPANDED": {
+    "message": "her zaman genişletilmiş"
   }
 }

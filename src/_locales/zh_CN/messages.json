@@ -588,7 +588,7 @@
     "message": "永不循环"
   },
   "HZ_TOOLBAR_BTNS_TIP": {
-    "message": "可用按钮：\n<b>X</b> - 隐藏工具栏\n<b>S</b> - 保存（下载）\n<b>O</b> - 在新标签页/窗口中打开\n<b>C</b> - 复制链接（或相册）\n<b>T</b> - 复制标题文字\n<b>I</b> - 复制图像或视频帧\n<b>G</b> - 图库模式\n<b>#</b> - 转到/搜索\n<b>R</b> - 旋转\n<b>P</b> - 打开设置\n\n默认：XSOCTIG#RP"
+    "message": "可用按钮：\n<b>X</b> - 隐藏工具栏\n<b>S</b> - 保存（下载）\n<b>O</b> - 在新标签页/窗口中打开\n<b>C</b> - 复制链接（或相册）\n<b>T</b> - 复制标题文字\n<b>I</b> - 复制图像或视频帧\n<b>G</b> - 图库模式\n<b>#</b> - 转到/搜索\n<b>R</b> - 旋转\n<b>F</b> - 切换全屏\n<b>P</b> - 打开设置\n\n默认：XSOCTIG#RP"
   },
   "IGNORE_ELEMENT": {
     "message": "忽略元素..."
@@ -718,5 +718,23 @@
   },
   "ASYNC_RULES": {
     "message": "强制异步请求"
+  },
+  "FULLSCREEN": {
+    "message": "全屏"
+  },
+  "HZ_CURSORHINTS": {
+    "message": "显示鼠标滚轮操作提示"
+  },
+  "HZ_DISPLAYMESSAGES": {
+    "message": "显示消息"
+  },
+  "HZ_USEANIMATIONS": {
+    "message": "使用动画"
+  },
+  "SC_FULLSCREEN": {
+    "message": "切换全屏"
+  },
+  "TOOLBAR_EXPANDED": {
+    "message": "始终展开"
   }
 }

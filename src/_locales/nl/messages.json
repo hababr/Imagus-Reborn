@@ -588,7 +588,7 @@
     "message": "Nooit een lus maken"
   },
   "HZ_TOOLBAR_BTNS_TIP": {
-    "message": "Mogelijke knoppen:\n<b>X</b> - werkbalk verbergen\n<b>S</b> - opslaan (downloaden)\n<b>O</b> - openen in nieuw tabblad/venster\n<b>C</b> - URL (of album) kopiëren\n<b>T</b> - bijschrifttekst kopiëren\n<b>I</b> - afbeelding of videoframe kopiëren\n<b>G</b> - galerijmodus\n<b>#</b> - ga naar / zoeken\n<b>R</b> - roteren\n<b>P</b> - voorkeuren openen\n\nStandaard: XSOCTIG#RP"
+    "message": "Mogelijke knoppen:\n<b>X</b> - werkbalk verbergen\n<b>S</b> - opslaan (downloaden)\n<b>O</b> - openen in nieuw tabblad/venster\n<b>C</b> - URL (of album) kopiëren\n<b>T</b> - bijschrifttekst kopiëren\n<b>I</b> - afbeelding of videoframe kopiëren\n<b>G</b> - galerijmodus\n<b>#</b> - ga naar / zoeken\n<b>R</b> - roteren\n<b>F</b> - volledig scherm in-/uitschakelen\n<b>P</b> - voorkeuren openen\n\nStandaard: XSOCTIG#RP"
   },
   "IGNORE_ELEMENT": {
     "message": "Element negeren..."
@@ -718,5 +718,23 @@
   },
   "ASYNC_RULES": {
     "message": "Forceer asynchrone verzoeken"
+  },
+  "FULLSCREEN": {
+    "message": "Volledig scherm"
+  },
+  "HZ_CURSORHINTS": {
+    "message": "Muiswielactiehints weergeven"
+  },
+  "HZ_DISPLAYMESSAGES": {
+    "message": "Berichten weergeven"
+  },
+  "HZ_USEANIMATIONS": {
+    "message": "Gebruik animaties"
+  },
+  "SC_FULLSCREEN": {
+    "message": "schakel volledig scherm in"
+  },
+  "TOOLBAR_EXPANDED": {
+    "message": "altijd uitgeklapt"
   }
 }

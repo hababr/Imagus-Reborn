@@ -588,7 +588,7 @@
     "message": "Soha ne hurkoljon"
   },
   "HZ_TOOLBAR_BTNS_TIP": {
-    "message": "Lehetséges gombok:\n<b>X</b> - eszköztár elrejtése\n<b>S</b> - mentés (letöltés)\n<b>O</b> - megnyitás új lapon/ablakban\n<b>C</b> - URL (vagy album) másolása\n<b>T</b> - felirat szövegének másolása\n<b>I</b> - kép vagy videóképkocka másolása\n<b>G</b> - galéria mód\n<b>#</b> - ugrás / keresés\n<b>R</b> - forgatás\n<b>P</b> - beállítások megnyitása\n\nAlapértelmezett: XSOCTIG#RP"
+    "message": "Lehetséges gombok:\n<b>X</b> - eszköztár elrejtése\n<b>S</b> - mentés (letöltés)\n<b>O</b> - megnyitás új lapon/ablakban\n<b>C</b> - URL (vagy album) másolása\n<b>T</b> - felirat szövegének másolása\n<b>I</b> - kép vagy videóképkocka másolása\n<b>G</b> - galéria mód\n<b>#</b> - ugrás / keresés\n<b>R</b> - forgatás\n<b>F</b> - teljes képernyő váltása\n<b>P</b> - beállítások megnyitása\n\nAlapértelmezett: XSOCTIG#RP"
   },
   "IGNORE_ELEMENT": {
     "message": "Elem figyelmen kívül hagyása..."
@@ -718,5 +718,23 @@
   },
   "ASYNC_RULES": {
     "message": "Aszinkron kérések kényszerítése"
+  },
+  "FULLSCREEN": {
+    "message": "Teljes képernyő"
+  },
+  "HZ_CURSORHINTS": {
+    "message": "Egérgörgő-művelet-tippek megjelenítése"
+  },
+  "HZ_DISPLAYMESSAGES": {
+    "message": "Üzenetek megjelenítése"
+  },
+  "HZ_USEANIMATIONS": {
+    "message": "Használj animációkat"
+  },
+  "SC_FULLSCREEN": {
+    "message": "teljes képernyő váltás"
+  },
+  "TOOLBAR_EXPANDED": {
+    "message": "mindig kibontva"
   }
 }
