@@ -1855,7 +1855,7 @@
             n = trg;
             do {
                 if (n.IMGS_caption || (n.title && (!trg.hasAttribute("src") || trg.src !== n.title))) trg.IMGS_caption = n.IMGS_caption || n.title;
-                if (i === 0 && !cfg.hz.capNoSBar) trg.title = "";
+                if (i === 0 && (cfg.hz.deactivate || cfg.hz.actTrigger === "0")) trg.title = "";
                 if (trg.IMGS_caption) break;
             } while (++i <= 5 && (n = n.parentNode) && n.nodeType === 1);
             if (!trg.IMGS_caption)
