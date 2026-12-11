@@ -34,11 +34,7 @@ class XMLHttpRequest {
                 console.error("Imagus XMLHttpRequest:", error);
             }
         } finally {
-            try {
-                await this.#onloadendCb?.();
-            } catch (error) {
-                console.error("Imagus XMLHttpRequest:", error);
-            }
+            await this.#onloadendCb?.();
         }
         this.#onerrorCb = this.#onloadCb = this.#onloadendCb = undefined;
     }
