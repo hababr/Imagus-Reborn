@@ -131,6 +131,7 @@ const shortcut = {
     keys1: {
         8: "BS",
         9: "Tab",
+        13: "Enter",
         27: "Esc",
         32: "Space",
         45: "Ins",
@@ -176,7 +177,6 @@ const shortcut = {
         123: "F12",
     },
     keys2: {
-        13: "Enter",
         16: "shift",
         17: "ctrl",
         18: "alt",

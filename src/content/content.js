@@ -898,13 +898,12 @@
             } else if (cfg.hz.hideIdleCursor >= 0) PVI.IMG.style.cursor = "none";
 
             PVI.DIV.addEventListener("mousedown", onMouseDown, true);
-            PVI.DIV.addEventListener(
-                "dragstart",
-                function (e) {
-                    pdsp(e, false);
-                },
-                true
-            );
+            PVI.DIV.addEventListener("dragstart", e => pdsp(e, false), true);
+            PVI.ROOT.addEventListener("fullscreenchange", e => {
+                PVI.DIV.classList.toggle("fs", doc.fullscreenElement === PVI.ROOT);
+                computeStyles();
+                PVI.resize(PVI.resizeMode || false);
+            });
 
             let docEl = PVI.ROOT.shadowRoot;
             docEl.appendChild(PVI.LDR);
@@ -2491,6 +2490,7 @@
             PVI.node = null;
             PVI.LDR_msg = null;
             win.removeEventListener("wheel", PVI.onWheel, true);
+            if (doc.fullscreenElement) doc.exitFullscreen();
 
             if (wheelRAF) {
                 cancelAnimationFrame(wheelRAF);
@@ -2709,6 +2709,10 @@
                     pv = false;
                 }
 
+            } else if (PVI.state === 4 && (sc === cfg.keys.fullscreen || sc === cfg.keys.fullscreen2)) {
+                PVI.toggleFullscreen();
+                pv = true;
+
             } else if (!(e.altKey || e.metaKey) && (PVI.state > 2 || PVI.LDR_msg)) {
                 pv = !e.ctrlKey;
                 if (e.ctrlKey && !e.shiftKey && key === "S" || !e.ctrlKey && !e.shiftKey && key === cfg.keys.hz_save) {
@@ -2764,7 +2768,7 @@
                         PVI.reset(true);
                     }
 
-                } else if (key === cfg.keys.hz_fullZm || key === "Enter") {
+                } else if (key === cfg.keys.hz_fullZm || key === cfg.keys.hz_fullZm2) {
                     if (PVI.fullZm && !e.shiftKey)
                         PVI.reset(true);
                     else {
@@ -3008,6 +3012,15 @@
             PVI.show("load");
             PVI.hiResToggle();
             return true;
+        },
+
+        toggleFullscreen: function () {
+            if (doc.fullscreenElement) {
+                doc.exitFullscreen();
+            } else {
+                PVI.fzEnable();
+                PVI.ROOT.requestFullscreen({ navigationUI: "hide" });
+            }
         },
 
         fzEnable: function (e, mode) {
@@ -3427,7 +3440,11 @@
         },
 
         m_over: function (e) {
-            if (cfg.hz.deactivate && (PVI.freeze || e[cfg._freezeTriggerEventKey]) || PVI.fullZm || doc.fullscreenElement || PVI.state < 0) return;
+            if (cfg.hz.deactivate && (PVI.freeze || e[cfg._freezeTriggerEventKey]) || PVI.state < 0 ||
+                PVI.fullZm || doc.fullscreenElement && doc.fullscreenElement !== PVI.ROOT
+            ) {
+                return;
+            }
 
             var src, trg, cache;
 
@@ -3639,7 +3656,11 @@
         },
 
         m_move: function (e, incrementalZoom) {
-            if (e && PVI.x === e.clientX && PVI.y === e.clientY || doc.fullscreenElement || PVI.state < 0) return;
+            if (e && PVI.x === e.clientX && PVI.y === e.clientY || PVI.state < 0 ||
+                doc.fullscreenElement && doc.fullscreenElement !== PVI.ROOT
+            ) {
+                return;
+            }
             rotate(0);
             let trg = e?.target;
             while (trg?.shadowRoot && trg !== PVI.TRG && e.clientX && e.clientY) {

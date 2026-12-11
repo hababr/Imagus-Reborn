@@ -422,6 +422,12 @@
   "GALLERY": {
     "message": "Gallery"
   },
+  "FULLSCREEN": {
+    "message": "Fullscreen"
+  },
+  "SC_FULLSCREEN": {
+    "message": "toggle fullscreen"
+  },
   "GOTO_SEARCH": {
     "message": "Goto / Search"
   },

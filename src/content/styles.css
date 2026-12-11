@@ -51,6 +51,17 @@
   animation: jump .2s ease-in forwards;
 }
 
+#imagus-popup.fs {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+#imagus-popup.fs ~ #imagus-hover {
+    visibility: hidden;
+    transition: none;
+}
+
 #imagus-popup.dragging {
     transition: all 0s;
 }
