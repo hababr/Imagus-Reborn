@@ -360,7 +360,7 @@
     "message": "Show toolbar"
   },
   "HZ_TOOLBAR_BTNS_TIP": {
-    "message": "Possible buttons:\n<b>X</b> - hide toolbar\n<b>S</b> - save(download)\n<b>O</b> - open in new tab/window\n<b>C</b> - copy URL (or album)\n<b>T</b> - copy caption text\n<b>I</b> - copy image or video frame\n<b>G</b> - gallery mode\n<b>#</b> - goto/search\n<b>R</b> - rotate\n<b>P</b> - open preferences\n\nDefault: XSOCTIG#RP"
+    "message": "Possible buttons:\n<b>X</b> - hide toolbar\n<b>S</b> - save(download)\n<b>O</b> - open in new tab/window\n<b>C</b> - copy URL (or album)\n<b>T</b> - copy caption text\n<b>I</b> - copy image or video frame\n<b>G</b> - gallery mode\n<b>#</b> - goto/search\n<b>R</b> - rotate\n<b>F</b> - toggle fullscreen\n<b>P</b> - open preferences\n\nDefault: XSOCTIG#RFP"
   },
   "HZ_FZTOOLBAR_BTNS": {
     "message": "Toolbar buttons"

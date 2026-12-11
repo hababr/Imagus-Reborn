@@ -937,22 +937,23 @@
             PVI.GLR.addEventListener('click', PVI.galleryClick, true);
 
             // create popup toolbar
-            const BOTTONS = {
+            const BUTTONS = {
                 "X": { tag: "button", text: "≡", attrs: { "data-action": "hide", title: _("HIDE_TOOLBAR") }, nodes: [
                     { tag: "span", text: "≡" },
                     { tag: "span", text: "⨉" },
                 ]},
-                "S": { tag: "button", text: "S", attrs: { "data-action": "download", title: _("SAVE") } },
-                "O": { tag: "button", text: "O", attrs: { "data-action": "open", title: _("OPEN_IN_NEW_TAB") } },
-                "C": { tag: "button", text: "C", attrs: { "data-action": "copy", title: _("COPY_URL") } },
-                "T": { tag: "button", text: "T", attrs: { "data-action": "copy_caption", title: _("COPY_CAPTION") } },
-                "I": { tag: "button", text: "I", attrs: { "data-action": "copy_image", title: _("COPY_IMG") } },
-                "G": { tag: "button", text: "G", attrs: { "data-action": "gallery", title: _("GALLERY") } },
-                "#": { tag: "button", text: "#", attrs: { "data-action": "goto", title: _("GOTO_SEARCH") } },
-                "R": { tag: "button", text: "↻", attrs: { "data-action": "rotate", title: _("ROTATE_RIGHT") } },
-                "P": { tag: "button", text: "P", attrs: { "data-action": "preferences", title: _("PREFERENCES") } },
+                "S": { tag: "button", attrs: { class: "icon-download", "data-action": "download", title: _("SAVE") } },
+                "O": { tag: "button", attrs: { class: "icon-open", "data-action": "open", title: _("OPEN_IN_NEW_TAB") } },
+                "C": { tag: "button", attrs: { class: "icon-copy", "data-action": "copy", title: _("COPY_URL") } },
+                "T": { tag: "button", attrs: { class: "icon-copy-caption", "data-action": "copy_caption", title: _("COPY_CAPTION") } },
+                "I": { tag: "button", attrs: { class: "icon-copy-image", "data-action": "copy_image", title: _("COPY_IMG") } },
+                "G": { tag: "button", attrs: { class: "icon-gallery", "data-action": "gallery", title: _("GALLERY") } },
+                "#": { tag: "button", attrs: { class: "icon-goto", "data-action": "goto", title: _("GOTO_SEARCH") } },
+                "R": { tag: "button", attrs: { class: "icon-rotate", "data-action": "rotate", title: _("ROTATE_RIGHT") } },
+                "F": { tag: "button", attrs: { class: "icon-fullscreen", "data-action": "fullscreen", title: _("FULLSCREEN") } },
+                "P": { tag: "button", attrs: { class: "icon-preferences", "data-action": "preferences", title: _("PREFERENCES") } },
             };
-            const btns = cfg.hz.toolbarButtons.toUpperCase().split("").map(b => BOTTONS[b] || null).filter(Boolean);
+            const btns = cfg.hz.toolbarButtons.toUpperCase().split("").map(b => BUTTONS[b] || null).filter(Boolean);
             buildNodes(PVI.DIV, [{
                 tag: "div",
                 attrs: { id: "imagus-toolbar", "data-mode": cfg.hz.toolbar },
@@ -2591,6 +2592,9 @@
                     break;
                 case "rotate":
                     rotate(true);
+                    break;
+                case "fullscreen":
+                    PVI.toggleFullscreen();
                     break;
                 case "open":
                     openTab(e);
