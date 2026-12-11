@@ -374,6 +374,9 @@
   "TOOLBAR_ALWAYS": {
     "message": "always"
   },
+  "TOOLBAR_EXPANDED": {
+    "message": "always expanded"
+  },
   "TOOLBAR_NEVER": {
     "message": "never"
   },
