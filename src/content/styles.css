@@ -508,8 +508,9 @@ div:hover > #imagus-toolbar:hover {
     object-fit: cover;
     cursor: pointer;
     overflow-clip-margin: unset;
-    background: white;
+    background: #eeeeee;
     margin: 0;
+    border-radius: 4px;
 }
 #imagus-gallery > .vid {
     display: flex;
