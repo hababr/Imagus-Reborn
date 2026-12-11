@@ -164,30 +164,6 @@
   "HZ_WAITHIDE": {
     "message": "Esperar antes de abrir otro visor"
   },
-  "HZ_SC_TOGGLE": {
-    "message": "desactivar/activar para el dominio actual"
-  },
-  "HZ_SC_PRELOAD": {
-    "message": "pre-cargar imágenes manualmente"
-  },
-  "HZ_SC_FULLZOOM": {
-    "message": "entrar al modo de visor fijo (<b>+ Shift</b> para el otro modo de movimiento)"
-  },
-  "HZ_SC_FULLSPACE": {
-    "message": "activar/desactivar el uso de todo el espacio disponible"
-  },
-  "HZ_SC_CAPTION": {
-    "message": "ajustar el texto a la anchura del visor (u ocultarlo usando <b>Shift +</b> atajo)"
-  },
-  "HZ_SC_OPEN": {
-    "message": "abrir la imagen en una nueva pestaña (<b>+ Shift</b> para abrir en segundo plano, <b>+ Ctrl</b> para la ventana emergente)"
-  },
-  "HZ_SC_RESET": {
-    "message": "ocultar el visor y detener la descarga de su contenido"
-  },
-  "SC_ZOOMINOUT": {
-    "message": "Acercar/alejar la imagen"
-  },
   "SC_PREFS": {
     "message": "Preferencias"
   },
@@ -217,9 +193,6 @@
   },
   "SC_MFITH": {
     "message": "Ajustar a lo alto"
-  },
-  "SC_SENDTO": {
-    "message": "Enviar imagen a..."
   },
   "OP_ZOOM": {
     "message": "<b>Ctrl + clic</b> con el botón derecho del ratón sobre una imagen para abrirla en el visor flotante"
@@ -350,9 +323,6 @@
   "HZ_HISTORY_TIP": {
     "message": "Marca automáticamente como visitados los enlaces en cuanto se muestren en el visor.\nEn caso de que el enlace contenga múltiples elementos, por lo menos los dos primeros deberán ser vistos.\nEs posible marcar enlaces manualmente usando la tecla de acceso (ver debajo en <i>Atajos</i>). Si el enlace ya se encuentra en el historial, será removido.\n<b>Shift + tecla de acceso</b> habilitará/deshabilitará esta opción."
   },
-  "HZ_SC_HISTORY": {
-    "message": "añadir/remover del historial del navegador"
-  },
   "IMPR_CLEAR_DATA": {
     "message": "Borrar datos antes de importar"
   },
@@ -415,12 +385,6 @@
   },
   "HZ_FZONPRESS_LONG": {
     "message": "una pulsación larga"
-  },
-  "HZ_SC_SAVE": {
-    "message": "guardar el contenido del visor"
-  },
-  "HZ_SC_COPY": {
-    "message": "copiar URL (pulsar dos veces para copiar el texto del pie de foto)"
   },
   "SIV_CACHERES": {
     "message": "Almacenar en caché las direcciones resueltas (res)"
@@ -517,12 +481,6 @@
   },
   "HZ_FZTOOLBAR": {
     "message": "Mostrar barra de herramientas"
-  },
-  "HZ_SC_GALLERY": {
-    "message": "alternar modo galería"
-  },
-  "SC_HIRES": {
-    "message": "alternar imagen de alta resolución"
   },
   "TOOLBAR_IMG": {
     "message": "al pasar el cursor sobre la imagen"
@@ -644,17 +602,11 @@
   "SC_MFITBOTH": {
     "message": "Ajustar a ambos"
   },
-  "HZ_SC_FRAMESTEP": {
-    "message": "Avanzar/atrás un fotograma"
-  },
   "HZ_INVERTWHEEL": {
     "message": "Invertir la dirección de la rueda del ratón (volumen y línea de tiempo)"
   },
   "HZ_HIDECONTROLS_TIP": {
     "message": "<b>-1</b> - siempre oculto\n<b>0</b> - siempre visible\n<b>&gt;0</b> - ocultar después del tiempo especificado (ms)\n\nTambién visible al pausar y mientras se mantiene pulsada la barra espaciadora. Se puede alternar con Shift+Espacio."
-  },
-  "HZ_SC_CLEAR": {
-    "message": "para borrar una tecla de acceso rápido enfocada en esta página"
   },
   "HZ_SAVEDIR": {
     "message": "Carpeta en Descargas para guardar"
@@ -667,9 +619,6 @@
   },
   "HZ_SCALEUP_TIP": {
     "message": "También se puede alternar con una tecla de acceso rápido."
-  },
-  "SC_TOGGSCALEUP": {
-    "message": "alternar ampliar imágenes pequeñas para ajustarlas a la ventana"
   },
   "COPY_URL": {
     "message": "Copiar URL\nDoble clic: copiar álbum completo"
@@ -712,9 +661,6 @@
   },
   "DOWNLOAD_START": {
     "message": "Descargando..."
-  },
-  "SC_COPY_IMG": {
-    "message": "copiar fotograma de imagen o vídeo al portapapeles"
   },
   "ASYNC_RULES": {
     "message": "Forzar solicitudes asincrónicas"

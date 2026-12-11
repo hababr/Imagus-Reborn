@@ -83,9 +83,6 @@
   "HZ_HIRES": {
     "message": "Prefer images with higher resolution"
   },
-  "SC_HIRES": {
-    "message": "toggle high resolution image"
-  },
   "HZ_HIRES_TIP": {
     "message": "Many hosts provide different sizes for the same image. The filters are able to create URLs for these images, and mark them as high (usually the original image) and low (mid-sized images, around 800-1024px) resolution.\nIf this option is un-checked, then by default the low resolution will be shown, but switching between resolutions is possible at any time with the Tab key (or only in full-zoom by clicking on the dimensions in the caption).\nIf showing image dimensions on caption is enabled, then the color of the dimensions (depending on the style of the caption) will be cyan or red for low resolution, indicating that (maybe) there is a larger image."
   },
@@ -191,33 +188,6 @@
   "HZ_WAITHIDE": {
     "message": "Wait before start another zoom"
   },
-  "HZ_SC_TOGGLE": {
-    "message": "disable/enable for the current domain"
-  },
-  "HZ_SC_PRELOAD": {
-    "message": "manually preload images"
-  },
-  "HZ_SC_FULLZOOM": {
-    "message": "full-zoom mode (<b>+ Shift</b> for the other move mode)"
-  },
-  "HZ_SC_FULLSPACE": {
-    "message": "toggle using all available space"
-  },
-  "HZ_SC_GALLERY": {
-    "message": "toggle gallery mode"
-  },
-  "HZ_SC_CAPTION": {
-    "message": "wrap caption (or hide it when <b>Shift</b> is held)"
-  },
-  "HZ_SC_OPEN": {
-    "message": "open image in new tab (<b>+ Shift</b> for background tab, <b>+ Ctrl</b> for popup)"
-  },
-  "HZ_SC_RESET": {
-    "message": "hide the pop-up and stop loading its content"
-  },
-  "SC_ZOOMINOUT": {
-    "message": "Zoom in / out"
-  },
   "SC_PREFS": {
     "message": "Preferences"
   },
@@ -253,12 +223,6 @@
   },
   "SC_MZOOMLOCK": {
     "message": "Zoom lock"
-  },
-  "SC_TOGGSCALEUP": {
-    "message": "toggle scale up small images to fit window"
-  },
-  "SC_SENDTO": {
-    "message": "Send image to..."
   },
   "SC_SCRLVIDWITHKEY": {
     "message": "Ctrl must be held to scroll video"
@@ -398,9 +362,6 @@
   "COPY_URLS_DONE": {
     "message": "All URLs copied"
   },
-  "SC_COPY_IMG": {
-    "message": "copy image or video frame to clipboard"
-  },
   "COPY_IMG": {
     "message": "Copy image"
   },
@@ -488,9 +449,6 @@
   "HZ_HISTORY_TIP": {
     "message": "Automatically marks the hovered link as visited when the pop-up becomes visible.\nIn case of albums, at least the first two items must be viewed.\nIt's possible to mark links manually by using the shortcut (see below). If the link is already in the history, then it will be removed.\n<b>Shift + shortcut key</b> will enable/disable this option on demand."
   },
-  "HZ_SC_HISTORY": {
-    "message": "add or remove to/from history"
-  },
   "IMPR_CLEAR_DATA": {
     "message": "Clear data before importing"
   },
@@ -565,12 +523,6 @@
   },
   "HZ_FZONPRESS_LONG": {
     "message": "long-press"
-  },
-  "HZ_SC_SAVE": {
-    "message": "save pop-up content"
-  },
-  "HZ_SC_COPY": {
-    "message": "copy URL (press twice to copy the caption text)"
   },
   "SIV_CACHERES": {
     "message": "Cache resolved content"
@@ -709,12 +661,6 @@
   },
   "SIV_RULES_CNT": {
     "message": "Total rules count (count of active)"
-  },
-  "HZ_SC_FRAMESTEP": {
-    "message": "Backward/forward one frame"
-  },
-  "HZ_SC_CLEAR": {
-    "message": "to clear a focused hotkey on this page"
   },
   "HZ_SAVEDIR": {
     "message": "Folder in Downloads to save to"

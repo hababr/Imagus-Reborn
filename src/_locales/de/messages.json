@@ -164,30 +164,6 @@
   "HZ_WAITHIDE": {
     "message": "Warten vor Start von weiterem Zoom"
   },
-  "HZ_SC_TOGGLE": {
-    "message": "für die aktuelle Domäne deaktivieren/aktivieren"
-  },
-  "HZ_SC_PRELOAD": {
-    "message": "Bilder manuell vorladen"
-  },
-  "HZ_SC_FULLZOOM": {
-    "message": "Vollzoommodus (<b>+ Shift</b> für den anderen Bewegungsmodus)"
-  },
-  "HZ_SC_FULLSPACE": {
-    "message": "Umschalten unter Verwendung des gesamten Platzes"
-  },
-  "HZ_SC_CAPTION": {
-    "message": "Beschriftung umbrechen (oder ausblenden, wenn <b>Umschalttaste</b> gehalten wird)"
-  },
-  "HZ_SC_OPEN": {
-    "message": "Bild in neuem Tab öffnen (<b>+ Umschalttaste</b> für Hintergrund-Tab, <b>+ Strg</b> für Popup)"
-  },
-  "HZ_SC_RESET": {
-    "message": "Pop-up ausblenden und laden des Inhalts beenden"
-  },
-  "SC_ZOOMINOUT": {
-    "message": "Rein-/Rauszoomen"
-  },
   "SC_PREFS": {
     "message": "Einstellungen"
   },
@@ -217,9 +193,6 @@
   },
   "SC_MFITH": {
     "message": "An Höhe anpassen"
-  },
-  "SC_SENDTO": {
-    "message": "Bild senden an..."
   },
   "OP_ZOOM": {
     "message": "Strg + Rechtsklick auf ein Bild öffnet es als Pop-up"
@@ -335,9 +308,6 @@
   "HZ_HISTORY_TIP": {
     "message": "Markiert den Hover-Link automatisch als besucht, wenn das Pop-up sichtbar wird.\nBei Alben müssen mindestens die ersten beiden Elemente angezeigt werden.\nEs ist möglich, Links manuell zu markieren, indem man die Verknüpfung verwendet (siehe unten). Wenn der Link bereits im Verlauf vorhanden ist, wird er entfernt.\n<b>Umschalt + Tastenkombination</b> aktiviert/deaktiviert diese Option bei Bedarf."
   },
-  "HZ_SC_HISTORY": {
-    "message": "zum Verlauf hinzufügen oder daraus entfernen"
-  },
   "IMPR_CLEAR_DATA": {
     "message": "Daten vor dem Import löschen"
   },
@@ -400,12 +370,6 @@
   },
   "HZ_FZONPRESS_LONG": {
     "message": "lange drücken"
-  },
-  "HZ_SC_SAVE": {
-    "message": "Pop-up-Inhalte speichern"
-  },
-  "HZ_SC_COPY": {
-    "message": "URL kopieren (zweimal drücken, um den Beschriftungstext zu kopieren)"
   },
   "SIV_CACHERES": {
     "message": "Aufgelöste Inhalte im Cache speichern"
@@ -517,12 +481,6 @@
   },
   "HZ_FZTOOLBAR": {
     "message": "Symbolleiste anzeigen"
-  },
-  "HZ_SC_GALLERY": {
-    "message": "Galeriemodus umschalten"
-  },
-  "SC_HIRES": {
-    "message": "Hochauflösendes Bild umschalten"
   },
   "TOOLBAR_IMG": {
     "message": "wenn Sie mit der Maus über das Bild fahren"
@@ -644,17 +602,11 @@
   "SC_MFITBOTH": {
     "message": "An beides anpassen"
   },
-  "HZ_SC_FRAMESTEP": {
-    "message": "Ein Bild vor/zurück"
-  },
   "HZ_INVERTWHEEL": {
     "message": "Richtung des Mausrads umkehren (Lautstärke und Zeitleiste)"
   },
   "HZ_HIDECONTROLS_TIP": {
     "message": "<b>-1</b> - immer ausgeblendet\n<b>0</b> - immer sichtbar\n<b>&gt;0</b> - nach der angegebenen Zeit ausblenden (ms)\n\nAuch sichtbar bei pausierter Wiedergabe und solange die Leertaste gedrückt wird. Kann mit Shift+Leertaste umgeschaltet werden."
-  },
-  "HZ_SC_CLEAR": {
-    "message": "um einen fokussierten Hotkey auf dieser Seite zu löschen"
   },
   "HZ_SAVEDIR": {
     "message": "Ordner in Downloads zum Speichern"
@@ -667,9 +619,6 @@
   },
   "HZ_SCALEUP_TIP": {
     "message": "Kann auch mit einem Hotkey umgeschaltet werden."
-  },
-  "SC_TOGGSCALEUP": {
-    "message": "Ein-/Ausschalten, um kleine Bilder an das Fenster anzupassen"
   },
   "COPY_URL": {
     "message": "URL kopieren\nDoppelklick: gesamtes Album kopieren"
@@ -712,9 +661,6 @@
   },
   "DOWNLOAD_START": {
     "message": "Herunterladen..."
-  },
-  "SC_COPY_IMG": {
-    "message": "Bild oder Videobild in die Zwischenablage kopieren"
   },
   "ASYNC_RULES": {
     "message": "Erzwingen Sie asynchrone Anfragen"

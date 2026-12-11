@@ -164,30 +164,6 @@
   "HZ_WAITHIDE": {
     "message": "Várakozás új nagyítás előtt"
   },
-  "HZ_SC_TOGGLE": {
-    "message": "letiltása/engedélyezése az aktuális tartományban"
-  },
-  "HZ_SC_PRELOAD": {
-    "message": "képek előre betöltése"
-  },
-  "HZ_SC_FULLZOOM": {
-    "message": "teljes méret (<b>+ Shift</b> a másik mozgási módhoz)"
-  },
-  "HZ_SC_FULLSPACE": {
-    "message": "rendelkezésre álló hely és automatikus méretezés közti váltás"
-  },
-  "HZ_SC_CAPTION": {
-    "message": "Fejléc törése (<b>Shift</b> tartásával együtt elrejtése)"
-  },
-  "HZ_SC_OPEN": {
-    "message": "kép megnyitása új ablakban (<b>+ Shift</b> háttérfülben, <b>+ Ctrl</b> az előugró ablakhoz)"
-  },
-  "HZ_SC_RESET": {
-    "message": "felugró elrejtése és tartalma töltésének leállítása"
-  },
-  "SC_ZOOMINOUT": {
-    "message": "Nagyítás / kicsinyítés"
-  },
   "SC_PREFS": {
     "message": "Beállítások"
   },
@@ -217,9 +193,6 @@
   },
   "SC_MFITH": {
     "message": "Magassághoz méretez"
-  },
-  "SC_SENDTO": {
-    "message": "Kép küldése..."
   },
   "OP_ZOOM": {
     "message": "Ctrl + jobb klikk egy képre a oldalon a felugróba helyezi azt"
@@ -350,9 +323,6 @@
   "HZ_HISTORY_TIP": {
     "message": "A felugró megjelenése után a kurzor alatti linket látogatottnak jelöli.\nAlbum esetén, legalább az első két elem megtekintése szükséges.\nGyorsbillentyű segítségével (l. lent) manuálisan is megjelölhető a link, ha ez a beállítás éppen nem aktív. Ha a cím már az előzmények között van, akkor eltávolításra kerül.\n<b>Shift + a megadott gyorsbillentyű</b> lenyomásával ez a beállítás szükség esetén ideiglenesen bekapcsolható."
   },
-  "HZ_SC_HISTORY": {
-    "message": "hozzáadás, illetve eltávolítás az előzményekből"
-  },
   "IMPR_CLEAR_DATA": {
     "message": "Adatok törlése importálás előtt"
   },
@@ -415,12 +385,6 @@
   },
   "HZ_FZONPRESS_LONG": {
     "message": "hosszan-tartással"
-  },
-  "HZ_SC_SAVE": {
-    "message": "felugró tartalmának mentése"
-  },
-  "HZ_SC_COPY": {
-    "message": "URL másolása (nyomja meg kétszer a felirat szövegének másolásához)"
   },
   "SIV_CACHERES": {
     "message": "Feldolgozott tartalom gyorsítótározása"
@@ -517,12 +481,6 @@
   },
   "HZ_FZTOOLBAR": {
     "message": "Eszköztár megjelenítése"
-  },
-  "HZ_SC_GALLERY": {
-    "message": "galéria mód váltása"
-  },
-  "SC_HIRES": {
-    "message": "nagy felbontású kép váltása"
   },
   "TOOLBAR_IMG": {
     "message": "amikor a képet lebegteti"
@@ -644,17 +602,11 @@
   "SC_MFITBOTH": {
     "message": "Igazítás mindkettőhöz"
   },
-  "HZ_SC_FRAMESTEP": {
-    "message": "Egy képkockát hátra/előre"
-  },
   "HZ_INVERTWHEEL": {
     "message": "Egérgörgő irányának megfordítása (hangerő és idővonal)"
   },
   "HZ_HIDECONTROLS_TIP": {
     "message": "<b>-1</b> - mindig rejtve\n<b>0</b> - mindig látható\n<b>&gt;0</b> - elrejtés a megadott idő után (ms)\n\nSzüneteltetéskor és a Szóköz lenyomva tartásakor is látható. A Shift+Szóköz billentyűkombinációval kapcsolható."
-  },
-  "HZ_SC_CLEAR": {
-    "message": "egy fókuszált gyorsbillentyű törléséhez ezen az oldalon"
   },
   "HZ_SAVEDIR": {
     "message": "Mappa a Letöltésekben a mentéshez"
@@ -667,9 +619,6 @@
   },
   "HZ_SCALEUP_TIP": {
     "message": "Gyorsbillentyűvel is váltható."
-  },
-  "SC_TOGGSCALEUP": {
-    "message": "a kis képek felnagyítása az ablakhoz való illeszkedéshez"
   },
   "COPY_URL": {
     "message": "URL másolása\nDupla kattintás: a teljes album másolása"
@@ -712,9 +661,6 @@
   },
   "DOWNLOAD_START": {
     "message": "Letöltés..."
-  },
-  "SC_COPY_IMG": {
-    "message": "másolja a képet vagy a videókockát a vágólapra"
   },
   "ASYNC_RULES": {
     "message": "Aszinkron kérések kényszerítése"

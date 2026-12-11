@@ -77,9 +77,6 @@
   "HZ_HIRES": {
     "message": "Daha yüksek çözünürlüklü resimleri tercih et"
   },
-  "SC_HIRES": {
-    "message": "yüksek çözünürlüklü resmi aç/kapat"
-  },
   "HZ_HIRES_TIP": {
     "message": "Birçok sunucu aynı resim için farklı boyutlar sağlar. Filtreler bu resimler için URL'ler oluşturabilir ve bunları yüksek (genellikle özgün resim) ve düşük (yaklaşık 800-1024 piksel orta boyutlu resimler) çözünürlük olarak işaretleyebilir.\nBu seçeneğin işareti kaldırılırsa varsayılan olarak düşük çözünürlük gösterilir; ancak Tab tuşuyla (veya tam yakınlaştırma modundayken başlıktaki boyutlara tıklanarak) çözünürlükler arasında dilediğiniz zaman geçiş yapılabilir.\nAçıklamada resim boyutlarını gösterme etkinse, boyutların rengi (açıklama biçimine bağlı olarak) düşük çözünürlükte camgöbeği veya kırmızı görünür; bu da (muhtemelen) daha büyük bir resim olduğunu belirtir."
   },
@@ -185,33 +182,6 @@
   "HZ_WAITHIDE": {
     "message": "Başka bir yakınlaştırmaya başlamadan önce bekle"
   },
-  "HZ_SC_TOGGLE": {
-    "message": "geçerli alan adı için etkinleştir/devre dışı bırak"
-  },
-  "HZ_SC_PRELOAD": {
-    "message": "resimleri elle önceden yükle"
-  },
-  "HZ_SC_FULLZOOM": {
-    "message": "tam yakınlaştırma modu (diğer hareket modu için <b>+ Shift</b>)"
-  },
-  "HZ_SC_FULLSPACE": {
-    "message": "kullanılabilir tüm alanı kullanmayı aç/kapat"
-  },
-  "HZ_SC_GALLERY": {
-    "message": "galeri modunu aç/kapat"
-  },
-  "HZ_SC_CAPTION": {
-    "message": "açıklamayı kaydır (veya <b>Shift</b> basılıyken gizle)"
-  },
-  "HZ_SC_OPEN": {
-    "message": "resmi yeni sekmede aç (arka plan sekmesi için <b>+ Shift</b>, açılır pencere için <b>+ Ctrl</b>)"
-  },
-  "HZ_SC_RESET": {
-    "message": "açılır pencereyi gizle ve yüklemeyi durdur"
-  },
-  "SC_ZOOMINOUT": {
-    "message": "Yakınlaştır / uzaklaştır"
-  },
   "SC_PREFS": {
     "message": "Tercihler"
   },
@@ -247,12 +217,6 @@
   },
   "SC_MZOOMLOCK": {
     "message": "Yakınlaştırma kilidi"
-  },
-  "SC_TOGGSCALEUP": {
-    "message": "küçük resimleri pencereye sığacak şekilde büyütmeyi aç/kapat"
-  },
-  "SC_SENDTO": {
-    "message": "Resmi şuraya gönder..."
   },
   "SC_SCRLVIDWITHKEY": {
     "message": "Videoyu sarmak için Ctrl basılı tutulmalıdır"
@@ -446,9 +410,6 @@
   "HZ_HISTORY_TIP": {
     "message": "Açılır pencere görünür olduğunda üzerine gelinen bağlantıyı otomatik olarak ziyaret edilmiş olarak işaretler.\nAlbümlerde en az ilk iki ögenin görüntülenmiş olması gerekir.\nKısayol tuşu kullanılarak bağlantıları elle işaretlemek de mümkündür (aşağıya bakın). Bağlantı geçmişte zaten mevcutsa kaldırılır.\n<b>Shift + kısayol tuşu</b> bu seçeneği istendiğinde etkinleştirir/devre dışı bırakır."
   },
-  "HZ_SC_HISTORY": {
-    "message": "geçmişe ekle veya geçmişten kaldır"
-  },
   "IMPR_CLEAR_DATA": {
     "message": "İçe aktarmadan önce verileri temizle"
   },
@@ -523,12 +484,6 @@
   },
   "HZ_FZONPRESS_LONG": {
     "message": "uzun basma"
-  },
-  "HZ_SC_SAVE": {
-    "message": "açılır pencere içeriğini kaydet"
-  },
-  "HZ_SC_COPY": {
-    "message": "URL'yi kopyala (başlık metnini kopyalamak için iki kez basın)"
   },
   "SIV_CACHERES": {
     "message": "Çözümlenen içeriği önbelleğe al"
@@ -662,12 +617,6 @@
   "SIV_RULES_CNT": {
     "message": "Toplam kural sayısı (etkin kural sayısı)"
   },
-  "HZ_SC_FRAMESTEP": {
-    "message": "Bir kare geri/ileri"
-  },
-  "HZ_SC_CLEAR": {
-    "message": "bu sayfadaki odaklanılmış kısayol tuşunu temizlemek için"
-  },
   "HZ_SAVEDIR": {
     "message": "İndirilenler klasöründe kaydedilecek dizin"
   },
@@ -712,9 +661,6 @@
   },
   "DOWNLOAD_START": {
     "message": "İndiriliyor..."
-  },
-  "SC_COPY_IMG": {
-    "message": "görüntüyü veya video çerçevesini panoya kopyala"
   },
   "ASYNC_RULES": {
     "message": "Eşzamansız istekleri zorla"
