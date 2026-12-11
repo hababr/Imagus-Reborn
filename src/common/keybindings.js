@@ -31,12 +31,12 @@ var Keybindings = (() => {
 
     const GROUPS = [
         { id: "popup", label: "Pop-up" },
-        { id: "view", label: "View and full-zoom" },
+        { id: "view", label: "View and Full-Zoom" },
         { id: "album", label: "Album" },
-        { id: "media", label: "Video and audio" },
+        { id: "media", label: "Video and Audio" },
         { id: "caption", label: "Caption" },
-        { id: "save", label: "Save and copy" },
-        { id: "open", label: "Open and send" },
+        { id: "save", label: "Save and Copy" },
+        { id: "open", label: "Open and Send" },
         { id: "general", label: "General" },
     ];
 
@@ -121,7 +121,7 @@ var Keybindings = (() => {
 
     const actionById = new Map(ACTIONS.map((action, priority) => [action.id, { ...action, priority }]));
 
-    // ---- Chords ----
+    // MARK: ---- Chords ----
 
     const MODIFIERS = ["ctrl", "shift", "alt", "meta"];
     const MODIFIER_ALIASES = { ctrl: "ctrl", control: "ctrl", shift: "shift", alt: "alt", option: "alt", meta: "meta", cmd: "meta", command: "meta", win: "meta" };
@@ -194,7 +194,7 @@ var Keybindings = (() => {
         return [...modifiers.map(modifierLabel), KEY_LABELS[key] || key].join("+");
     }
 
-    // ---- When expressions ----
+    // MARK: ---- "When" expressions ----
     // Grammar: expression := term ("||" term)*;  term := factor ("&&" factor)*;
     //          factor := "!" factor | "(" expression ")" | flag
     // Compiled to closures, because extension pages can't use eval or `new Function`.
@@ -281,7 +281,7 @@ var Keybindings = (() => {
         return `(${actionWhen}) && (${bindingWhen})`;
     }
 
-    // ---- Bindings ----
+    // MARK: ---- Bindings ----
 
     // Returns a normalized binding ({ key, when }), or null if the entry isn't valid.
     function normalizeBinding(entry) {
@@ -400,7 +400,7 @@ var Keybindings = (() => {
         return findActive(withoutShift(chord), true);
     }
 
-    // ---- Overlap analysis ----
+    // MARK: ---- Overlap analysis ----
 
     function possibleContexts(settings) {
         const stateFlags = Object.keys(CONTEXTS).filter(flag => !SETTING_CONTEXTS.has(flag));
