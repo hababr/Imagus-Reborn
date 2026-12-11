@@ -33,6 +33,10 @@ var ShortcutEditor = (() => {
     // whose binding is shadowed, and the actions whose same binding takes priority over it
     let shadowedFindingsByAction = new Map();
     let winningFindingsByAction = new Map();
+    // action ID → whether the user expanded (true) or collapsed (false) its issues; forgotten
+    // whenever the status menu changes, so that menu's default applies again
+    let issuesOpenByAction = new Map();
+    let lastStatusFilter = null;
 
     function element(tag, attributes = {}, children = []) {
         const node = document.createElement(tag);
@@ -106,7 +110,8 @@ var ShortcutEditor = (() => {
         });
         elements.actionFilter = filterMenu("shortcut_action_filter", localize("SC_EDITOR_ACTION_FILTER_TITLE"), ACTION_FILTERS);
         elements.shortcutFilter = filterMenu("shortcut_status_filter", localize("SC_EDITOR_STATUS_FILTER_TITLE"), SHORTCUT_FILTERS);
-        elements.summary = element("span", { className: "shortcut-summary" });
+        // the counts of conflicting and shared shortcuts, on their own line under the toolbar
+        elements.summary = element("div", { className: "shortcut-summary" });
         elements.clearFilters = element("button", {
             type: "button",
             className: "shortcut-clear-filters",
@@ -124,10 +129,10 @@ var ShortcutEditor = (() => {
                 ]),
                 elements.actionFilter,
                 elements.shortcutFilter,
-                elements.summary,
                 element("span", { className: "shortcut-toolbar-spacer" }),
                 elements.clearFilters,
             ]),
+            elements.summary,
             elements.list,
             element("div", { className: "shortcut-reset-section" }, [
                 element("h4", { className: "shortcut-heading", text: localize("SC_EDITOR_RESET_HEADING") }),
@@ -318,7 +323,7 @@ var ShortcutEditor = (() => {
                 type: "button",
                 className: "shortcut-summary-link conflicting",
                 title: localize("SC_EDITOR_SHOW_CONFLICTING"),
-                text: localize(conflictingKeyCount === 1 ? "SC_EDITOR_CONFLICTING_KEY" : "SC_EDITOR_CONFLICTING_KEYS", conflictingKeyCount),
+                text: localize(conflictingKeyCount === 1 ? "SC_EDITOR_CONFLICTING_SHORTCUT" : "SC_EDITOR_CONFLICTING_SHORTCUTS", conflictingKeyCount),
                 onclick: () => showShortcutStatus("conflicting"),
             }));
         }
@@ -327,7 +332,7 @@ var ShortcutEditor = (() => {
                 type: "button",
                 className: "shortcut-summary-link shared",
                 title: localize("SC_EDITOR_SHOW_SHARED"),
-                text: localize(sharedKeyCount === 1 ? "SC_EDITOR_SHARED_KEY" : "SC_EDITOR_SHARED_KEYS", sharedKeyCount),
+                text: localize(sharedKeyCount === 1 ? "SC_EDITOR_SHARED_SHORTCUT" : "SC_EDITOR_SHARED_SHORTCUTS", sharedKeyCount),
                 onclick: () => showShortcutStatus("shared"),
             }));
         }
@@ -360,6 +365,10 @@ var ShortcutEditor = (() => {
     }
 
     function render() {
+        if (elements.shortcutFilter.value !== lastStatusFilter) {
+            lastStatusFilter = elements.shortcutFilter.value;
+            issuesOpenByAction.clear();
+        }
         analyze();
         updateFilterState();
         updateSearchState();
@@ -399,7 +408,42 @@ var ShortcutEditor = (() => {
                 ]),
                 renderBindingNotes(action),
             ]),
-            ...(shadowedFindingsByAction.get(action.id) || []).map(finding => renderFinding(action, finding)),
+            renderIssues(action),
+        ]);
+    }
+
+    // The status filters that show actions by their issues; each expands every issues section.
+    const ISSUE_FILTERS = new Set(["conflicting", "shared", "reused"]);
+
+    // A row's conflicts and shared keys, in a disclosure headed "Issues (⚠ Conflicts (n) • Shared (n))",
+    // with a count only for the kinds the action has.  It starts collapsed, or expanded while the
+    // status menu shows actions by their issues; the user's choice lasts until that menu changes.
+    function renderIssues(action) {
+        const findings = shadowedFindingsByAction.get(action.id) || [];
+        const conflicts = findings.filter(finding => finding.severity === "conflict");
+        const shared = findings.filter(finding => finding.severity !== "conflict");
+        if (!findings.length) return null;
+
+        const counts = [
+            conflicts.length && element("span", { className: "shortcut-issues-conflicts", text: localize("SC_EDITOR_ISSUES_CONFLICTS", conflicts.length) }),
+            shared.length && element("span", { className: "shortcut-issues-shared", text: localize("SC_EDITOR_ISSUES_SHARED", shared.length) }),
+        ].filter(Boolean);
+        // the heading's message wraps the counts, e.g., "Issues ($1)"; split it around them
+        const [headingStart, headingEnd = ""] = localize("SC_EDITOR_ISSUES", "\u0000").split("\u0000");
+        const summary = element("summary", {}, [
+            headingStart,
+            ...counts.flatMap((count, index) => index ? [" ⋅ ", count] : [count]),
+            headingEnd,
+        ]);
+
+        return element("details", {
+            className: "shortcut-issues",
+            open: issuesOpenByAction.get(action.id) ?? ISSUE_FILTERS.has(elements.shortcutFilter.value),
+            ontoggle: event => issuesOpenByAction.set(action.id, event.currentTarget.open),
+        }, [
+            summary,
+            ...conflicts.map(finding => renderFinding(action, finding)),
+            ...shared.map(finding => renderFinding(action, finding)),
         ]);
     }
 
@@ -427,7 +471,9 @@ var ShortcutEditor = (() => {
         if (finding.isActivationTrigger) {
             return element("div", { className: "shortcut-finding conflict" }, [
                 element("span", { text: localize("SC_EDITOR_ACTIVATION_KEY_CONFLICT", chordText) }),
-                element("button", { type: "button", text: localize("SC_EDITOR_REMOVE_HERE", chordText), onclick: () => removeBinding(action.id, finding.chord) }),
+                element("span", { className: "shortcut-finding-actions" }, [
+                    element("button", { type: "button", text: localize("SC_EDITOR_REMOVE_HERE", chordText), onclick: () => removeBinding(action.id, finding.chord) }),
+                ]),
             ]);
         }
         const winners = joinWithAnd(finding.shadowedBy.map(quotedLabel));
@@ -436,13 +482,18 @@ var ShortcutEditor = (() => {
             ? localize(isPlural ? "SC_EDITOR_CONFLICT_MANY" : "SC_EDITOR_CONFLICT_ONE", chordText, winners)
             : localize(isPlural ? "SC_EDITOR_SHARED_MANY" : "SC_EDITOR_SHARED_ONE", chordText, winners);
         return element("div", { className: "shortcut-finding " + finding.severity }, [
+
             element("span", { text: message }),
-            element("button", { type: "button", text: localize("SC_EDITOR_REMOVE_HERE", chordText), onclick: () => removeBinding(action.id, finding.chord) }),
-            ...finding.shadowedBy.map(winnerId => element("button", {
-                type: "button",
-                text: localize("SC_EDITOR_REMOVE_FROM", quotedLabel(winnerId)),
-                onclick: () => removeBinding(winnerId, finding.chord),
-            })),
+
+            element("span", { className: "shortcut-finding-actions" }, [
+
+                element("button", { type: "button", text: localize("SC_EDITOR_REMOVE_HERE", chordText), onclick: () => removeBinding(action.id, finding.chord) }),
+                ...finding.shadowedBy.map(winnerId => element("button", {
+                    type: "button",
+                    text: localize("SC_EDITOR_REMOVE_FROM", quotedLabel(winnerId)),
+                    onclick: () => removeBinding(winnerId, finding.chord),
+                })),
+            ]),
         ]);
     }
 

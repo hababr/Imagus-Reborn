@@ -1182,19 +1182,24 @@ section.warning {
     background-image: none;
     background-color: #eef4ff;
 }
+/* the counts line under the toolbar, which takes no space while there's nothing to count */
 .shortcut-summary {
+    margin: -2px 0 8px;
     color: #888;
 }
-.shortcut-toolbar .shortcut-summary-link {
+.shortcut-summary:empty {
+    display: none;
+}
+.shortcut-editor .shortcut-summary-link {
     border: 0;
     background: none;
     padding: 0;
     color: #1155ef;
 }
-.shortcut-toolbar .shortcut-summary-link:hover {
+.shortcut-editor .shortcut-summary-link:hover {
     text-decoration: underline;
 }
-.shortcut-toolbar .shortcut-summary-link.conflicting {
+.shortcut-editor .shortcut-summary-link.conflicting {
     color: #c00;
 }
 .shortcut-chip.conflict {
@@ -1210,14 +1215,61 @@ section.warning {
 .shortcut-chip.takes-priority {
     border-style: dashed;
 }
+/* A finding: its explanation, then its fix buttons on their own line.  Size containment keeps
+   long explanations from widening the page; they wrap to the row instead. */
 .shortcut-finding {
     grid-column: 2 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
     margin: 0 0 2px 12px;
     font-size: 12px;
+    contain: inline-size;
+}
+.shortcut-finding-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 3px;
+}
+/* A row's conflicts and shared keys, collapsed unless expanded (or the status menu shows actions by
+   their issues).  The heading is gray, with each kind's count in that kind's color. */
+.shortcut-issues {
+    grid-column: 2 / -1;
+    margin: 0 0 2px 12px;
+    font-size: 12px;
+    contain: inline-size;
+}
+.shortcut-issues > summary {
+    color: #666;
+    cursor: pointer;
+    /* the native disclosure triangle gives way to the chevron below */
+    list-style: none;
+}
+.shortcut-issues > summary::-webkit-details-marker {
+    display: none;
+}
+/* a chevron drawn from two borders: pointing down while collapsed, up while expanded */
+.shortcut-issues > summary::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin: 0 7px 2px 2px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+}
+.shortcut-issues[open] > summary::before {
+    margin-bottom: -1px;
+    transform: rotate(-135deg);
+}
+.shortcut-issues-conflicts {
+    color: #c00;
+}
+.shortcut-issues-shared {
+    color: #8a5a00;
+}
+.shortcut-issues > .shortcut-finding {
+    margin: 4px 0 6px 14px;
 }
 .shortcut-finding.conflict > span {
     color: #c00;
