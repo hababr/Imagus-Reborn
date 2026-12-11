@@ -754,7 +754,10 @@
         DIV: null,
         IMG: null,
         CAP: null,
+        LDR: null,
         CUR: null,
+        PREVIEW: null,
+        POSTVIEW: null,
         HLP: doc.createElement("a"),
         anim: {},
         stack: {},
@@ -829,6 +832,9 @@
             PVI.HVR = doc.createElement("div");
             PVI.GLR = doc.createElement("div");
             PVI.MSG = doc.createElement("div");
+            PVI.PREVIEW = doc.createElement("div");
+            PVI.POSTVIEW = doc.createElement("div");
+            PVI.DIV.IMGS_ = PVI.DIV.IMGS_c = PVI.VID.IMGS_ = PVI.VID.IMGS_c = PVI.IMG.IMGS_ = PVI.IMG.IMGS_c = true;
 
             await injectCss("content/styles.css")
             await injectCss("", cfg.hz.customCss);
@@ -836,7 +842,6 @@
             PVI.DIV.id = "imagus-popup";
             if (!cfg.hz.displayMessages) PVI.DIV.classList.add("no-messages");
             if (!cfg.hz.useAnimations) PVI.DIV.classList.add("no-animations");
-            PVI.DIV.IMGS_ = PVI.DIV.IMGS_c = PVI.LDR.IMGS_ = PVI.LDR.IMGS_c = PVI.VID.IMGS_ = PVI.VID.IMGS_c = PVI.IMG.IMGS_ = PVI.IMG.IMGS_c = true;
             PVI.DIV.curdeg = 0;
 
             var onLDRLoad = function () {
@@ -854,21 +859,22 @@
             PVI.LDR.draggable = false;
             PVI.LDR.src =
                 "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOng9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWluWU1pbiBub25lIj48Zz48cGF0aCBpZD0icCIgZD0iTTMzIDQyYTEgMSAwIDAgMSA1NS0yMCAzNiAzNiAwIDAgMC01NSAyMCIvPjx1c2UgeDpocmVmPSIjcCIgdHJhbnNmb3JtPSJyb3RhdGUoNzIgNTAgNTApIi8+PHVzZSB4OmhyZWY9IiNwIiB0cmFuc2Zvcm09InJvdGF0ZSgxNDQgNTAgNTApIi8+PHVzZSB4OmhyZWY9IiNwIiB0cmFuc2Zvcm09InJvdGF0ZSgyMTYgNTAgNTApIi8+PHVzZSB4OmhyZWY9IiNwIiB0cmFuc2Zvcm09InJvdGF0ZSgyODggNTAgNTApIi8+PGFuaW1hdGVUcmFuc2Zvcm0gYXR0cmlidXRlTmFtZT0idHJhbnNmb3JtIiB0eXBlPSJyb3RhdGUiIHZhbHVlcz0iMzYwIDUwIDUwOzAgNTAgNTAiIGR1cj0iMS44cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48L2c+PC9zdmc+";
-            x =
-                "display: none; visibility: inherit !important; background: none; position: relative; width: 100%; height: 100%; max-width: inherit; max-height: inherit; margin: 0; padding: 0; border: 0; ";
 
             PVI.CUR.id = "imagus-cursor";
 
             PVI.IMG.alt = "";
-            PVI.IMG.style.cssText = x + "; image-orientation: initial !important";
-            PVI.IMG.classList.add("content");
+            PVI.IMG.id = "imagus-img";
             PVI.IMG.addEventListener("error", PVI.content_onerror);
             PVI.IMG.addEventListener("load", PVI.content_onload);
+            PVI.PREVIEW.id = "imagus-preview";
+            PVI.POSTVIEW.id = "imagus-postview";
+            PVI.DIV.appendChild(PVI.POSTVIEW);
+            PVI.DIV.appendChild(PVI.PREVIEW);
             PVI.DIV.appendChild(PVI.IMG);
 
             PVI.VID.style.display = "none";
             PVI.VID.id = "imagus-videojs";
-            PVI.VID.classList.add("content", "video-js");
+            PVI.VID.classList.add("video-js");
             PVI.DIV.appendChild(PVI.VID);
 
             if (cfg.hz.hideIdleCursor >= 50) {
@@ -930,7 +936,6 @@
 
             // gallery container
             PVI.GLR.id = 'imagus-gallery';
-            PVI.GLR.classList.add("content");
             PVI.GLR.style.display = 'none';
             PVI.DIV.appendChild(PVI.GLR);
             PVI.GLR.addEventListener('mousedown', pdsp, true);
@@ -1045,7 +1050,6 @@
             videojs.log.history.disable();
             videojs(PVI.VID, playerOptions, () => {
                 PVI.VIDEOJS = PVI.VID.parentElement;
-                PVI.VIDEOJS.classList.add("content");
                 PVI.PLAYER = videojs.getPlayer(PVI.VID) || PVI.VIDEOJS.player;
                 PVI.setPlayerSize(400, 300);
                 const qLevels = PVI.PLAYER.qualityLevels();
@@ -1877,7 +1881,6 @@
                 return;
             }
             if (typeof msg === "string") {
-                PVI.DIV.classList.remove("show");
                 PVI.HD_cursor(true);
                 PVI.BOX = PVI.LDR;
                 PVI.LDR.style.backgroundColor = PVI.palette[msg];
@@ -2138,6 +2141,7 @@
             PVI.CAP.firstChild.textContent = idx + " / " + (album.length - 1);
             PVI.prepareCaption(PVI.TRG, album[idx][1]);
             PVI.set(album[idx][0]);
+
             s = (s <= idx && !(s === 1 && idx === album.length - 1)) || (s === album.length - 1 && idx === 1) ? 1 : -1;
             i = 0;
             var until = cfg.hz.preload < 3 ? 1 : 3;
@@ -2215,9 +2219,13 @@
             if (PVI.CNT !== PVI.IMG) {
                 PVI.CNT = PVI.IMG;
             }
-                if (PVI.interlacer) PVI.interlacer.style.display = "none";
-                PVI.CNT.loaded = PVI.TRG.IMGS_SVG || PVI.stack[src] === 1;
+            PVI.PREVIEW.classList.remove("show");
+            PVI.CNT.loaded = PVI.TRG.IMGS_SVG || PVI.stack[src] === 1;
             if (!PVI.TRG.IMGS_SVG && !PVI.stack[src] && cfg.hz.preload === 1) new Image().src = src;
+            if (PVI.CNT.src) {
+                PVI.POSTVIEW.style.backgroundImage = `url("${encodeURI(PVI.CNT.src)}")`;
+                PVI.POSTVIEW.classList.add("show");
+            }
             PVI.CNT.removeAttribute("src");
             if (PVI.TRG.IMGS_SVG && !PVI.stack[src]) {
                 var svg = doc.createElement("img");
@@ -2268,12 +2276,14 @@
 
             } else if (!PVI.IMG.naturalWidth) return;
             clearInterval(PVI.timers.onReady);
+            PVI.POSTVIEW.classList.remove("show");
             PVI.assign_src();
         },
 
         content_onerror: function (e) {
             clearInterval(PVI.timers.onReady);
             if (!PVI.TRG || (this !== PVI.CNT && this !== PVI.PLAYER)) return;
+            PVI.POSTVIEW.classList.remove("show");
             var src_left;
             var t = PVI.TRG;
             var src_res_arr = t.IMGS_c_resolved;
@@ -2305,10 +2315,11 @@
         },
 
         content_onload: function (e) {
-            /* if (cfg.hz.thumbAsBG) */ this.loaded = true;
+            this.loaded = true;
             if (PVI.TRG) delete PVI.TRG.IMGS_c_resolved;
             if (PVI.stack[this.src] && !(PVI.TRG || e).IMGS_SVG) PVI.stack[this.src] = 1;
-            if (PVI.interlacer) PVI.interlacer.style.display = "none";
+            PVI.PREVIEW.classList.remove("show");
+            PVI.POSTVIEW.classList.remove("show");
         },
 
         history: function (manual) {
@@ -2413,7 +2424,7 @@
                         } else {
                             delete PVI.TRG.IMGS_thumb;
                             delete PVI.TRG.IMGS_thumb_ok;
-                            if (PVI.interlacer) PVI.interlacer.style.display = "none";
+                            PVI.PREVIEW.classList.remove("show");
                         }
                     } else if (typeof PVI.TRG.IMGS_thumb !== "string") {
                         PVI.TRG.IMGS_thumb = PVI.TRG?.src || PVI.TRG?.IMGS_MEDIA?.src || null;
@@ -2435,14 +2446,8 @@
                             w = (w < 1024 || h < 1024) && w < PVI.IMG.naturalWidth && h < PVI.IMG.naturalHeight;
                         }
                         if (w && PVI.TRG.IMGS_thumb_ok) {
-                            if (PVI.interlacer) w = PVI.interlacer.style;
-                            else {
-                                PVI.interlacer = doc.createElement("div");
-                                PVI.interlacer.id = "imagus-preview";
-                                PVI.DIV.insertBefore(PVI.interlacer, PVI.IMG);
-                            }
-                            PVI.interlacer.style.backgroundImage = "url(" + PVI.TRG.IMGS_thumb + ")";
-                            PVI.interlacer.style.display = "block";
+                            PVI.PREVIEW.style.backgroundImage = `url("${encodeURI(PVI.TRG.IMGS_thumb)}")`;
+                            PVI.PREVIEW.classList.add("show");
                         }
                         delete PVI.TRG.IMGS_thumb;
                         delete PVI.TRG.IMGS_thumb_ok;
@@ -3037,10 +3042,15 @@
             if (e?.shiftKey) PVI.fullZm = PVI.fullZm === 1 ? 2 : 1;
             if (PVI.iFrame) return;
             PVI.switchToHiResInFZ();
-            if (PVI.anim.maxDelay)
+            PVI.DIV.style.transition = "";
+            PVI.DIV.style.animation = "";
+            if (PVI.anim.maxDelay) {
                 setTimeout(function () {
-                    if (PVI.fullZm) PVI.DIV.style.transition = "all 0s";
-                }, PVI.anim.maxDelay);
+                    if (!PVI.fullZm) return;
+                    PVI.DIV.style.transition = "all 0s";
+                    PVI.DIV.style.animation = "none";
+                }, PVI.anim.maxDelay * 2);
+            }
             if (PVI.state > 2) {
                 if (!mode && cfg.hz.resizeModeType === "memory") {
                     mode = cfg.hz.resizeMode;
@@ -3384,12 +3394,10 @@
                 case RESIZE_MODE.FITW:
                     s[1] *= winWI / s[0];
                     s[0] = winWI;
-                    if (PVI.fullZm > 1) PVI.y = 0;
                     break;
                 case RESIZE_MODE.FITH:
                     s[0] *= winHI / s[1];
                     s[1] = winHI;
-                    if (PVI.fullZm > 1) PVI.y = 0;
                     break;
                 case "+":
                 case "-":
@@ -4193,7 +4201,8 @@
                 PVI.setState(0, true);
                 if (PVI.ROOT) {
                     doc.documentElement.removeChild(PVI.ROOT);
-                    PVI.ROOT = PVI.BOX = PVI.DIV = PVI.HVR = PVI.CNT = PVI.VID = PVI.VIDEOJS = PVI.IMG = PVI.CAP = PVI.TRG = PVI.interlacer = null;
+                    PVI.ROOT = PVI.BOX = PVI.DIV = PVI.HVR = PVI.CNT = PVI.VID = PVI.VIDEOJS = PVI.IMG = PVI.CAP = PVI.TRG = PVI.CUR =
+                        PVI.PREVIEW = PVI.POSTVIEW = null;
                 }
                 PVI.lastScrollTRG = null;
             } else {

@@ -3,7 +3,7 @@
     visibility: visible;
     cursor: default;
     display: none;
-    z-index: 2147483647;
+    z-index: 2147483646;
     position: fixed;
     box-sizing: content-box;
     left: auto;
@@ -73,6 +73,20 @@
 #imagus-popup.video2 {
     border-color: hsl(240deg 100% 90% / 70%) !important;
     box-shadow: hsl(240deg 50% 50% / 70%) 0px 0px 2px 0px !important;
+}
+
+#imagus-img {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: inherit;
+    max-height: inherit;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    image-orientation: initial !important;
+    object-fit: fill;
 }
 
 #imagus-loader {
@@ -158,7 +172,7 @@
     position: fixed;
     box-sizing: content-box;
     pointer-events: none;
-    z-index: 2147483646;
+    z-index: 2147483645;
     opacity: 0;
     top: 50vh;
     left: 50vw;
@@ -177,6 +191,7 @@
     left: 0;
     right: auto;
     display: block;
+    z-index: 10;
     cursor: inherit;
     position: absolute;
     width: auto;
@@ -279,16 +294,37 @@
     box-sizing: border-box;
 }
 
-#imagus-preview {
+#imagus-preview,
+#imagus-postview {
+    display: block;
+    visibility: hidden;
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-size: 100% 100%;
+    background-size: cover;
     background-repeat: no-repeat;
+    background-position: center;
+}
+
+#imagus-preview.show {
+    visibility: visible;
+}
+
+#imagus-preview {
     box-shadow: rgb(0 0 0) 0px 0px 18px 6px inset, rgb(255 255 255) 0px 0px 18px 6px inset;
     box-shadow: rgb(255 255 255) 0px 0px 16px 4px inset, rgb(0 0 0) 0px 0px 16px 4px inset;
+}
+
+#imagus-postview {
+    filter: brightness(1);
+}
+
+#imagus-postview.show {
+    visibility: visible;
+    filter: brightness(0.5);
+    transition: filter 0.1s;
 }
 
 #imagus-toolbar {
