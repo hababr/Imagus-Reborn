@@ -208,6 +208,12 @@
     color: #fff;
 }
 
+#imagus-popup.fs #imagus-caption {
+    position: fixed;
+    border-radius: 0 0 3px 0;
+    max-width: 25%;
+}
+
 #imagus-caption.outside:not(.bottom),
 #imagus-caption.bottom:not(.outside) {
     border-radius: 3px 3px 0 0;
@@ -362,10 +368,17 @@
 #imagus-toolbar[data-mode="4"] {
     visibility: hidden;
 }
+#imagus-popup.fs #imagus-toolbar[data-mode="5"],
 div:hover > #imagus-toolbar[data-mode="5"] {
     opacity: 1;
     height: auto;
     transition-delay: 0s, 0s, 0s, 0s;
+}
+#imagus-popup.fs #imagus-toolbar {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    opacity: 1;
 }
 div:hover > #imagus-toolbar[data-mode="1"] {
     opacity: 1;
