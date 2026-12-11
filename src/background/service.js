@@ -970,14 +970,19 @@ chrome.runtime.onStartup.addListener(updatePrefs);
 chrome.runtime.onInstalled.addListener(function (e) {
     if (e.reason === "update") {
         registerContentScripts();
-        if (e.previousVersion === "2026.10.31") {
+        if (e.previousVersion === "2026.11.29") {
+            cfg.get("keys", ({ keys }) => {
+                keys.hz_fullSpace = "";
+                updatePrefs({ keys });
+            });
+
             // update hz.toolbarButtons to new default
             cfg.get("hz", ({ hz }) => {
-                if (hz?.toolbarButtons === "XSOCGIRP") {
-                    hz.toolbarButtons = "XSOCTIG#RP";
+                if (hz?.toolbarButtons === "XSOCGIRP" || hz?.toolbarButtons === "XSOCTIG#RP") {
+                    hz.toolbarButtons = "XSOCFTIG#RP";
                     updatePrefs({ hz });
                 }
-            })
+            });
         }
     } else if (e.reason === "install") {
         chrome.runtime.openOptionsPage();
