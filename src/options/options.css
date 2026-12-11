@@ -988,7 +988,7 @@ section.warning {
     flex: 1;
 }
 .shortcut-reset-section {
-	margin-top: 32px;
+    margin-top: 32px;
 }
 .shortcut-toolbar button,
 .shortcut-row button,
@@ -1024,15 +1024,14 @@ section.warning {
     align-items: center;
     justify-content: center;
 }
-.shortcut-editor .shortcut-field-accessories .shortcut-record-button {
-    margin-left: 6px;
-    padding: 2px 3px;
-}
 /* A labeled record button ("Add" in each action row): the icon sits in a wrapper with the same
    spacing as the search field's record button, so the shared divider below falls between them. */
 .shortcut-record-glyph {
     position: relative;
     display: inline-flex;
+}
+.shortcut-editor .shortcut-field-accessories .shortcut-record-button,
+.shortcut-record-glyph {
     margin-left: 6px;
     padding: 2px 3px;
 }
@@ -1202,6 +1201,9 @@ section.warning {
 .shortcut-editor .shortcut-summary-link.conflicting {
     color: #c00;
 }
+.shortcut-editor .shortcut-summary-link.shared {
+    color: #8a5a00;
+}
 .shortcut-chip.conflict {
     border-color: #d33;
     background: #fff0f0;
@@ -1215,13 +1217,9 @@ section.warning {
 .shortcut-chip.takes-priority {
     border-style: dashed;
 }
-/* A finding: its explanation, then its fix buttons on their own line.  Size containment keeps
-   long explanations from widening the page; they wrap to the row instead. */
+/* A finding, in its row's issues: its explanation, then its fix buttons on their own line. */
 .shortcut-finding {
-    grid-column: 2 / -1;
-    margin: 0 0 2px 12px;
-    font-size: 12px;
-    contain: inline-size;
+    margin: 4px 0 6px 14px;
 }
 .shortcut-finding-actions {
     display: flex;
@@ -1230,7 +1228,8 @@ section.warning {
     margin-top: 3px;
 }
 /* A row's conflicts and shared keys, collapsed unless expanded (or the status menu shows actions by
-   their issues).  The heading is gray, with each kind's count in that kind's color. */
+   their issues).  The heading is gray, with each kind's count in that kind's color.  Size
+   containment keeps long explanations from widening the page; they wrap to the row instead. */
 .shortcut-issues {
     grid-column: 2 / -1;
     margin: 0 0 2px 12px;
@@ -1268,12 +1267,9 @@ section.warning {
 .shortcut-issues-shared {
     color: #8a5a00;
 }
-.shortcut-issues > .shortcut-finding {
-    margin: 4px 0 6px 14px;
-}
-.shortcut-finding.conflict > span {
+.shortcut-finding.conflict > .shortcut-finding-message {
     color: #c00;
 }
-.shortcut-finding.overlap > span {
+.shortcut-finding.overlap > .shortcut-finding-message {
     color: #8a5a00;
 }

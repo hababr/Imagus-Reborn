@@ -13,16 +13,25 @@
 // - "Overrides" are the user's stored bindings for the actions they changed; every other action
 //   uses its defaults.
 var Keybindings = (() => {
-    // Context flags.  `when` expressions may only use these names.
+    // Context flags, with the message names the options page shows for them.  `when` expressions
+    // may only use these names.
     const CONTEXTS = {
-        pending: "A pop-up is about to appear",
-        popup: "A pop-up is loading or shown",
-        visible: "A pop-up is shown",
-        fullZm: "Full-zoom is on",
-        album: "The pop-up shows an album item",
-        video: "The pop-up plays video or audio",
-        image: "The pop-up shows an image",
-        singleArrowSeek: "\"Use single Right/Left keys in albums\" is on",
+        // a pop-up is about to appear
+        pending: "SC_CONTEXT_PENDING",
+        // a pop-up is loading or shown
+        popup: "SC_CONTEXT_POPUP",
+        // a pop-up is shown
+        visible: "SC_CONTEXT_VISIBLE",
+        // full-zoom is on
+        fullZm: "SC_CONTEXT_FULL_ZOOM",
+        // the pop-up shows an album item
+        album: "SC_CONTEXT_ALBUM",
+        // the pop-up plays video or audio
+        video: "SC_CONTEXT_VIDEO",
+        // the pop-up shows an image
+        image: "SC_CONTEXT_IMAGE",
+        // the option to seek videos in albums with single Right/Left presses is on
+        singleArrowSeek: "SC_CONTEXT_SINGLE_ARROW_SEEK",
     };
 
     // Flags that describe settings rather than pop-up state.  Overlap analysis uses their
@@ -56,8 +65,8 @@ var Keybindings = (() => {
     //   (with `labelSubstitutions` for $1, $2, and so on).
     // - `when`: where the action works (all of its bindings).
     // - `defaults`: chords, or { key, when, noteMessage } objects.  The `when` narrows that binding
-    //   further, and the `noteMessage` (a message name) explains it in the shortcut editor.  Only defaults can narrow a
-    //   binding this way; the editor adds plain bindings.
+    //   further, and the `noteMessage` (a message name) explains it in the shortcut editor.
+    //   Only defaults can narrow a binding this way; the editor adds plain bindings.
     // - `shiftFallback: false`: Shift + an unbound chord never falls back to this action
     //   (see `resolve()`).
     // - `inTextInput: true`: runs even while typing, when shortcuts are otherwise off there.
@@ -275,24 +284,12 @@ var Keybindings = (() => {
         return evaluate;
     }
 
-    // Message names for the context flags, as the options page names them.
-    const CONTEXT_LABEL_MESSAGES = {
-        pending: "SC_CONTEXT_PENDING",
-        popup: "SC_CONTEXT_POPUP",
-        visible: "SC_CONTEXT_VISIBLE",
-        fullZm: "SC_CONTEXT_FULL_ZOOM",
-        album: "SC_CONTEXT_ALBUM",
-        video: "SC_CONTEXT_VIDEO",
-        image: "SC_CONTEXT_IMAGE",
-        singleArrowSeek: "SC_CONTEXT_SINGLE_ARROW_SEEK",
-    };
-
     // Short, readable form of a when expression for the options page, e.g.,
     // "!album || singleArrowSeek" → "not Album, or Single-arrow seeking".  `localize` is as for
     // formatChord().
     function describeWhen(expression, localize) {
         const tokens = (expression || "").match(/&&|\|\||[!()]|[A-Za-z]+/g) || [];
-        const flagLabel = token => Object.hasOwn(CONTEXT_LABEL_MESSAGES, token) ? localize(CONTEXT_LABEL_MESSAGES[token]) : token;
+        const flagLabel = token => Object.hasOwn(CONTEXTS, token) ? localize(CONTEXTS[token]) : token;
         const parts = [];
         for (let index = 0; index < tokens.length; index++) {
             const token = tokens[index];
@@ -344,13 +341,30 @@ var Keybindings = (() => {
         return binding.when ? { key: binding.key, when: binding.when } : binding.key;
     }
 
+    // A binding's chord and `when` together: what sets it apart from the action's other bindings.
+    const bindingIdentity = binding => binding.key + "\u0000" + binding.when;
+
+    // Whether two lists hold the same bindings.  Order doesn't matter: it changes only the order
+    // the shortcut editor lists them in.
     function bindingsEqual(firstList, secondList) {
-        if (firstList.length !== secondList.length) return false;
-        return firstList.every((binding, index) => binding.key === secondList[index].key && binding.when === secondList[index].when);
+        const firstIdentities = new Set(firstList.map(bindingIdentity));
+        const secondIdentities = new Set(secondList.map(bindingIdentity));
+        return firstIdentities.size === secondIdentities.size && [...firstIdentities].every(identity => secondIdentities.has(identity));
     }
 
+    // Whether two sets of overrides store the same bindings for the same actions, in any order.
+    function overridesEqual(first, second) {
+        const actionIds = Object.keys(first);
+        return actionIds.length === Object.keys(second).length && actionIds.every(actionId =>
+            Object.hasOwn(second, actionId) && bindingsEqual(first[actionId].map(normalizeBinding), second[actionId].map(normalizeBinding)));
+    }
+
+    // Normalized once, and frozen, since callers share them.
+    const defaultBindingsByAction = new Map([...actionById.values()].map(action =>
+        [action.id, Object.freeze(action.defaults.map(entry => Object.freeze(normalizeBinding(entry))))]));
+
     function defaultBindings(actionId) {
-        return actionById.get(actionId).defaults.map(normalizeBinding);
+        return defaultBindingsByAction.get(actionId);
     }
 
     // Cleans stored overrides: drops invalid entries and duplicates, and keeps unknown action IDs
@@ -365,7 +379,7 @@ var Keybindings = (() => {
                 .map(normalizeBinding)
                 .filter(binding => {
                     if (!binding) return false;
-                    const identity = binding.key + "\u0000" + binding.when;
+                    const identity = bindingIdentity(binding);
                     if (seen.has(identity)) return false;
                     seen.add(identity);
                     return true;
@@ -402,8 +416,7 @@ var Keybindings = (() => {
             const bindings = isOverridden ? sanitized[action.id].map(normalizeBinding) : defaultBindings(action.id);
             bindingsByAction.set(action.id, bindings);
             for (const binding of bindings) {
-                const whenText = combineWhen(action.when, binding.when);
-                const entry = { action, binding, whenText, isActive: compileWhen(whenText) };
+                const entry = { action, binding, isActive: compileWhen(combineWhen(action.when, binding.when)) };
                 if (!entriesByChord.has(binding.key)) entriesByChord.set(binding.key, []);
                 entriesByChord.get(binding.key).push(entry);
             }
@@ -412,13 +425,13 @@ var Keybindings = (() => {
             entries.sort((first, second) => first.action.priority - second.action.priority);
         }
 
+        const boundKeys = new Set([...entriesByChord.keys()].map(chord => splitChord(chord).key));
+
         return {
-            overrides: sanitized,
             bindingsFor: actionId => bindingsByAction.get(actionId) || [],
-            isModified: actionId => Object.hasOwn(sanitized, actionId),
             entriesFor: chord => entriesByChord.get(chord) || [],
             chords: () => [...entriesByChord.keys()],
-            usesKey: keyName => [...entriesByChord.keys()].some(chord => splitChord(chord).key === keyName),
+            usesKey: keyName => boundKeys.has(keyName),
             resolve: (chord, context, options) => resolve(entriesByChord, chord, context, options),
         };
     }
@@ -493,7 +506,10 @@ var Keybindings = (() => {
     }
 
     // Validates the registry once, so a typo fails loudly during development.
+    const groupIds = new Set(GROUPS.map(group => group.id));
+    if (actionById.size !== ACTIONS.length) throw new Error("Duplicate action IDs in the registry");
     for (const action of ACTIONS) {
+        if (!groupIds.has(action.group)) throw new Error(`Unknown group for ${action.id}: ${action.group}`);
         compileWhen(action.when);
         for (const entry of action.defaults) {
             if (!normalizeBinding(entry)) throw new Error(`Invalid default binding for ${action.id}: ${JSON.stringify(entry)}`);
@@ -506,13 +522,12 @@ var Keybindings = (() => {
         ACTIONS: [...actionById.values()],
         getAction: actionId => actionById.get(actionId),
         normalizeChord,
-        normalizeBinding,
         compactBinding,
-        isTapChord,
+        bindingsEqual,
+        overridesEqual,
         splitChord,
         formatChord,
         compileWhen,
-        combineWhen,
         describeWhen,
         bindingNote,
         defaultBindings,

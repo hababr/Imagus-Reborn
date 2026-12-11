@@ -293,13 +293,12 @@ var load = function () {
         fld = fields[i];
         if (fld.disabled || fld.readOnly) continue;
         pref = fld.name.split("_");
-        if (!prefs[pref[0]]) {
+        if (!prefs[pref[0]])
             try {
                 prefs[pref[0]] = JSON.parse(cfg[pref[0]] || "{}");
             } catch (ex) {
                 prefs[pref[0]] = cfg[pref[0]];
             }
-        }
         if (pref[0] === "tls" && pref[1] === "sendToHosts") {
             if (Array.isArray(prefs.tls[pref[1]])) {
                 const shosts = [];
@@ -353,7 +352,7 @@ var load = function () {
 };
 
 var save = async function () {
-    var i, m, fld, fldType, host, shidx, shosts, pref;
+    var i, fld, fldType, host, shidx, shosts, pref;
     var fields = document.querySelectorAll("input[name*=_], select[name*=_], textarea[name*=_]");
     var prefs = {};
     var rgxNewLine = /[\r\n]+/;

@@ -30,17 +30,8 @@ const visibleVideo = contextOf({ popup: true, visible: true, video: true });
 const visibleImageAlbum = contextOf({ popup: true, visible: true, image: true, album: true });
 const visibleVideoAlbum = contextOf({ popup: true, visible: true, video: true, album: true });
 
-test("action IDs are unique", () => {
-    const ids = Keybindings.ACTIONS.map(action => action.id);
-    assert.equal(new Set(ids).size, ids.length);
-});
-
-test("every action belongs to a known group", () => {
-    const groupIds = new Set(Keybindings.GROUPS.map(group => group.id));
-    for (const action of Keybindings.ACTIONS) {
-        assert.ok(groupIds.has(action.group), `${action.id} has unknown group ${action.group}`);
-    }
-});
+// keybindings.js validates its registry (unique IDs, known groups, valid `when` expressions and
+// defaults) as it loads, so a mistake there fails every test.
 
 test("chords normalize to one canonical form", () => {
     const cases = {
@@ -127,20 +118,23 @@ test("every message the registry and the editor use exists in English", () => {
     assert.deepEqual(missing, []);
 });
 
-test("stock bindings have no conflicts", () => {
-    for (const singleArrowSeek of [false, true]) {
-        const findings = Keybindings.analyzeOverlaps(Keybindings.createKeymap({}), { singleArrowSeek });
-        assert.deepEqual(plain(findings.filter(finding => finding.severity === "conflict")), [], `singleArrowSeek: ${singleArrowSeek}`);
-    }
-});
-
-test("stock overlaps are the intended ones", () => {
-    const findings = Keybindings.analyzeOverlaps(Keybindings.createKeymap({}), { singleArrowSeek: false });
-    const summary = plain(findings).map(finding => `${finding.chord}: ${finding.actionId} < ${finding.shadowedBy.join(",")}`).sort();
-    assert.deepEqual(summary, [
-        "Space: album.next < media.playPause",
-        "shift+Space: album.previous < media.controls",
-    ]);
+test("stock bindings have no conflicts, and only the intended overlaps", () => {
+    const summarize = singleArrowSeek => plain(Keybindings.analyzeOverlaps(Keybindings.createKeymap({}), { singleArrowSeek }))
+        .map(finding => `${finding.chord}: ${finding.actionId} < ${finding.shadowedBy.join(",")} (${finding.severity})`)
+        .sort();
+    const spaceOverlaps = [
+        "Space: album.next < media.playPause (overlap)",
+        "shift+Space: album.previous < media.controls (overlap)",
+    ];
+    assert.deepEqual(summarize(false), spaceOverlaps);
+    // with single-arrow seeking, the arrows seek a video in an album instead of stepping through it
+    assert.deepEqual(summarize(true), [
+        "Left: album.previous < media.back (overlap)",
+        "Right: album.next < media.forward (overlap)",
+        ...spaceOverlaps,
+        "shift+Left: album.back5 < media.backLong (overlap)",
+        "shift+Right: album.forward5 < media.forwardLong (overlap)",
+    ].sort());
 });
 
 test("a user binding that can never run is a conflict", () => {
@@ -180,13 +174,19 @@ test("only text-input-safe actions run while typing", () => {
     assert.equal(keymap.resolve("Esc", visibleImage, { inTextInput: true }), null);
 });
 
-test("overrides keep only actions that differ from the defaults", () => {
+test("overrides keep only actions that differ from the defaults, in any order", () => {
     const overrides = Keybindings.overridesFromBindings({
         "view.rotateLeft": ["E"],
         "view.rotateRight": ["shift+R", "J"],
+        "media.playPause": ["ctrl+Space", "Space"],
         "future.action": ["X"],
     });
     assert.deepEqual(plain(overrides), { "view.rotateRight": ["shift+R", "J"], "future.action": ["X"] });
+
+    const stored = { "view.rotateRight": ["shift+R", "J"], "future.action": ["X"] };
+    assert.equal(Keybindings.overridesEqual(stored, { "future.action": ["X"], "view.rotateRight": ["J", "shift+R"] }), true);
+    assert.equal(Keybindings.overridesEqual(stored, { "view.rotateRight": ["shift+R"], "future.action": ["X"] }), false);
+    assert.equal(Keybindings.overridesEqual(stored, { "view.rotateRight": ["shift+R", "J"] }), false);
 });
 
 test("stored overrides are sanitized", () => {

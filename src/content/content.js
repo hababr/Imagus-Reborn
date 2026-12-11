@@ -2871,8 +2871,7 @@
                 chrome.runtime.sendMessage({ cmd: "from_frame", event: serializeEvent(e) });
                 return;
             }
-            const inTextInput = !!cfg.hz.scOffInInput && isTextInput(e.target);
-            const match = PVI.keymap.resolve(chord, PVI.shortcutContext(), { inTextInput });
+            const match = PVI.resolveShortcut(chord, e);
             if (match) shortcutActions[match.action.id](e);
         },
         keyup_freeze: function (e) {
@@ -3002,8 +3001,7 @@
 
             const chord = shortcut.chord(e);
             if (!chord || !PVI.keymap) return;
-            const inTextInput = !!cfg.hz.scOffInInput && isTextInput(e.target);
-            const match = PVI.keymap.resolve(chord, PVI.shortcutContext(), { inTextInput });
+            const match = PVI.resolveShortcut(chord, e);
             if (!match) return;
             if (shortcutActions[match.action.id](e) !== false) pdsp(e);
         },
@@ -3308,6 +3306,12 @@
                 image: PVI.CNT === PVI.IMG,
                 singleArrowSeek: !!cfg.hz.singleArrowTimeJumpInAlbum,
             };
+        },
+
+        // Finds the binding a chord runs right now, if any, for the key event `e`.
+        resolveShortcut: function (chord, e) {
+            const inTextInput = !!cfg.hz.scOffInInput && isTextInput(e.target);
+            return PVI.keymap.resolve(chord, PVI.shortcutContext(), { inTextInput });
         },
 
         // Runs an action directly, for the toolbar, the mouse wheel, and right-click full-zoom,
