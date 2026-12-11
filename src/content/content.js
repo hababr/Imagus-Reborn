@@ -482,8 +482,9 @@
             return;
         }
         if (e.type === "mouseup") {
+            const target = e.composedPath?.()[0];
             if ([1, 3, 4].includes(e.button)) {
-                if (e.button === 1 && PVI.TBAR?.contains(e.target)) {
+                if (e.button === 1 && PVI.TBAR?.contains(target)) {
                     // middle click on the toolbar
                     PVI.tbarClick(e);
                 } else {
@@ -491,7 +492,7 @@
                 }
                 return;
             }
-            if (e.target !== PVI.ROOT || PVI.fullZm || e.button !== 0) return;
+            if (target !== PVI.ROOT || PVI.fullZm || e.button !== 0) return;
             if (e.ctrlKey || e.shiftKey || e.altKey) return;
             if (PVI.md_x !== e.clientX || PVI.md_y !== e.clientY) return;
             PVI.reset(true);
@@ -501,9 +502,10 @@
     };
 
     var onMouseDown = function (e) {
-        if (!cfg || !e.isTrusted || e.target === PVI.ROOT || PVI.state < 0) return;
+        if (!cfg || !e.isTrusted || PVI.state < 0) return;
         const root = doc.compatMode && doc.compatMode[0] === "B" ? doc.body : doc.documentElement;
         if (e.clientX >= root.clientWidth || e.clientY >= root.clientHeight) return;
+        const target = e.composedPath?.()[0];
 
         const isRightButton = e.button === 2;
         const shouldFreeze = isRightButton && PVI.freeze && PVI.SRC !== undefined && !cfg.hz.deactivate;
@@ -514,11 +516,11 @@
             return;
         }
         if (e.button === 0) {
-            if (PVI.isVideo() && e.target?.closest(".vjs-control-bar")) return;
+            if (PVI.isVideo() && target?.closest(".vjs-control-bar")) return;
 
             if (PVI.fullZm) {
                 if (e.fromIframe) return;
-                if (e.ctrlKey || PVI.CAP.contains(e.target) || PVI.fullZm === 2) {
+                if (e.ctrlKey || PVI.CAP.contains(target) || PVI.fullZm === 2) {
                     mdownstart = true;
                     pdsp(e);
                     PVI.fullZm = 3;
@@ -529,7 +531,7 @@
                 }
                 return;
             }
-            if (e.target === PVI.CNT) {
+            if (target === PVI.CNT) {
                 PVI.md_x = e.clientX;
                 PVI.md_y = e.clientY;
                 return;
@@ -548,9 +550,10 @@
         }
 
         // middle button pressed
-        if (e.button === 1 &&
-                (PVI.TBAR.contains(e.target) || // on the toolbar
-                PVI.state === 4 && Object.values(cfg.keys).some(k => k === "M1")) // visible and M1 key is assigned
+        if (e.button === 1 && (
+                PVI.TBAR.contains(target) || // on the toolbar
+                PVI.state === 4 && Object.values(cfg.keys).some(k => k === "M1") // visible and M1 key is assigned
+            )
         ) {
             e.preventDefault();
             return;
@@ -570,7 +573,7 @@
         PVI.md_x = e.clientX;
         PVI.md_y = e.clientY;
 
-        if (e.target?.href || e.target?.parentNode?.href) {
+        if (target?.href || target?.parentNode?.href) {
             e.preventDefault();
         }
 
@@ -585,9 +588,9 @@
         if (PVI.state > 2 && (cfg.hz.fzOnPress === 1 || cfg.hz.fzOnPress === 2) && !PVI.fullZm) {
             clearTimeout(PVI.timers.cursor_hide);
             clearTimeout(PVI.timers.cursor_wait);
-            if (e.target) {
-                const oldCursor = e.target.style.cursor;
-                const oldTarget = e.target;
+            if (target) {
+                const oldCursor = target.style.cursor;
+                const oldTarget = target;
                 oldTarget.style.cursor = "progress";
                 PVI.timers.cursor_wait = setTimeout(() => oldTarget.style.cursor = oldCursor, 300);
             }
@@ -903,7 +906,6 @@
                 );
             } else if (cfg.hz.hideIdleCursor >= 0) PVI.IMG.style.cursor = "none";
 
-            PVI.DIV.addEventListener("mousedown", onMouseDown, true);
             PVI.DIV.addEventListener("dragstart", e => pdsp(e, false), true);
             PVI.ROOT.addEventListener("fullscreenchange", e => {
                 PVI.DIV.classList.toggle("fs", doc.fullscreenElement === PVI.ROOT);
@@ -2537,8 +2539,6 @@
                 PVI.fullZm = false;
                 PVI.hideTime = null;
                 win.removeEventListener("click", PVI.fzClickAct, true);
-                PVI.DIV.removeEventListener("click", PVI.fzClickAct, true);
-                win.addEventListener("mouseover", PVI.m_over, true);
                 doc.addEventListener("wheel", PVI.onPageScroll, { capture: true, passive: true });
                 doc.documentElement.addEventListener("mouseleave", PVI.m_leave);
             }
@@ -2771,7 +2771,7 @@
                 } else if (key === cfg.keys.hiResToggle) {
                     PVI.hiResToggle(e);
 
-                } else if (key === "Esc" || key === cfg.keys.hz_reset) {
+                } else if (sc === "Esc" || sc === cfg.keys.hz_reset) {
                     if (PVI.isVideo() && (win.fullScreen || doc.fullscreenElement || (topWinW === win.screen.width && topWinH === win.screen.height))) {
                         pv = false;
                     } else {
@@ -3027,16 +3027,15 @@
             if (doc.fullscreenElement) {
                 doc.exitFullscreen();
             } else {
-                PVI.fzEnable();
+                PVI.fzEnable(null, null, true);
                 PVI.ROOT.requestFullscreen({ navigationUI: "hide" });
             }
         },
 
-        fzEnable: function (e, mode) {
+        fzEnable: function (e, mode, noAnimation) {
             if (!e && PVI.fullZm) return;
-            win.removeEventListener("mouseover", PVI.m_over, true);
             doc.removeEventListener("wheel", PVI.onPageScroll, true);
-            if (!PVI.fullZm && !cfg.hz.fzDefault && (e || !PVI.galleryState)) transitionOnce();
+            if (!PVI.fullZm && !cfg.hz.fzDefault && (e || !PVI.galleryState) && !noAnimation) transitionOnce();
             PVI.fullZm = PVI.fullZm || cfg.hz.fzMode;
             if (e?.shiftKey) PVI.fullZm = PVI.fullZm === 1 ? 2 : 1;
             if (PVI.iFrame) return;
@@ -3055,7 +3054,9 @@
                     mode = cfg.hz.resizeMode;
                 }
                 PVI.resizeMode = mode || cfg.hz.resizeModeType || RESIZE_MODE.ORIG;
-                if (PVI.fullZm !== 2) {
+                if (PVI.state === 3) {
+                    PVI.m_move();
+                } else if (PVI.fullZm !== 2) {
                     PVI.resize(PVI.resizeMode || false);
                 } else {
                     PVI.resize(PVI.resizeMode || false, [0, 0]);
@@ -3063,7 +3064,6 @@
             }
             if (!PVI.iFrame) win.addEventListener("mousemove", PVI.m_move, true);
             win.addEventListener("click", PVI.fzClickAct, true);
-            PVI.DIV.addEventListener("click", PVI.fzClickAct, true);
             PVI.DIV.classList.remove(`fz${PVI.fullZm === 1 ? 2 : 1}`);
             PVI.DIV.classList.add("fz", `fz${PVI.fullZm}`);
             doc.documentElement.classList.add("imagus-fz");
@@ -3085,10 +3085,8 @@
             if (e.button !== 0) return;
             if (e?.type) PVI.lastEvent = e;
 
-            // clicked inside the root element but handler is attached to the window
-            if (PVI.ROOT === e.target) {
-                return;
-            }
+            // get the real target element if clicked inside shadow DOM
+            const target = e.composedPath()[0];
 
             if (mdownstart === false) {
                 mdownstart = null;
@@ -3096,19 +3094,21 @@
                 return;
             }
 
-            if (PVI.GLR.contains(e.target) || PVI.TBAR?.contains(e.target)) {
+            if (PVI.GLR.contains(target) || PVI.TBAR?.contains(target)) {
                 // clicking inside the gallery or toolbar - ignore
                 return;
             }
 
-            if (PVI.VIDEOJS?.contains(e.target)) {
-                if (e.target.matches("video, .vjs-poster, .vjs-poster *")) {
-                    if ((e.offsetY || e.layerY || 0) < Math.min(PVI.CNT.clientHeight - 40, (2 * PVI.CNT.clientHeight) / 3)) {
+            if (PVI.VIDEOJS?.contains(target)) {
+                if (target.matches("video, .vjs-poster, .vjs-poster *") && target instanceof Element) {
+                    const rect = target.getBoundingClientRect();
+                    const y = e.clientY - rect.top - target.clientTop;
+                    if (y < Math.min(PVI.CNT.clientHeight - 40, (2 * PVI.CNT.clientHeight) / 3)) {
                         PVI.DIV.click();
 
                     } else if (
-                        (e.offsetY || e.layerY || 0) < PVI.CNT.clientHeight - 40 &&
-                        (e.offsetY || e.layerY || 0) > (2 * PVI.CNT.clientHeight) / 3
+                        y < PVI.CNT.clientHeight - 40 &&
+                        y > (2 * PVI.CNT.clientHeight) / 3
                     ) {
                         if (PVI.PLAYER.paused()) {
                             PVI.PLAYER.play();
@@ -3119,14 +3119,14 @@
                     pdsp(e);
                 }
 
-            } else if (PVI.DIV.contains(e.target) && PVI.GLR.childElementCount > 0) {
+            } else if (PVI.DIV.contains(target) && PVI.GLR.childElementCount > 0) {
                 PVI.gallery();
 
             } else {
                 PVI.reset(true);
             }
 
-            if (e.target.IMGS_ || e.target === PVI.ROOT) pdsp(e);
+            if (target.IMGS_ || PVI.ROOT.shadowRoot.contains(target) || PVI.ROOT === target) pdsp(e);
         },
 
         onPageScroll: function (e) {
@@ -3467,7 +3467,6 @@
                 if (e.target && (e.target.IMGS_ || ((e.relatedTarget || e).IMGS_ && e.target === PVI.TRG))
                     || e.target === PVI.ROOT || e.relatedTarget === PVI.ROOT
                 ) {
-                    if (cfg.hz.capNoSBar) e.preventDefault();
                     return;
                 }
                 if (PVI.CAP) {
@@ -3529,7 +3528,6 @@
                 else PVI.TRG = trg;
             if (cache || src || (src = PVI.find(trg, e.clientX, e.clientY)) || src === null) {
                 if (src === 1) src = false;
-                if (cfg.hz.capNoSBar) e.preventDefault();
                 clearTimeout(PVI.timers.preview);
                 if (!cfg.hz.waitHide) clearTimeout(PVI.timers.anim_end);
                 if (!PVI.iFrame) win.addEventListener("mousemove", PVI.m_move, true);
