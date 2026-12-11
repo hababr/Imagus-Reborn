@@ -11,7 +11,15 @@
 // overlaps as "shared" keys, since sharing a key across contexts is a feature, not a problem.
 var ShortcutEditor = (() => {
     const isMac = /Mac/.test(navigator.platform);
-    const formatChord = chord => Keybindings.formatChord(chord, { mac: isMac });
+
+    // Looks up a string in the extension's messages (_locales/*/messages.json), substituting
+    // $1, $2, and so on.
+    const localize = (name, ...substitutions) => chrome.i18n.getMessage(name, substitutions.map(String));
+    const formatChord = chord => Keybindings.formatChord(chord, { mac: isMac, localize });
+    const actionLabel = action => localize(action.labelMessage, ...(action.labelSubstitutions || []));
+    const groupLabel = group => localize(group.labelMessage);
+    // "A", "A and B", "A and B and C"
+    const joinWithAnd = items => items.reduce((joined, item) => joined === null ? item : localize("SC_EDITOR_LIST_AND", joined, item), null) ?? "";
 
     let savedOverrides = {};
     // action ID → [{ key, when }], for every known action
@@ -62,9 +70,9 @@ var ShortcutEditor = (() => {
     // A listening field: a read-only text field showing the listening prompt, with a stop
     // button inside its trailing edge, matching the search field while it listens.
     function listeningField(description, onStop) {
-        const stopButton = recordButton({ className: "listening", title: "Stop listening", onclick: onStop });
+        const stopButton = recordButton({ className: "listening", title: localize("SC_EDITOR_STOP_LISTENING"), onclick: onStop });
         return element("span", { className: "shortcut-field shortcut-recorder" }, [
-            element("input", { type: "text", readonly: true, className: "recording", placeholder: "Press a key or mouse button…", "aria-label": description }),
+            element("input", { type: "text", readonly: true, className: "recording", placeholder: localize("SC_EDITOR_LISTENING_PROMPT"), "aria-label": description }),
             element("span", { className: "shortcut-field-accessories" }, [stopButton]),
         ]);
     }
@@ -73,7 +81,7 @@ var ShortcutEditor = (() => {
         elements.search = element("input", {
             type: "search",
             id: "shortcut_search",
-            placeholder: "Search actions or keys",
+            placeholder: localize("SC_EDITOR_SEARCH_PLACEHOLDER"),
             oninput: () => {
                 chordFilter = null;
                 render();
@@ -82,7 +90,7 @@ var ShortcutEditor = (() => {
         elements.clearSearch = element("button", {
             type: "button",
             className: "shortcut-search-clear shortcut-before-divider",
-            title: "Clear the search",
+            title: localize("SC_EDITOR_CLEAR_SEARCH"),
             text: "×",
             onclick: () => {
                 stopRecording();
@@ -93,17 +101,17 @@ var ShortcutEditor = (() => {
         });
         elements.recordSearch = recordButton({
             className: "shortcut-record-search",
-            title: "Click, then press a key or mouse button to find the actions bound to it",
+            title: localize("SC_EDITOR_KEY_SEARCH_TITLE"),
             onclick: () => recording?.forSearch ? finishRecording(null) : startRecording({ forSearch: true }),
         });
-        elements.actionFilter = filterMenu("shortcut_action_filter", "Show actions by whether their shortcuts are modified", ACTION_FILTERS);
-        elements.shortcutFilter = filterMenu("shortcut_status_filter", "Show actions by the status of their shortcuts", SHORTCUT_FILTERS);
+        elements.actionFilter = filterMenu("shortcut_action_filter", localize("SC_EDITOR_ACTION_FILTER_TITLE"), ACTION_FILTERS);
+        elements.shortcutFilter = filterMenu("shortcut_status_filter", localize("SC_EDITOR_STATUS_FILTER_TITLE"), SHORTCUT_FILTERS);
         elements.summary = element("span", { className: "shortcut-summary" });
         elements.clearFilters = element("button", {
             type: "button",
             className: "shortcut-clear-filters",
-            title: "Show every action: reset both menus and clear the search",
-            text: "Clear Filters",
+            title: localize("SC_EDITOR_CLEAR_FILTERS_TITLE"),
+            text: localize("SC_EDITOR_CLEAR_FILTERS"),
             onclick: clearFilters,
         });
         elements.list = element("div", { className: "shortcut-list" });
@@ -122,9 +130,9 @@ var ShortcutEditor = (() => {
             ]),
             elements.list,
             element("div", { className: "shortcut-reset-section" }, [
-                element("h4", { className: "shortcut-heading", text: "Reset Shortcuts" }),
-                element("p", { text: "Restore every action to its default shortcuts, removing all of your modifications." }),
-                element("button", { type: "button", className: "shortcut-reset-all", text: "↺ Reset All Shortcuts…", onclick: resetAll }),
+                element("h4", { className: "shortcut-heading", text: localize("SC_EDITOR_RESET_HEADING") }),
+                element("p", { text: localize("SC_EDITOR_RESET_DESCRIPTION") }),
+                element("button", { type: "button", className: "shortcut-reset-all", text: localize("SC_EDITOR_RESET_ALL"), onclick: resetAll }),
             ]),
         );
     }
@@ -193,7 +201,7 @@ var ShortcutEditor = (() => {
     }
 
     function resetAll() {
-        if (!confirm("Are you sure you want to restore all actions to their default shortcuts?")) return;
+        if (!confirm(localize("SC_EDITOR_RESET_ALL_CONFIRM"))) return;
         for (const action of Keybindings.ACTIONS) workingBindings.set(action.id, Keybindings.defaultBindings(action.id));
         unknownOverrides = {};
         render();
@@ -214,24 +222,24 @@ var ShortcutEditor = (() => {
     // menu filters nothing, and is its default.  An action is listed when it matches both menus
     // and the search.
     const ACTION_FILTERS = [
-        { value: "all", label: "All", matches: () => true },
-        { value: "modified", label: "Modified", matches: actionId => isModified(actionId) },
-        { value: "default", label: "Default", matches: actionId => !isModified(actionId) },
+        { value: "all", labelMessage: "SC_EDITOR_FILTER_ALL", matches: () => true },
+        { value: "modified", labelMessage: "SC_EDITOR_FILTER_MODIFIED", matches: actionId => isModified(actionId) },
+        { value: "default", labelMessage: "SC_EDITOR_FILTER_DEFAULT", matches: actionId => !isModified(actionId) },
     ];
     const SHORTCUT_FILTERS = [
-        { value: "any", label: "Any Status", matches: () => true },
+        { value: "any", labelMessage: "SC_EDITOR_FILTER_ANY_STATUS", matches: () => true },
         null,
-        { value: "unset", label: "Not Set", matches: actionId => !hasBindings(actionId) },
-        { value: "set", label: "Set", matches: actionId => hasBindings(actionId) },
+        { value: "unset", labelMessage: "SC_EDITOR_FILTER_NOT_SET", matches: actionId => !hasBindings(actionId) },
+        { value: "set", labelMessage: "SC_EDITOR_FILTER_SET", matches: actionId => hasBindings(actionId) },
         null,
-        { value: "unique", label: "Unique", matches: actionId => hasBindings(actionId) && !isInvolved(actionId) },
-        { value: "conflicting", label: "Conflicting", matches: actionId => isInvolved(actionId, "conflict") },
-        { value: "shared", label: "Shared", matches: actionId => isInvolved(actionId, "overlap") },
-        { value: "reused", label: "Conflicting / Shared", matches: actionId => isInvolved(actionId) },
+        { value: "unique", labelMessage: "SC_EDITOR_FILTER_UNIQUE", matches: actionId => hasBindings(actionId) && !isInvolved(actionId) },
+        { value: "conflicting", labelMessage: "SC_EDITOR_FILTER_CONFLICTING", matches: actionId => isInvolved(actionId, "conflict") },
+        { value: "shared", labelMessage: "SC_EDITOR_FILTER_SHARED", matches: actionId => isInvolved(actionId, "overlap") },
+        { value: "reused", labelMessage: "SC_EDITOR_FILTER_REUSED", matches: actionId => isInvolved(actionId) },
     ];
 
     function filterMenu(id, description, filters) {
-        const options = filters.map(filter => filter ? element("option", { value: filter.value, text: filter.label }) : element("hr"));
+        const options = filters.map(filter => filter ? element("option", { value: filter.value, text: localize(filter.labelMessage) }) : element("hr"));
         return element("select", { id, title: description, "aria-label": description, onchange: render }, options);
     }
 
@@ -261,7 +269,7 @@ var ShortcutEditor = (() => {
         const query = elements.search.value.trim().toLowerCase();
         if (!query) return true;
         const group = Keybindings.GROUPS.find(candidate => candidate.id === action.group);
-        const searchableText = [action.label, group.label, ...bindings.flatMap(binding => [binding.key, formatChord(binding.key)])].join("  ").toLowerCase();
+        const searchableText = [actionLabel(action), groupLabel(group), ...bindings.flatMap(binding => [binding.key, formatChord(binding.key)])].join("  ").toLowerCase();
         return query.split(/\s+/).every(word => searchableText.includes(word));
     }
 
@@ -302,7 +310,6 @@ var ShortcutEditor = (() => {
     // shortcut status menu, listing every action on both sides.
     function renderSummary(findings) {
         const keyCount = severity => new Set(findings.filter(finding => finding.severity === severity).map(finding => finding.chord)).size;
-        const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
         const conflictingKeyCount = keyCount("conflict");
         const sharedKeyCount = keyCount("overlap");
         const links = [];
@@ -310,8 +317,8 @@ var ShortcutEditor = (() => {
             links.push(element("button", {
                 type: "button",
                 className: "shortcut-summary-link conflicting",
-                title: "Show the actions with conflicting shortcuts",
-                text: "⚠ " + plural(conflictingKeyCount, "conflicting key"),
+                title: localize("SC_EDITOR_SHOW_CONFLICTING"),
+                text: localize(conflictingKeyCount === 1 ? "SC_EDITOR_CONFLICTING_KEY" : "SC_EDITOR_CONFLICTING_KEYS", conflictingKeyCount),
                 onclick: () => showShortcutStatus("conflicting"),
             }));
         }
@@ -319,8 +326,8 @@ var ShortcutEditor = (() => {
             links.push(element("button", {
                 type: "button",
                 className: "shortcut-summary-link shared",
-                title: "Show the actions with shared shortcuts",
-                text: plural(sharedKeyCount, "shared key"),
+                title: localize("SC_EDITOR_SHOW_SHARED"),
+                text: localize(sharedKeyCount === 1 ? "SC_EDITOR_SHARED_KEY" : "SC_EDITOR_SHARED_KEYS", sharedKeyCount),
                 onclick: () => showShortcutStatus("shared"),
             }));
         }
@@ -348,8 +355,8 @@ var ShortcutEditor = (() => {
         // the record icon becomes a stop icon while listening for the key
         const isListening = !!recording?.forSearch;
         elements.recordSearch.classList.toggle("listening", isListening);
-        elements.recordSearch.title = isListening ? "Stop listening" : "Find the actions bound to a key";
-        elements.recordSearch.setAttribute("aria-label", isListening ? "Stop listening" : "Find the actions bound to a key");
+        elements.recordSearch.title = localize(isListening ? "SC_EDITOR_STOP_LISTENING" : "SC_EDITOR_KEY_SEARCH_TITLE");
+        elements.recordSearch.setAttribute("aria-label", localize(isListening ? "SC_EDITOR_STOP_LISTENING" : "SC_EDITOR_KEY_SEARCH_LABEL"));
     }
 
     function render() {
@@ -359,11 +366,11 @@ var ShortcutEditor = (() => {
         const groups = Keybindings.GROUPS.map(group => {
             const rows = Keybindings.ACTIONS.filter(action => action.group === group.id && matchesFilters(action)).map(renderRow);
             if (!rows.length) return null;
-            return element("div", { className: "shortcut-group" }, [element("h5", { className: "shortcut-heading", text: group.label }), ...rows]);
+            return element("div", { className: "shortcut-group" }, [element("h5", { className: "shortcut-heading", text: groupLabel(group) }), ...rows]);
         });
         elements.list.replaceChildren(...groups.filter(Boolean));
         if (!elements.list.childElementCount) {
-            elements.list.append(element("p", { className: "shortcut-empty", text: "No actions match." }));
+            elements.list.append(element("p", { className: "shortcut-empty", text: localize("SC_EDITOR_NO_MATCHES") }));
         }
     }
 
@@ -376,14 +383,14 @@ var ShortcutEditor = (() => {
             element("button", {
                 type: "button",
                 className: "shortcut-reset",
-                title: "Modified: click to restore this action's default shortcuts",
+                title: localize("SC_EDITOR_RESET_ACTION"),
                 text: "↺",
                 disabled: !modified,
                 onclick: () => resetAction(action.id),
             }),
             element("div", { className: "shortcut-label" }, [
-                element("span", { text: action.label }),
-                action.when && element("span", { className: "shortcut-context", text: Keybindings.describeWhen(action.when) }),
+                element("span", { text: actionLabel(action) }),
+                action.when && element("span", { className: "shortcut-context", text: Keybindings.describeWhen(action.when, localize) }),
             ]),
             element("div", { className: "shortcut-bindings-cell" }, [
                 element("div", { className: "shortcut-bindings" }, [
@@ -401,39 +408,39 @@ var ShortcutEditor = (() => {
     function renderBindingNotes(action) {
         const notes = workingBindings.get(action.id)
             .filter(binding => binding.when)
-            .map(binding => element("div", { text: `${formatChord(binding.key)}: ${Keybindings.bindingNote(action.id, binding)}.` }));
+            .map(binding => element("div", { text: localize("SC_EDITOR_BINDING_NOTE", formatChord(binding.key), Keybindings.bindingNote(action.id, binding, localize)) }));
         return notes.length ? element("div", { className: "shortcut-binding-notes" }, notes) : null;
     }
 
     function rowRecordButton(action) {
-        return recordButton({ className: "shortcut-add", label: "Add", title: "Add a shortcut: click, then press it", onclick: () => startRecording({ actionId: action.id }) });
+        return recordButton({ className: "shortcut-add", label: localize("SC_EDITOR_ADD"), title: localize("SC_EDITOR_ADD_TITLE"), onclick: () => startRecording({ actionId: action.id }) });
     }
 
     function rowListeningField(action) {
-        return listeningField(`New shortcut for “${action.label}”: press a key or mouse button`, () => finishRecording(null));
+        return listeningField(localize("SC_EDITOR_NEW_SHORTCUT_FOR", quotedLabel(action.id)), () => finishRecording(null));
     }
 
-    const quotedLabel = actionId => `“${Keybindings.getAction(actionId).label}”`;
+    const quotedLabel = actionId => localize("SC_EDITOR_QUOTED", actionLabel(Keybindings.getAction(actionId)));
 
     function renderFinding(action, finding) {
         const chordText = formatChord(finding.chord);
         if (finding.isActivationTrigger) {
             return element("div", { className: "shortcut-finding conflict" }, [
-                element("span", { text: `${chordText} never runs this action: holding that key activates pop-ups, so tapping it can't be a shortcut.` }),
-                element("button", { type: "button", text: `Remove ${chordText} here`, onclick: () => removeBinding(action.id, finding.chord) }),
+                element("span", { text: localize("SC_EDITOR_ACTIVATION_KEY_CONFLICT", chordText) }),
+                element("button", { type: "button", text: localize("SC_EDITOR_REMOVE_HERE", chordText), onclick: () => removeBinding(action.id, finding.chord) }),
             ]);
         }
-        const winners = finding.shadowedBy.map(quotedLabel).join(" and ");
+        const winners = joinWithAnd(finding.shadowedBy.map(quotedLabel));
         const isPlural = finding.shadowedBy.length > 1;
         const message = finding.severity === "conflict"
-            ? `${chordText} never runs this action: ${winners} ${isPlural ? "have" : "has"} priority wherever ${isPlural ? "they apply" : "it applies"}.`
-            : `${chordText} is shared with ${winners}, which ${isPlural ? "take" : "takes"} priority where ${isPlural ? "they also apply" : "it also applies"}.`;
+            ? localize(isPlural ? "SC_EDITOR_CONFLICT_MANY" : "SC_EDITOR_CONFLICT_ONE", chordText, winners)
+            : localize(isPlural ? "SC_EDITOR_SHARED_MANY" : "SC_EDITOR_SHARED_ONE", chordText, winners);
         return element("div", { className: "shortcut-finding " + finding.severity }, [
             element("span", { text: message }),
-            element("button", { type: "button", text: `Remove ${chordText} here`, onclick: () => removeBinding(action.id, finding.chord) }),
+            element("button", { type: "button", text: localize("SC_EDITOR_REMOVE_HERE", chordText), onclick: () => removeBinding(action.id, finding.chord) }),
             ...finding.shadowedBy.map(winnerId => element("button", {
                 type: "button",
-                text: `Remove it from ${quotedLabel(winnerId)}`,
+                text: localize("SC_EDITOR_REMOVE_FROM", quotedLabel(winnerId)),
                 onclick: () => removeBinding(winnerId, finding.chord),
             })),
         ]);
@@ -447,11 +454,11 @@ var ShortcutEditor = (() => {
         const winningFindings = (winningFindingsByAction.get(action.id) || []).filter(finding => finding.chord === binding.key);
         if (winningFindings.length) {
             classes.push("takes-priority");
-            notes.push(`Takes priority over ${winningFindings.map(finding => quotedLabel(finding.actionId)).join(" and ")}`);
+            notes.push(localize("SC_EDITOR_TAKES_PRIORITY", joinWithAnd(winningFindings.map(finding => quotedLabel(finding.actionId)))));
         }
         return element("span", { className: classes.join(" "), "data-chord": binding.key, title: notes.join("\n") || undefined }, [
             element("kbd", { text: formatChord(binding.key) }),
-            element("button", { type: "button", className: "shortcut-remove", title: "Remove", text: "×", onclick: () => removeBinding(action.id, binding.key) }),
+            element("button", { type: "button", className: "shortcut-remove", title: localize("SC_EDITOR_REMOVE"), text: "×", onclick: () => removeBinding(action.id, binding.key) }),
         ]);
     }
 
@@ -467,7 +474,7 @@ var ShortcutEditor = (() => {
         recording = target;
         if (target.forSearch) {
             elements.search.value = "";
-            elements.search.placeholder = "Press a key or mouse button…";
+            elements.search.placeholder = localize("SC_EDITOR_LISTENING_PROMPT");
             updateSearchState();
         } else {
             render();
@@ -484,7 +491,7 @@ var ShortcutEditor = (() => {
 
     function stopRecording({ keepSwallowingRelease = false } = {}) {
         if (recording?.forSearch) {
-            elements.search.placeholder = "Search actions or keys";
+            elements.search.placeholder = localize("SC_EDITOR_SEARCH_PLACEHOLDER");
         }
         recording = null;
         if (elements.search) updateSearchState();

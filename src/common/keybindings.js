@@ -30,14 +30,14 @@ var Keybindings = (() => {
     const SETTING_CONTEXTS = new Set(["singleArrowSeek"]);
 
     const GROUPS = [
-        { id: "popup", label: "Pop-up" },
-        { id: "view", label: "View and Full-Zoom" },
-        { id: "album", label: "Album" },
-        { id: "media", label: "Video and Audio" },
-        { id: "caption", label: "Caption" },
-        { id: "save", label: "Save and Copy" },
-        { id: "open", label: "Open and Send" },
-        { id: "general", label: "General" },
+        { id: "popup", labelMessage: "SC_GROUP_POPUP" },
+        { id: "view", labelMessage: "SC_GROUP_VIEW" },
+        { id: "album", labelMessage: "SC_GROUP_ALBUM" },
+        { id: "media", labelMessage: "SC_GROUP_MEDIA" },
+        { id: "caption", labelMessage: "SC_GROUP_CAPTION" },
+        { id: "save", labelMessage: "SC_GROUP_SAVE" },
+        { id: "open", labelMessage: "SC_GROUP_OPEN" },
+        { id: "general", labelMessage: "SC_GROUP_GENERAL" },
     ];
 
     // Right/Left seek a video, but in an album they step through the items instead, unless the
@@ -45,86 +45,88 @@ var Keybindings = (() => {
     const seekInAlbumOnlyIfSet = key => ({
         key,
         when: "!album || singleArrowSeek",
-        // (a word joiner after the slash keeps "Right/Left" on one line)
-        note: "in albums, only when “Use single Right/\u2060Left keys to seek videos in albums” is on",
+        noteMessage: "SC_NOTE_SEEK_IN_ALBUMS",
     });
 
     // The order of this list is the priority order: when one chord is bound to several actions
     // that are active at the same time, the first one listed runs.
     //
     // Fields:
+    // - `labelMessage`: the action's name in the shortcut editor, as a message name in _locales
+    //   (with `labelSubstitutions` for $1, $2, and so on).
     // - `when`: where the action works (all of its bindings).
-    // - `defaults`: chords, or { key, when, note } objects.  The `when` narrows that binding
-    //   further, and the `note` explains it in the shortcut editor.  Only defaults can narrow a
+    // - `defaults`: chords, or { key, when, noteMessage } objects.  The `when` narrows that binding
+    //   further, and the `noteMessage` (a message name) explains it in the shortcut editor.  Only defaults can narrow a
     //   binding this way; the editor adds plain bindings.
     // - `shiftFallback: false`: Shift + an unbound chord never falls back to this action
     //   (see `resolve()`).
     // - `inTextInput: true`: runs even while typing, when shortcuts are otherwise off there.
     const ACTIONS = [
-        { id: "popup.cancel", group: "popup", label: "Cancel a pop-up that hasn't appeared yet", when: "pending", defaults: ["Esc"], inTextInput: true },
-        { id: "media.playPause", group: "media", label: "Play or pause (hold for double speed)", when: "visible && video", defaults: ["Space", "ctrl+Space"], shiftFallback: false },
-        { id: "general.preload", group: "general", label: "Preload this page's images", when: "", defaults: ["shift+alt+L"] },
-        { id: "general.toggleSite", group: "general", label: "Turn Imagus on or off for this site", when: "", defaults: ["shift+alt+D"] },
-        { id: "view.fullscreen", group: "view", label: "Toggle fullscreen", when: "visible", defaults: ["F"], shiftFallback: false },
-        { id: "save.save", group: "save", label: "Save", when: "popup", defaults: ["ctrl+S"], shiftFallback: false },
-        { id: "save.copyImage", group: "save", label: "Copy the image or video frame", when: "visible", defaults: ["I"], shiftFallback: false },
-        { id: "save.copyUrl", group: "save", label: "Copy the URL (press twice for the caption)", when: "visible", defaults: ["ctrl+C"], shiftFallback: false },
-        { id: "view.zoomIn", group: "view", label: "Zoom in", when: "popup", defaults: ["+", "="] },
-        { id: "view.zoomOut", group: "view", label: "Zoom out", when: "popup", defaults: ["-"] },
-        { id: "album.grid", group: "album", label: "Show or hide the album grid", when: "popup", defaults: ["A"] },
-        { id: "view.hiRes", group: "view", label: "Switch between high and low resolution", when: "popup", defaults: ["Tab"] },
-        { id: "view.hiResDefault", group: "view", label: "Switch resolution, and flip the default until the page reloads", when: "popup", defaults: ["shift+Tab"] },
-        { id: "popup.hide", group: "popup", label: "Hide the pop-up and stop loading", when: "popup", defaults: ["Esc"], shiftFallback: false },
-        { id: "view.fullZoom", group: "view", label: "Enter or leave full-zoom", when: "popup", defaults: ["Z", "Enter"] },
-        { id: "view.fullZoomOtherMode", group: "view", label: "Enter full-zoom in the other move mode, or switch modes", when: "popup", defaults: ["shift+Z", "shift+Enter"] },
-        { id: "media.controls", group: "media", label: "Show or hide the player controls", when: "popup && video", defaults: ["shift+Space"] },
-        { id: "media.forward", group: "media", label: "Forward 5 seconds", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("Right"), "ctrl+Right"] },
-        { id: "media.back", group: "media", label: "Back 5 seconds", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("Left"), "ctrl+Left"] },
-        { id: "media.forwardLong", group: "media", label: "Forward 15 seconds", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("shift+Right"), "ctrl+shift+Right"] },
-        { id: "media.backLong", group: "media", label: "Back 15 seconds", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("shift+Left"), "ctrl+shift+Left"] },
-        { id: "media.volumeUp", group: "media", label: "Volume up", when: "popup && video", defaults: ["Up", "ctrl+Up"] },
-        { id: "media.volumeDown", group: "media", label: "Volume down", when: "popup && video", defaults: ["Down", "ctrl+Down"] },
-        { id: "media.faster", group: "media", label: "Faster", when: "popup && video", defaults: ["shift+Up"] },
-        { id: "media.slower", group: "media", label: "Slower", when: "popup && video", defaults: ["shift+Down"] },
-        { id: "album.next", group: "album", label: "Next item", when: "popup && album", defaults: ["Space", "Right", "PgDn"] },
-        { id: "album.previous", group: "album", label: "Previous item", when: "popup && album", defaults: ["shift+Space", "Left", "PgUp"] },
-        { id: "album.forward5", group: "album", label: "Forward 5 items", when: "popup && album", defaults: ["shift+Right", "shift+PgDn"] },
-        { id: "album.back5", group: "album", label: "Back 5 items", when: "popup && album", defaults: ["shift+Left", "shift+PgUp"] },
-        { id: "album.first", group: "album", label: "First item", when: "popup && album", defaults: ["Home"] },
-        { id: "album.last", group: "album", label: "Last item", when: "popup && album", defaults: ["End"] },
-        { id: "album.jump", group: "album", label: "Go to an item number, or search the captions", when: "popup && album", defaults: ["shift+End"] },
-        { id: "media.nextFrame", group: "media", label: "Next frame (audio: forward 4 seconds)", when: "popup && video", defaults: ["."] },
-        { id: "media.previousFrame", group: "media", label: "Previous frame (audio: back 4 seconds)", when: "popup && video", defaults: [","] },
+        { id: "popup.cancel", group: "popup", labelMessage: "SC_ACTION_POPUP_CANCEL", when: "pending", defaults: ["Esc"], inTextInput: true },
+        { id: "media.playPause", group: "media", labelMessage: "SC_ACTION_MEDIA_PLAY_PAUSE", when: "visible && video", defaults: ["Space", "ctrl+Space"], shiftFallback: false },
+        { id: "general.preload", group: "general", labelMessage: "SC_ACTION_GENERAL_PRELOAD", when: "", defaults: ["shift+alt+L"] },
+        { id: "general.toggleSite", group: "general", labelMessage: "SC_ACTION_GENERAL_TOGGLE_SITE", when: "", defaults: ["shift+alt+D"] },
+        { id: "view.fullscreen", group: "view", labelMessage: "SC_FULLSCREEN", when: "visible", defaults: ["F"], shiftFallback: false },
+        { id: "save.save", group: "save", labelMessage: "SC_ACTION_SAVE_SAVE", when: "popup", defaults: ["ctrl+S"], shiftFallback: false },
+        { id: "save.copyImage", group: "save", labelMessage: "SC_ACTION_SAVE_COPY_IMAGE", when: "visible", defaults: ["I"], shiftFallback: false },
+        { id: "save.copyUrl", group: "save", labelMessage: "SC_ACTION_SAVE_COPY_URL", when: "visible", defaults: ["ctrl+C"], shiftFallback: false },
+        { id: "view.zoomIn", group: "view", labelMessage: "SC_ACTION_VIEW_ZOOM_IN", when: "popup", defaults: ["+", "="] },
+        { id: "view.zoomOut", group: "view", labelMessage: "SC_ACTION_VIEW_ZOOM_OUT", when: "popup", defaults: ["-"] },
+        { id: "album.grid", group: "album", labelMessage: "SC_ACTION_ALBUM_GRID", when: "popup", defaults: ["A"] },
+        { id: "view.hiRes", group: "view", labelMessage: "SC_ACTION_VIEW_HI_RES", when: "popup", defaults: ["Tab"] },
+        { id: "view.hiResDefault", group: "view", labelMessage: "SC_ACTION_VIEW_HI_RES_DEFAULT", when: "popup", defaults: ["shift+Tab"] },
+        { id: "popup.hide", group: "popup", labelMessage: "SC_ACTION_POPUP_HIDE", when: "popup", defaults: ["Esc"], shiftFallback: false },
+        { id: "view.fullZoom", group: "view", labelMessage: "SC_ACTION_VIEW_FULL_ZOOM", when: "popup", defaults: ["Z", "Enter"] },
+        { id: "view.fullZoomOtherMode", group: "view", labelMessage: "SC_ACTION_VIEW_FULL_ZOOM_OTHER_MODE", when: "popup", defaults: ["shift+Z", "shift+Enter"] },
+        { id: "media.controls", group: "media", labelMessage: "SC_ACTION_MEDIA_CONTROLS", when: "popup && video", defaults: ["shift+Space"] },
+        { id: "media.forward", group: "media", labelMessage: "SC_ACTION_MEDIA_FORWARD", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("Right"), "ctrl+Right"] },
+        { id: "media.back", group: "media", labelMessage: "SC_ACTION_MEDIA_BACK", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("Left"), "ctrl+Left"] },
+        { id: "media.forwardLong", group: "media", labelMessage: "SC_ACTION_MEDIA_FORWARD_LONG", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("shift+Right"), "ctrl+shift+Right"] },
+        { id: "media.backLong", group: "media", labelMessage: "SC_ACTION_MEDIA_BACK_LONG", when: "popup && video", defaults: [seekInAlbumOnlyIfSet("shift+Left"), "ctrl+shift+Left"] },
+        { id: "media.volumeUp", group: "media", labelMessage: "SC_ACTION_MEDIA_VOLUME_UP", when: "popup && video", defaults: ["Up", "ctrl+Up"] },
+        { id: "media.volumeDown", group: "media", labelMessage: "SC_ACTION_MEDIA_VOLUME_DOWN", when: "popup && video", defaults: ["Down", "ctrl+Down"] },
+        { id: "media.faster", group: "media", labelMessage: "SC_ACTION_MEDIA_FASTER", when: "popup && video", defaults: ["shift+Up"] },
+        { id: "media.slower", group: "media", labelMessage: "SC_ACTION_MEDIA_SLOWER", when: "popup && video", defaults: ["shift+Down"] },
+        { id: "album.next", group: "album", labelMessage: "SC_ACTION_ALBUM_NEXT", when: "popup && album", defaults: ["Space", "Right", "PgDn"] },
+        { id: "album.previous", group: "album", labelMessage: "SC_ACTION_ALBUM_PREVIOUS", when: "popup && album", defaults: ["shift+Space", "Left", "PgUp"] },
+        { id: "album.forward5", group: "album", labelMessage: "SC_ACTION_ALBUM_FORWARD5", when: "popup && album", defaults: ["shift+Right", "shift+PgDn"] },
+        { id: "album.back5", group: "album", labelMessage: "SC_ACTION_ALBUM_BACK5", when: "popup && album", defaults: ["shift+Left", "shift+PgUp"] },
+        { id: "album.first", group: "album", labelMessage: "SC_ACTION_ALBUM_FIRST", when: "popup && album", defaults: ["Home"] },
+        { id: "album.last", group: "album", labelMessage: "SC_ACTION_ALBUM_LAST", when: "popup && album", defaults: ["End"] },
+        { id: "album.jump", group: "album", labelMessage: "SC_ACTION_ALBUM_JUMP", when: "popup && album", defaults: ["shift+End"] },
+        { id: "media.nextFrame", group: "media", labelMessage: "SC_ACTION_MEDIA_NEXT_FRAME", when: "popup && video", defaults: ["."] },
+        { id: "media.previousFrame", group: "media", labelMessage: "SC_ACTION_MEDIA_PREVIOUS_FRAME", when: "popup && video", defaults: [","] },
         ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(tenths => ({
             id: "media.jumpTo" + tenths * 10,
             group: "media",
-            label: tenths ? `Jump to ${tenths * 10}%` : "Jump to the start",
+            labelMessage: tenths ? "SC_ACTION_MEDIA_JUMP_TO_PERCENT" : "SC_ACTION_MEDIA_JUMP_TO_START",
+            labelSubstitutions: tenths ? [String(tenths * 10)] : [],
             when: "popup && video",
             defaults: ["shift+" + tenths],
         })),
-        { id: "view.sizeNatural", group: "view", label: "Natural size", when: "popup", defaults: ["1"] },
-        { id: "view.sizeFit", group: "view", label: "Auto fit", when: "popup", defaults: ["2"] },
-        { id: "view.sizeFitWidth", group: "view", label: "Fit to width", when: "popup", defaults: ["4"] },
-        { id: "view.sizeFitHeight", group: "view", label: "Fit to height", when: "popup", defaults: ["5"] },
-        { id: "view.sizeFitBoth", group: "view", label: "Fit both", when: "popup", defaults: ["3"] },
-        { id: "view.sizeZoomLock", group: "view", label: "Zoom lock", when: "popup", defaults: ["0"] },
-        { id: "view.scaleUp", group: "view", label: "Turn scaling up small images on or off", when: "popup && !fullZm", defaults: ["`"] },
-        { id: "view.fullSpace", group: "view", label: "Turn using all available space on or off", when: "popup", defaults: [] },
-        { id: "view.flipVertical", group: "view", label: "Flip vertically", when: "popup", defaults: ["Q"] },
-        { id: "view.flipHorizontal", group: "view", label: "Flip horizontally", when: "popup", defaults: ["W"] },
-        { id: "view.rotateLeft", group: "view", label: "Rotate left", when: "popup", defaults: ["E"] },
-        { id: "view.rotateRight", group: "view", label: "Rotate right", when: "popup", defaults: ["R"] },
-        { id: "caption.wrap", group: "caption", label: "Wrap or unwrap the caption", when: "popup", defaults: ["C"] },
-        { id: "caption.cycle", group: "caption", label: "Cycle what the caption shows", when: "popup", defaults: ["shift+C"] },
-        { id: "general.history", group: "general", label: "Add to or remove from history", when: "popup", defaults: ["H"] },
-        { id: "general.autoHistory", group: "general", label: "Turn automatic history on or off until the page reloads", when: "popup", defaults: ["shift+H"] },
-        { id: "open.sendTo", group: "open", label: "Send the image to the marked sites", when: "popup && image", defaults: ["S"] },
-        { id: "open.sendToBackground", group: "open", label: "Send the image to the marked sites, in background tabs", when: "popup && image", defaults: ["shift+S"] },
-        { id: "open.tab", group: "open", label: "Open in a new tab", when: "popup", defaults: ["O"] },
-        { id: "open.backgroundTab", group: "open", label: "Open in a background tab", when: "popup", defaults: ["shift+O", "ctrl+shift+O"] },
-        { id: "open.window", group: "open", label: "Open in a popup window", when: "visible", defaults: ["ctrl+O"] },
-        { id: "general.preferences", group: "general", label: "Open the preferences", when: "popup", defaults: ["P"] },
-        { id: "media.mute", group: "media", label: "Mute or unmute", when: "popup && video", defaults: ["M"] },
+        { id: "view.sizeNatural", group: "view", labelMessage: "SC_MORIG", when: "popup", defaults: ["1"] },
+        { id: "view.sizeFit", group: "view", labelMessage: "SC_MFIT", when: "popup", defaults: ["2"] },
+        { id: "view.sizeFitWidth", group: "view", labelMessage: "SC_MFITW", when: "popup", defaults: ["4"] },
+        { id: "view.sizeFitHeight", group: "view", labelMessage: "SC_MFITH", when: "popup", defaults: ["5"] },
+        { id: "view.sizeFitBoth", group: "view", labelMessage: "SC_MFITBOTH", when: "popup", defaults: ["3"] },
+        { id: "view.sizeZoomLock", group: "view", labelMessage: "SC_MZOOMLOCK", when: "popup", defaults: ["0"] },
+        { id: "view.scaleUp", group: "view", labelMessage: "SC_ACTION_VIEW_SCALE_UP", when: "popup && !fullZm", defaults: ["`"] },
+        { id: "view.fullSpace", group: "view", labelMessage: "SC_ACTION_VIEW_FULL_SPACE", when: "popup", defaults: [] },
+        { id: "view.flipVertical", group: "view", labelMessage: "SC_FLIPV", when: "popup", defaults: ["Q"] },
+        { id: "view.flipHorizontal", group: "view", labelMessage: "SC_FLIPH", when: "popup", defaults: ["W"] },
+        { id: "view.rotateLeft", group: "view", labelMessage: "SC_ROTL", when: "popup", defaults: ["E"] },
+        { id: "view.rotateRight", group: "view", labelMessage: "SC_ROTR", when: "popup", defaults: ["R"] },
+        { id: "caption.wrap", group: "caption", labelMessage: "SC_ACTION_CAPTION_WRAP", when: "popup", defaults: ["C"] },
+        { id: "caption.cycle", group: "caption", labelMessage: "SC_ACTION_CAPTION_CYCLE", when: "popup", defaults: ["shift+C"] },
+        { id: "general.history", group: "general", labelMessage: "SC_ACTION_GENERAL_HISTORY", when: "popup", defaults: ["H"] },
+        { id: "general.autoHistory", group: "general", labelMessage: "SC_ACTION_GENERAL_AUTO_HISTORY", when: "popup", defaults: ["shift+H"] },
+        { id: "open.sendTo", group: "open", labelMessage: "SC_ACTION_OPEN_SEND_TO", when: "popup && image", defaults: ["S"] },
+        { id: "open.sendToBackground", group: "open", labelMessage: "SC_ACTION_OPEN_SEND_TO_BACKGROUND", when: "popup && image", defaults: ["shift+S"] },
+        { id: "open.tab", group: "open", labelMessage: "SC_ACTION_OPEN_TAB", when: "popup", defaults: ["O"] },
+        { id: "open.backgroundTab", group: "open", labelMessage: "SC_ACTION_OPEN_BACKGROUND_TAB", when: "popup", defaults: ["shift+O", "ctrl+shift+O"] },
+        { id: "open.window", group: "open", labelMessage: "SC_ACTION_OPEN_WINDOW", when: "visible", defaults: ["ctrl+O"] },
+        { id: "general.preferences", group: "general", labelMessage: "SC_PREFS", when: "popup", defaults: ["P"] },
+        { id: "media.mute", group: "media", labelMessage: "SC_ACTION_MEDIA_MUTE", when: "popup && video", defaults: ["M"] },
     ];
 
     const actionById = new Map(ACTIONS.map((action, priority) => [action.id, { ...action, priority }]));
@@ -192,14 +194,24 @@ var Keybindings = (() => {
         return chord.startsWith("shift+") ? chord.slice(6) : chord.replace("+shift+", "+");
     }
 
-    const KEY_LABELS = { M1: "Middle click", M3: "Back button", M4: "Forward button", BS: "Backspace", Esc: "Esc", PgUp: "Page Up", PgDn: "Page Down", Ins: "Insert", Del: "Delete" };
+    // Message names for the keys that have a name rather than a character, and for modifiers.
+    const KEY_LABEL_MESSAGES = {
+        M1: "SC_KEY_MIDDLE_BUTTON", M3: "SC_KEY_BACK_BUTTON", M4: "SC_KEY_FORWARD_BUTTON",
+        BS: "SC_KEY_BACKSPACE", Tab: "SC_KEY_TAB", Esc: "SC_KEY_ESC", Space: "SC_KEY_SPACE", Enter: "SC_KEY_ENTER",
+        Ins: "SC_KEY_INSERT", Del: "SC_KEY_DELETE", Home: "SC_KEY_HOME", End: "SC_KEY_END",
+        PgUp: "SC_KEY_PAGE_UP", PgDn: "SC_KEY_PAGE_DOWN", Left: "SC_KEY_LEFT", Up: "SC_KEY_UP", Right: "SC_KEY_RIGHT", Down: "SC_KEY_DOWN",
+    };
+    const MODIFIER_LABEL_MESSAGES = { ctrl: "SC_KEY_CTRL", shift: "SC_KEY_SHIFT", alt: "SC_KEY_ALT", meta: "SC_KEY_META" };
+    const MAC_MODIFIER_LABEL_MESSAGES = { ...MODIFIER_LABEL_MESSAGES, alt: "SC_KEY_OPTION", meta: "SC_KEY_COMMAND" };
 
-    // Human-readable chord text, e.g., "Ctrl+Shift+O", "Shift (tap)", "Middle click".
-    function formatChord(chord, { mac = false } = {}) {
+    // Human-readable chord text, e.g., "Ctrl+Shift+O", "Shift (tap)", "Middle click".  `localize`
+    // looks up a message by name, with substitutions: (name, ...substitutions) → text.
+    function formatChord(chord, { mac = false, localize }) {
         const { modifiers, key, tap } = splitChord(chord);
-        const modifierLabel = modifier => ({ ctrl: "Ctrl", shift: "Shift", alt: mac ? "Option" : "Alt", meta: mac ? "Cmd" : "Meta" })[modifier];
-        if (tap) return modifierLabel(key) + " (tap)";
-        return [...modifiers.map(modifierLabel), KEY_LABELS[key] || key].join("+");
+        const modifierLabel = modifier => localize((mac ? MAC_MODIFIER_LABEL_MESSAGES : MODIFIER_LABEL_MESSAGES)[modifier]);
+        if (tap) return localize("SC_KEY_TAP", modifierLabel(key));
+        const keyLabel = KEY_LABEL_MESSAGES[key] ? localize(KEY_LABEL_MESSAGES[key]) : key;
+        return [...modifiers.map(modifierLabel), keyLabel].join("+");
     }
 
     // MARK: ---- "When" expressions ----
@@ -263,33 +275,44 @@ var Keybindings = (() => {
         return evaluate;
     }
 
-    const CONTEXT_LABELS = {
-        pending: "Pending pop-up",
-        popup: "Pop-up",
-        visible: "Shown pop-up",
-        fullZm: "Full-zoom",
-        album: "Album",
-        video: "Video/audio",
-        image: "Image",
-        singleArrowSeek: "Single-arrow seeking",
+    // Message names for the context flags, as the options page names them.
+    const CONTEXT_LABEL_MESSAGES = {
+        pending: "SC_CONTEXT_PENDING",
+        popup: "SC_CONTEXT_POPUP",
+        visible: "SC_CONTEXT_VISIBLE",
+        fullZm: "SC_CONTEXT_FULL_ZOOM",
+        album: "SC_CONTEXT_ALBUM",
+        video: "SC_CONTEXT_VIDEO",
+        image: "SC_CONTEXT_IMAGE",
+        singleArrowSeek: "SC_CONTEXT_SINGLE_ARROW_SEEK",
     };
 
     // Short, readable form of a when expression for the options page, e.g.,
-    // "!album || singleArrowSeek" → "not Album, or Single-arrow seeking".
-    function describeWhen(expression) {
+    // "!album || singleArrowSeek" → "not Album, or Single-arrow seeking".  `localize` is as for
+    // formatChord().
+    function describeWhen(expression, localize) {
         const tokens = (expression || "").match(/&&|\|\||[!()]|[A-Za-z]+/g) || [];
-        return tokens
-            .map(token => ({ "&&": " · ", "||": ", or ", "!": "not ", "(": "(", ")": ")" })[token] ?? CONTEXT_LABELS[token] ?? token)
-            .join("");
+        const flagLabel = token => Object.hasOwn(CONTEXT_LABEL_MESSAGES, token) ? localize(CONTEXT_LABEL_MESSAGES[token]) : token;
+        const parts = [];
+        for (let index = 0; index < tokens.length; index++) {
+            const token = tokens[index];
+            if (token === "&&") parts.push(" · ");
+            else if (token === "||") parts.push(", " + localize("SC_CONTEXT_OR") + " ");
+            // "not" wraps the flag, or the opening parenthesis, that follows it
+            else if (token === "!") parts.push(localize("SC_CONTEXT_NOT", flagLabel(tokens[++index] ?? "")));
+            else parts.push(flagLabel(token));
+        }
+        return parts.join("");
     }
 
     // Explains a binding's own context, in a sentence fragment: the matching default's note, or a
     // generic description for a narrowed binding that came from elsewhere (an import, say).
-    function bindingNote(actionId, binding) {
+    // `localize` is as for formatChord().
+    function bindingNote(actionId, binding, localize) {
         if (!binding.when) return "";
         const matchingDefault = actionById.get(actionId)?.defaults.find(entry =>
             typeof entry === "object" && normalizeChord(entry.key) === binding.key && entry.when === binding.when);
-        return matchingDefault?.note || `only when: ${describeWhen(binding.when)}`;
+        return matchingDefault?.noteMessage ? localize(matchingDefault.noteMessage) : localize("SC_NOTE_ONLY_WHEN", describeWhen(binding.when, localize));
     }
 
     function combineWhen(actionWhen, bindingWhen) {

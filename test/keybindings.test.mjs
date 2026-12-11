@@ -15,6 +15,14 @@ function loadModules() {
 const { Keybindings, LegacyKeys } = loadModules();
 const plain = value => JSON.parse(JSON.stringify(value));
 
+// The English messages, looked up the way chrome.i18n.getMessage() does, but failing loudly for a
+// missing message instead of returning "".
+const englishMessages = JSON.parse(fs.readFileSync(new URL("../src/_locales/en/messages.json", import.meta.url), "utf8"));
+const localize = (name, ...substitutions) => {
+    if (!Object.hasOwn(englishMessages, name)) throw new Error(`missing message ${name}`);
+    return englishMessages[name].message.replace(/\$(\d)/g, (placeholder, index) => substitutions[index - 1] ?? "");
+};
+
 const stateFlags = { pending: false, popup: false, visible: false, fullZm: false, album: false, video: false, image: false, singleArrowSeek: false };
 const contextOf = flags => ({ ...stateFlags, ...flags });
 const visibleImage = contextOf({ popup: true, visible: true, image: true });
@@ -59,11 +67,11 @@ test("chords normalize to one canonical form", () => {
 });
 
 test("chords format for display", () => {
-    assert.equal(Keybindings.formatChord("ctrl+shift+O"), "Ctrl+Shift+O");
-    assert.equal(Keybindings.formatChord("shift"), "Shift (tap)");
-    assert.equal(Keybindings.formatChord("M1"), "Middle click");
-    assert.equal(Keybindings.formatChord("alt+meta+PgDn", { mac: true }), "Option+Cmd+Page Down");
-    assert.equal(Keybindings.formatChord("ctrl++"), "Ctrl++");
+    assert.equal(Keybindings.formatChord("ctrl+shift+O", { localize }), "Ctrl+Shift+O");
+    assert.equal(Keybindings.formatChord("shift", { localize }), "Shift (tap)");
+    assert.equal(Keybindings.formatChord("M1", { localize }), "Middle click");
+    assert.equal(Keybindings.formatChord("alt+meta+PgDn", { mac: true, localize }), "Option+Cmd+Page Down");
+    assert.equal(Keybindings.formatChord("ctrl++", { localize }), "Ctrl++");
 });
 
 test("when expressions compile and evaluate", () => {
@@ -79,9 +87,9 @@ test("when expressions compile and evaluate", () => {
 });
 
 test("when expressions describe themselves readably", () => {
-    assert.equal(Keybindings.describeWhen("popup && video"), "Pop-up · Video/audio");
-    assert.equal(Keybindings.describeWhen("!album || singleArrowSeek"), "not Album, or Single-arrow seeking");
-    assert.equal(Keybindings.describeWhen(""), "");
+    assert.equal(Keybindings.describeWhen("popup && video", localize), "Pop-up · Video/audio");
+    assert.equal(Keybindings.describeWhen("!album || singleArrowSeek", localize), "not Album, or Single-arrow seeking");
+    assert.equal(Keybindings.describeWhen("", localize), "");
 });
 
 test("only the arrow-key seek defaults have their own context, each with a note", () => {
@@ -91,11 +99,32 @@ test("only the arrow-key seek defaults have their own context, each with a note"
     for (const entry of narrowed) {
         const [actionId, chord] = entry.split(" ");
         const binding = Keybindings.defaultBindings(actionId).find(candidate => candidate.key === chord);
-        assert.match(Keybindings.bindingNote(actionId, binding), /^in albums, only when “Use single Right\/\u2060Left keys to seek videos in albums” is on$/);
+        assert.match(Keybindings.bindingNote(actionId, binding, localize), /^in albums, only when “Use single Right\/\u2060Left keys to seek videos in albums” is on$/);
     }
     // a narrowed binding that isn't a default gets a generic note; a plain one gets none
-    assert.equal(Keybindings.bindingNote("view.rotateLeft", { key: "J", when: "album" }), "only when: Album");
-    assert.equal(Keybindings.bindingNote("view.rotateLeft", { key: "E", when: "" }), "");
+    assert.equal(Keybindings.bindingNote("view.rotateLeft", { key: "J", when: "album" }, localize), "only when: Album");
+    assert.equal(Keybindings.bindingNote("view.rotateLeft", { key: "E", when: "" }, localize), "");
+});
+
+test("every message the registry and the editor use exists in English", () => {
+    for (const action of Keybindings.ACTIONS) {
+        assert.ok(localize(action.labelMessage, ...(action.labelSubstitutions || [])), action.id);
+    }
+    for (const group of Keybindings.GROUPS) {
+        assert.ok(localize(group.labelMessage), group.id);
+    }
+    // every key name, modifier, and context, through the functions that name them
+    const keyNames = ["M1", "M3", "M4", "BS", "Tab", "Esc", "Space", "Enter", "Ins", "Del", "Home", "End", "PgUp", "PgDn", "Left", "Up", "Right", "Down"];
+    for (const mac of [false, true]) {
+        for (const keyName of keyNames) Keybindings.formatChord("ctrl+shift+alt+meta+" + keyName, { mac, localize });
+        for (const modifier of ["ctrl", "shift", "alt", "meta"]) Keybindings.formatChord(modifier, { mac, localize });
+    }
+    Keybindings.describeWhen(Object.keys(Keybindings.CONTEXTS).map(flag => "!" + flag).join(" || "), localize);
+    // every message name the editor and the options page mention
+    const sources = ["../src/options/shortcuts.js", "../src/options/options.html"].map(file => fs.readFileSync(new URL(file, import.meta.url), "utf8")).join("\n");
+    const mentioned = new Set(sources.match(/\bSC_[A-Z0-9_]+\b/g));
+    const missing = [...mentioned].filter(name => !Object.hasOwn(englishMessages, name));
+    assert.deepEqual(missing, []);
 });
 
 test("stock bindings have no conflicts", () => {
