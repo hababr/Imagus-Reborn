@@ -116,10 +116,10 @@
             css += text;
         }
 
-        let style = document.createElement('style');
+        let style = doc.createElement('style');
         style.textContent = css;
         if (inHead) {
-            document.head.appendChild(style);
+            doc.head.appendChild(style);
         } else {
             PVI.ROOT?.shadowRoot?.appendChild(style);
         }
@@ -221,7 +221,7 @@
 
 
     async function canvasToPng(el) {
-        const canvas = document.createElement('canvas');
+        const canvas = doc.createElement('canvas');
         canvas.width = el.videoWidth || el.naturalWidth || el.clientWidth;
         canvas.height = el.videoHeight || el.naturalHeight || el.clientHeight;
         const ctx = canvas.getContext('2d');
@@ -256,7 +256,7 @@
         } catch (error) { }
 
         // try workaround with CORS
-        const offscreenVid = document.createElement("video");
+        const offscreenVid = doc.createElement("video");
         offscreenVid.crossOrigin = "anonymous";
         offscreenVid.src = vid.currentSrc || vid.src;
         offscreenVid.currentTime = vid.currentTime;
@@ -2885,7 +2885,6 @@
                     rotate(key === cfg.keys.rotR);
                 } else if (key === cfg.keys.hz_caption)
                     if (e.shiftKey) {
-                        PVI.createCAP();
                         switch (PVI.CAP.state) {
                             case 0:
                                 key = cfg.hz.capWH || cfg.hz.capText ? 1 : 2;
@@ -3311,7 +3310,7 @@
         },
 
         setCursor: function (cursor) {
-            win.document.documentElement.style.setProperty("cursor", cursor || "", "important");
+            doc.documentElement.style.setProperty("cursor", cursor || "", "important");
             PVI.DIV.style.setProperty("cursor", cursor || "");
         },
 
@@ -3369,7 +3368,7 @@
 
         resize: function (x, xy_img) {
             if (PVI.state !== 4 || !PVI.fullZm) return;
-            var s = PVI.TRG.IMGS_SVG ? PVI.stack[PVI.IMG.src].slice() : [PVI.CNT.naturalWidth, PVI.CNT.naturalHeight];
+            var s = PVI.TRG?.IMGS_SVG ? PVI.stack[PVI.IMG.src].slice() : [PVI.CNT.naturalWidth, PVI.CNT.naturalHeight];
             var rot = PVI.DIV.curdeg % 180;
             viewportDimensions();
             if (rot) s.reverse();
@@ -3661,7 +3660,6 @@
                 }
             }
             if (PVI.TRG.IMGS_album) {
-                PVI.createCAP();
                 const idx = PVI.TRG.IMGS_album_idx ?? PVI.stack[PVI.TRG.IMGS_album][0];
                 PVI.album(String(idx));
                 return;
@@ -4057,7 +4055,6 @@
                                     d.m = PVI.stack[d.params.url];
                                     d.m = d.m[d.m[0]];
                                 } else {
-                                    PVI.createCAP();
                                     d.idx = Math.max(1, Math.min(d.idx, d.m.length)) || 1;
                                     d.m.unshift(d.idx);
                                     PVI.stack[d.params.url] = d.m;
