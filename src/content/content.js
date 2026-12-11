@@ -137,6 +137,61 @@
         PVI.timers.transitionOnce = setTimeout(() => PVI.DIV.classList.remove("transition-all"), 100);
     }
 
+    function computeStyles() {
+        PVI.DBOX = {};
+        PVI.DIV.style.border = "";
+        PVI.DIV.style.boxShadow = "";
+
+        const x = win.getComputedStyle(PVI.DIV);
+
+        // temporarely until EXT rule is updated
+        PVI.DIV.style.border = x.border;
+        PVI.DIV.style.boxShadow = x.boxShadow;
+
+        let y = {
+            mt: "marginTop",
+            mr: "marginRight",
+            mb: "marginBottom",
+            ml: "marginLeft",
+            bt: "borderTopWidth",
+            br: "borderRightWidth",
+            bb: "borderBottomWidth",
+            bl: "borderLeftWidth",
+            pt: "paddingTop",
+            pr: "paddingRight",
+            pb: "paddingBottom",
+            pl: "paddingLeft",
+        };
+        let p;
+        for (const z in y) {
+            if (z[0] === "m") PVI.DBOX[z] = parseInt(x[y[z]], 10);
+            if (z[1] === "t" || z[1] === "b") {
+                p = z[1] + (z[0] === "p" ? "p" : "bm");
+                PVI.DBOX[p] = (PVI.DBOX[p] || 0) + parseInt(x[y[z]], 10);
+            }
+            p = (z[1] === "l" || z[1] === "r" ? "w" : "h") + (z[0] === "m" ? "m" : "pb");
+            PVI.DBOX[p] = (PVI.DBOX[p] || 0) + parseInt(x[y[z]], 10);
+        }
+        PVI.anim = {
+            maxDelay: 0,
+        };
+        y = "transition";
+        if (x[y + "Property"]) {
+            p = /,\s*/;
+            p = [x[y + "Property"].split(p), x[y + "Duration"].replace(/initial/g, "0s").split(p)];
+            PVI.anim.css = x[y] || PVI.DIV.style[y];
+            ["opacity", "left", "top", "width", "height"].forEach(function (el) {
+                var idx = p[0].indexOf(el),
+                    val = parseFloat(p[1][idx]) * 1e3;
+                if (val > 0 && idx > -1) {
+                    PVI.anim[el] = val;
+                    if (val > PVI.anim.maxDelay) PVI.anim.maxDelay = val;
+                    if (el === "opacity" && x.opacity) PVI.DIV.opacity = "" + Math.max(0.01, x.opacity);
+                }
+            });
+        }
+    }
+
     var flip = function (el, ori) {
         if (!el.scale) el.scale = { h: 1, v: 1 };
         el.scale[ori ? "h" : "v"] *= -1;
@@ -469,6 +524,7 @@
                     PVI.fullZm = 3;
                     PVI.setCursor("grabbing");
                     PVI.DIV.classList.add("dragging");
+                    if (PVI.CUR) PVI.CUR.classList.remove("show");
                     win.addEventListener("mouseup", PVI.fzDragEnd, true);
                 }
                 return;
@@ -605,6 +661,10 @@
         }
     };
 
+    function getElementFromPoint(x, y) {
+        return PVI.ROOT?.shadowRoot?.elementFromPoint(x, y) || doc.elementFromPoint(x, y);
+    }
+
     function getElementsFromPoint(x, y) {
         let limit = 20;
         let elements = doc.elementsFromPoint(x, y);
@@ -694,6 +754,7 @@
         DIV: null,
         IMG: null,
         CAP: null,
+        CUR: null,
         HLP: doc.createElement("a"),
         anim: {},
         stack: {},
@@ -764,6 +825,7 @@
             PVI.IMG = doc.createElement("img");
             PVI.CNT = PVI.IMG;
             PVI.LDR = PVI.IMG.cloneNode(false);
+            PVI.CUR = doc.createElement("div");
             PVI.HVR = doc.createElement("div");
             PVI.GLR = doc.createElement("div");
             PVI.MSG = doc.createElement("div");
@@ -776,7 +838,7 @@
             if (!cfg.hz.useAnimations) PVI.DIV.classList.add("no-animations");
             PVI.DIV.IMGS_ = PVI.DIV.IMGS_c = PVI.LDR.IMGS_ = PVI.LDR.IMGS_c = PVI.VID.IMGS_ = PVI.VID.IMGS_c = PVI.IMG.IMGS_ = PVI.IMG.IMGS_c = true;
             PVI.DIV.curdeg = 0;
-            PVI.LDR.wh = [35, 35];
+
             var onLDRLoad = function () {
                 this.removeEventListener("load", onLDRLoad, false);
                 onLDRLoad = null;
@@ -795,6 +857,8 @@
             x =
                 "display: none; visibility: inherit !important; background: none; position: relative; width: 100%; height: 100%; max-width: inherit; max-height: inherit; margin: 0; padding: 0; border: 0; ";
 
+            PVI.CUR.id = "imagus-cursor";
+
             PVI.IMG.alt = "";
             PVI.IMG.style.cssText = x + "; image-orientation: initial !important";
             PVI.IMG.classList.add("content");
@@ -810,6 +874,7 @@
             if (cfg.hz.hideIdleCursor >= 50) {
                 PVI.DIV.cursor_hide = function () {
                     PVI.CNT.style.cursor = "none";
+                    PVI.setCursorHint();
                     PVI.timers.cursor_hide = null;
                 };
                 PVI.DIV.addEventListener("mousemove", function (e) {
@@ -844,55 +909,16 @@
             let docEl = PVI.ROOT.shadowRoot;
             docEl.appendChild(PVI.LDR);
             docEl.appendChild(PVI.DIV);
-            PVI.DBOX = {};
-            x = win.getComputedStyle(PVI.DIV);
+            docEl.appendChild(PVI.CUR);
 
-            // temporarely until EXT rule is updated
-            PVI.DIV.style.border = x.border;
-            PVI.DIV.style.boxShadow = x.boxShadow;
+            x = win.getComputedStyle(PVI.CUR);
+            PVI.CUR.wh = [parseInt(x.width, 10) || 26, parseInt(x.height, 10) || 26];
+            x = win.getComputedStyle(PVI.LDR);
+            PVI.LDR.wh = [parseInt(x.width, 10) || 26, parseInt(x.height, 10) || 26];
 
-            y = {
-                mt: "marginTop",
-                mr: "marginRight",
-                mb: "marginBottom",
-                ml: "marginLeft",
-                bt: "borderTopWidth",
-                br: "borderRightWidth",
-                bb: "borderBottomWidth",
-                bl: "borderLeftWidth",
-                pt: "paddingTop",
-                pr: "paddingRight",
-                pb: "paddingBottom",
-                pl: "paddingLeft",
-            };
-            for (z in y) {
-                if (z[0] === "m") PVI.DBOX[z] = parseInt(x[y[z]], 10);
-                if (z[1] === "t" || z[1] === "b") {
-                    p = z[1] + (z[0] === "p" ? "p" : "bm");
-                    PVI.DBOX[p] = (PVI.DBOX[p] || 0) + parseInt(x[y[z]], 10);
-                }
-                p = (z[1] === "l" || z[1] === "r" ? "w" : "h") + (z[0] === "m" ? "m" : "pb");
-                PVI.DBOX[p] = (PVI.DBOX[p] || 0) + parseInt(x[y[z]], 10);
-            }
-            PVI.anim = {
-                maxDelay: 0,
-            };
-            y = "transition";
-            if (x[y + "Property"]) {
-                p = /,\s*/;
-                p = [x[y + "Property"].split(p), x[y + "Duration"].replace(/initial/g, "0s").split(p)];
-                PVI.anim.css = x[y] || PVI.DIV.style[y];
-                ["opacity", "left", "top", "width", "height"].forEach(function (el) {
-                    var idx = p[0].indexOf(el),
-                        val = parseFloat(p[1][idx]) * 1e3;
-                    if (val > 0 && idx > -1) {
-                        PVI.anim[el] = val;
-                        if (val > PVI.anim.maxDelay) PVI.anim.maxDelay = val;
-                        if (el === "opacity" && x.opacity) PVI.DIV.opacity = "" + Math.max(0.01, x.opacity);
-                    }
-                });
-            }
-            if (cfg.hz.capText || cfg.hz.capWH) PVI.createCAP();
+            computeStyles();
+
+            PVI.createCAP();
             if (doc.querySelector("embed, object")) {
                 PVI.DIV.insertBefore(doc.createElement("iframe"), PVI.DIV.firstElementChild);
                 PVI.DIV.firstChild.style.cssText = "z-index: -1; width: 100%; height: 100%; position: absolute; left: 0; top: 0; border: 0";
@@ -2058,6 +2084,7 @@
                 PVI.BOX.style.top = Math.floor(top) + "px";
             }
             PVI.showHVR();
+            PVI.setCursorHint();
         },
         album: function (idx, manual) {
             var s, i;
@@ -2452,6 +2479,7 @@
             }
             PVI.setState(2);
             PVI.LDR.classList.remove("show");
+            PVI.CUR.classList.remove("show");
             PVI.DIV.classList.remove("show");
             PVI.timers.anim_end = setTimeout(PVI.reset, PVI.anim.maxDelay, null, e.relatedTarget);
         },
@@ -2473,6 +2501,7 @@
             clearTimeout(albumDeltaTimer);
 
             PVI.LDR.classList.remove("show");
+            PVI.CUR.classList.remove("show");
             PVI.DIV.classList.remove("show");
             PVI.DIV.classList.remove("video1", "video2", "album");
             if (PVI.CNT === PVI.IMG) PVI.CNT.removeAttribute("src");
@@ -2615,6 +2644,11 @@
                         event: serializeEvent(e),
                     });
                 }
+                return;
+            }
+
+            if (e.type === "keyup") {
+                PVI.setCursorHint(e);
                 return;
             }
 
@@ -3007,6 +3041,7 @@
             PVI.DIV.classList.remove(`fz${PVI.fullZm === 1 ? 2 : 1}`);
             PVI.DIV.classList.add("fz", `fz${PVI.fullZm}`);
             doc.documentElement.classList.add("imagus-fz");
+            PVI.setCursorHint();
             if (!PVI.iFrame) {
                 chrome.runtime.sendMessage({ cmd: "to_frame", fullZm: PVI.fullZm });
             }
@@ -3017,6 +3052,7 @@
             win.removeEventListener("mouseup", PVI.fzDragEnd, true);
             PVI.setCursor();
             PVI.DIV.classList.remove("dragging");
+            PVI.setCursorHint();
         },
 
         fzClickAct: function (e) {
@@ -3101,12 +3137,18 @@
             PVI.lastScrollTRG = null;
         },
 
+        /**
+         * returns:
+         *   0 - should not scroll
+         *   1 - should scroll album
+         *   2 - should scroll video
+         */
         shouldScroll: function (e, target) {
             const gap = 100;
-            let x = e?.clientX || PVI.x;
-            let y = e?.clientY || PVI.y;
+            let x = e?.clientX ?? PVI.x;
+            let y = e?.clientY ?? PVI.y;
             target ||= e?.target;
-            if (
+            const isScroll =
                 PVI.TRG &&
                 cfg.hz.pileWheel &&
                 !e?.altKey &&
@@ -3117,13 +3159,19 @@
                     y < gap ||
                     win.innerWidth - x < gap ||
                     win.innerHeight - y < gap ||
-                    target && !PVI.DIV.contains(target) && (e?.clientX >= 0 || e?.ctrlKey) ||
-                    e?.ctrlKey && PVI.isVideo()
-                )
-            ) {
-                return true;
+                    target && !PVI.DIV.contains(target)
+                );
+            if (PVI.isVideo() && (
+                e?.ctrlKey ||
+                !PVI.TRG?.IMGS_album && !cfg.hz.scrollVideoWithCtrl && isScroll ||
+                target?.closest?.(".vjs-progress-control, .vjs-volume-panel")
+            )) {
+                return 2;
             }
-            return false;
+
+            if (PVI.TRG?.IMGS_album && isScroll) return 1;
+
+            return 0;
         },
 
         isVideo: function() {
@@ -3153,13 +3201,8 @@
                 if (e.timeStamp - (PVI.lastScrollTime || 0) < d) d = null;
                 else PVI.lastScrollTime = e.timeStamp;
 
-            const isScroll = PVI.shouldScroll(e, target);
-            if (PVI.isVideo() && (
-                    e.ctrlKey ||
-                    !PVI.TRG?.IMGS_album && !cfg.hz.scrollVideoWithCtrl && isScroll ||
-                    target.closest(".vjs-progress-control, .vjs-volume-panel")
-                )
-            ) {
+            const scroll = PVI.shouldScroll(e, target);
+            if (scroll === 2) {
                 pdsp(e);
                 if (e.timeStamp - lastZoomScrollTime < 500) {
                     return;
@@ -3184,7 +3227,7 @@
                 // scroll over gallery
                 return;
 
-            } else if (isScroll && PVI.TRG.IMGS_album) {
+            } else if (scroll === 1) {
                 if (d !== null) {
                     if (e.timeStamp - lastZoomScrollTime < 500) {
                         pdsp(e);
@@ -3241,6 +3284,58 @@
         setCursor: function (cursor) {
             win.document.documentElement.style.setProperty("cursor", cursor || "", "important");
             PVI.DIV.style.setProperty("cursor", cursor || "");
+        },
+
+        setCursorHint: function (e, target, state) {
+            if (!cfg?.hz?.cursorHints || e === false || target?.nodeName === 'IFRAME') {
+                PVI.CUR?.classList.remove("show");
+                return;
+            }
+            PVI.create();
+            if (!PVI.CUR) return;
+
+            const x = e?.clientX !== undefined ? e.clientX : PVI.x;
+            const y = e?.clientY !== undefined ? e.clientY : PVI.y;
+            if (x === undefined || y === undefined || x < 0 || x >= winW || y < 0 || y >= winH) {
+                PVI.CUR.classList.remove("show");
+                return;
+            }
+
+            e = e?.type ? e : PVI.lastEvent;
+            target ||= getElementFromPoint(x, y) || e?.target;
+            const isTrgHover = state === "zoom" || (!PVI.fullZm && PVI.lastTRGStyle.cursor !== null);
+            if (!isTrgHover && PVI.state < 4 || target && win.getComputedStyle(target)?.cursor === "none") {
+                PVI.CUR.classList.remove("show");
+                return;
+            }
+            const curW = PVI.CUR.wh?.[0] || 26;
+            const curH = PVI.CUR.wh?.[1] || 26;
+            let curLeft = x + 14;
+            let curTop = y + 14;
+            if (curLeft + curW > winW) curLeft = x - curW - 6;
+            if (curTop + curH > winH) curTop = y - curH - 6;
+            PVI.CUR.style.left = curLeft + "px";
+            PVI.CUR.style.top = curTop + "px";
+
+            if (isTrgHover && PVI.state < 4) {
+                PVI.CUR.classList.remove("scroll", "scroll-h");
+                PVI.CUR.classList.add("show", "zoom");
+                return;
+            }
+
+            const scroll = PVI.shouldScroll(e, target);
+            const isControlBar = target?.closest?.(".imagus-sidebar, .vjs-control-bar") && !target?.closest?.(".vjs-progress-control, .vjs-volume-panel");
+            const isGallery = PVI.galleryState === 2 && PVI.GLR.contains(target) && !e.altKey;
+            const isDragging = PVI.DIV.classList.contains("dragging");
+
+            if (!isGallery && !isDragging && !isControlBar) {
+                PVI.CUR.classList.toggle("scroll", scroll === 1);
+                PVI.CUR.classList.toggle("scroll-h", scroll === 2);
+                PVI.CUR.classList.toggle("zoom", scroll === 0 && !!PVI.fullZm);
+                PVI.CUR.classList.toggle("show", scroll > 0 || !!PVI.fullZm);
+            } else {
+                PVI.CUR.classList.remove("show");
+            }
         },
 
         resize: function (x, xy_img) {
@@ -3325,7 +3420,8 @@
         },
 
         m_leave: function (e) {
-            if (!PVI.fireHide || e.relatedTarget || PVI.iFrame) return;
+            PVI.setCursorHint(false);
+            if (PVI.fullZm || !PVI.fireHide || e?.relatedTarget || PVI.iFrame) return;
             if (PVI.x === e.clientX && PVI.y === e.clientY) return;
             PVI.m_over({ relatedTarget: PVI.TRG, clientX: e.clientX, clientY: e.clientY });
         },
@@ -3357,6 +3453,7 @@
                 }
                 if (e.relatedTarget) {
                     PVI.showHVR(false, e.relatedTarget);
+                    PVI.setCursorHint(false);
                     const ls = PVI.lastTRGStyle;
                     if (ls.outline !== null) {
                         e.relatedTarget.style.outline = ls.outline;
@@ -3433,7 +3530,11 @@
                 if (cfg.hz.markOnHovered && (isFrozen || cfg.hz.delay >= 25))
                     if (cfg.hz.markOnHovered === "cr" || cfg.hz.markOnHovered === "both") {
                         PVI.lastTRGStyle.cursor = trg.style.cursor;
-                        trg.style.cursor = "zoom-in";
+                        if (cfg.hz.cursorHints) {
+                            PVI.setCursorHint(e, null, "zoom");
+                        } else {
+                            trg.style.cursor = "zoom-in";
+                        }
                     }
                     if (cfg.hz.markOnHovered === "styled" || cfg.hz.markOnHovered === "both") {
                         PVI.showHVR(true);
@@ -3507,6 +3608,7 @@
                 if (PVI.DIV) PVI.DIV.style.cursor = "";
                 PVI.TRG.style.cursor = PVI.lastTRGStyle.cursor;
                 PVI.lastTRGStyle.cursor = null;
+                PVI.setCursorHint();
             }
             if (src === null || (src && src.params) || src === false) {
                 if (src === false || (src && (src = PVI.resolve(src.URL, src.params, PVI.TRG)) === 1)) {
@@ -3547,12 +3649,16 @@
             }
 
             if (PVI.fullZm) {
-                const target = e?.clientX >= 0 && PVI.ROOT.shadowRoot.elementsFromPoint(e.clientX, e.clientY)?.[0] || trg;
-                if (PVI.shouldScroll(e, target) && (PVI.TRG.IMGS_album || PVI.isVideo() && (!cfg.hz.scrollVideoWithCtrl || e?.ctrlKey))) {
-                    PVI.setCursor();
-                } else if (trg) {
-                    if (PVI.fullZm !== 3) {
-                        PVI.setCursor("zoom-in");
+                const target = PVI.ROOT.shadowRoot.elementsFromPoint(e?.clientX ?? PVI.x, e?.clientY ?? PVI.y)?.[0] || trg;
+                if (cfg.hz.cursorHints) {
+                    PVI.setCursorHint(e, target);
+                } else {
+                    if (PVI.shouldScroll(e, target)) {
+                        PVI.setCursor();
+                    } else if (trg) {
+                        if (PVI.fullZm !== 3) {
+                            PVI.setCursor("zoom-in");
+                        }
                     }
                 }
                 // that's keydown event
@@ -3625,6 +3731,7 @@
                 }
                 return;
             }
+            PVI.setCursorHint(e);
             savePointerPos(e);
             if (PVI.freeze && !cfg.hz.deactivate && !e[cfg._freezeTriggerEventKey]) return;
             if (PVI.state < 3) {
@@ -3755,6 +3862,14 @@
                     PVI.m_move();
                 }
             }
+        },
+
+        onBlur: function () {
+            PVI.setCursorHint(false);
+        },
+
+        onVisibilityChange: function () {
+            if (doc.hidden) PVI.setCursorHint(false);
         },
 
         // handle messages from iframes
@@ -4060,6 +4175,7 @@
                 if (PVI.iFrame === undefined) {
                     PVI.iFrame = !!e.isIframe;
                     win.addEventListener("keydown", PVI.key_action, { capture: !PVI.iFrame });
+                    win.addEventListener("keyup", PVI.key_action, { capture: !PVI.iFrame });
                 }
 
                 if (e !== undefined) {
@@ -4094,6 +4210,7 @@
             doc[e]("wheel", PVI.onPageScroll, { capture: true, passive: true });
             if (!PVI.iFrame) doc.documentElement[e]("mouseleave", PVI.m_leave, false);
             doc[e]("visibilitychange", PVI.onVisibilityChange, true);
+            win[e]("blur", PVI.onBlur, true);
             win[e]("contextmenu", onContextMenu, true);
             win[e]("mouseover", PVI.m_over, true);
             win[e]("mousedown", onMouseDown, true);

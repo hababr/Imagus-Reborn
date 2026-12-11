@@ -727,5 +727,8 @@
   },
   "HZ_USEANIMATIONS": {
     "message": "Use animations"
+  },
+  "HZ_CURSORHINTS": {
+    "message": "Show cursor action hints"
   }
 }

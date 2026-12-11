@@ -96,6 +96,53 @@
         opacity: 0;
     }
 }
+
+#imagus-cursor {
+    display: none;
+    pointer-events: none;
+    position: fixed;
+    z-index: 2147483647;
+    left: auto;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    opacity: 0;
+    margin: 0;
+    box-sizing: border-box;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.55);
+    box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.25);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px 16px;
+    /* animation */
+    transition: opacity .1s ease, display .1s;
+    transition-behavior: allow-discrete;
+}
+
+#imagus-cursor.show {
+    opacity: 1;
+    display: block;
+}
+@starting-style {
+    #imagus-cursor.show {
+        opacity: 0;
+    }
+}
+#imagus-cursor.zoom {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cline x1='15.2' y1='15.2' x2='21' y2='21'/%3E%3Cline x1='10.5' y1='7.5' x2='10.5' y2='13.5'/%3E%3Cline x1='7.5' y1='10.5' x2='13.5' y2='10.5'/%3E%3C/svg%3E");
+}
+#imagus-cursor.scroll {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 8l5-5 5 5M12 3v18M7 16l5 5 5-5'/%3E%3C/svg%3E");
+}
+#imagus-cursor.scroll-h {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M3 12h18M16 7l5 5-5 5'/%3E%3C/svg%3E");
+}
+#imagus-popup.dragging ~ #imagus-cursor {
+    display: none !important;
+}
 #imagus-hover {
     position: fixed;
     box-sizing: content-box;
