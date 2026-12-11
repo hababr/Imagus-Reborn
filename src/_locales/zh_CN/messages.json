@@ -161,30 +161,6 @@
   "HZ_WAITHIDE": {
     "message": "在启动另一次缩放前等待"
   },
-  "HZ_SC_TOGGLE": {
-    "message": "禁用/启用当前域"
-  },
-  "HZ_SC_PRELOAD": {
-    "message": "手动预加载图片"
-  },
-  "HZ_SC_FULLZOOM": {
-    "message": "全缩放模式（<b>+ Shift</b> 用于其他移动模式）"
-  },
-  "HZ_SC_FULLSPACE": {
-    "message": "切换为使用所有可用空间"
-  },
-  "HZ_SC_CAPTION": {
-    "message": "标题换行显示（或按住 <b>Shift</b> 隐藏标题）"
-  },
-  "HZ_SC_OPEN": {
-    "message": "在新选项卡中打开图像（<b>+ Shift</b> 用于背景选项卡，<b>+ Ctrl</b> 用于弹出窗口）"
-  },
-  "HZ_SC_RESET": {
-    "message": "键用于隐藏弹出视图并停止载入其内容"
-  },
-  "SC_ZOOMINOUT": {
-    "message": "缩小 / 放大"
-  },
   "SC_PREFS": {
     "message": "首选项"
   },
@@ -214,9 +190,6 @@
   },
   "SC_MFITH": {
     "message": "适应高度"
-  },
-  "SC_SENDTO": {
-    "message": "发送图片到..."
   },
   "OP_ZOOM": {
     "message": "Ctrl + 右键点击图片在弹出视图中显示"
@@ -326,9 +299,6 @@
   "HZ_HISTORY": {
     "message": "将鼠标悬停过的链接添加到浏览器历史记录"
   },
-  "HZ_SC_HISTORY": {
-    "message": "添加到历史或从历史中删除"
-  },
   "IMPR_CLEAR_DATA": {
     "message": "在导入前清除数据"
   },
@@ -391,12 +361,6 @@
   },
   "HZ_FZONPRESS_LONG": {
     "message": "长按"
-  },
-  "HZ_SC_SAVE": {
-    "message": "保存弹出视图的内容"
-  },
-  "HZ_SC_COPY": {
-    "message": "复制链接（按两次复制标题文字）"
   },
   "SIV_CACHERES": {
     "message": "缓存已处理的内容"
@@ -518,12 +482,6 @@
   "HZ_FZTOOLBAR": {
     "message": "显示工具栏"
   },
-  "HZ_SC_GALLERY": {
-    "message": "切换图库模式"
-  },
-  "SC_HIRES": {
-    "message": "切换高分辨率图像"
-  },
   "TOOLBAR_IMG": {
     "message": "当悬停图像时"
   },
@@ -644,17 +602,11 @@
   "SC_MFITBOTH": {
     "message": "适应宽高"
   },
-  "HZ_SC_FRAMESTEP": {
-    "message": "后退/前进一帧"
-  },
   "HZ_INVERTWHEEL": {
     "message": "反转鼠标滚轮方向（音量和时间轴）"
   },
   "HZ_HIDECONTROLS_TIP": {
     "message": "<b>-1</b> - 始终隐藏\n<b>0</b> - 始终显示\n<b>&gt;0</b> - 在指定时间后隐藏（毫秒）\n\n暂停时以及按住 Space 键时也会显示。可使用 Shift+Space 切换。"
-  },
-  "HZ_SC_CLEAR": {
-    "message": "清除此页面上的聚焦热键"
   },
   "HZ_SAVEDIR": {
     "message": "用于保存的下载文件夹"
@@ -667,9 +619,6 @@
   },
   "HZ_SCALEUP_TIP": {
     "message": "也可以使用热键进行切换。"
-  },
-  "SC_TOGGSCALEUP": {
-    "message": "切换放大小图像以适合窗口"
   },
   "COPY_URL": {
     "message": "复制 URL\n双击：复制整个相册"
@@ -712,9 +661,6 @@
   },
   "DOWNLOAD_START": {
     "message": "正在下载..."
-  },
-  "SC_COPY_IMG": {
-    "message": "将图像或视频帧复制到剪贴板"
   },
   "ASYNC_RULES": {
     "message": "强制异步请求"

@@ -121,7 +121,7 @@ if (useUserScriptPort) {
 }
 
 async function readCfg() {
-    let resp = await Port.send({ cmd: "cfg_get", keys: ["hz", "keys", "tls", "grants", "grantUrls", "sieve", "sieveUpdateLast", "sieveRepository"] });
+    let resp = await Port.send({ cmd: "cfg_get", keys: ["hz", "keybindings", "keys", "tls", "grants", "grantUrls", "sieve", "sieveUpdateLast", "sieveRepository"] });
 
     if (!resp?.cfg) return;
     cfg = resp.cfg;
@@ -191,6 +191,14 @@ const shortcut = {
     },
     isModifier: function (e) {
         return e.which > 15 && e.which < 19;
+    },
+    // Returns the event's chord in the canonical form used by common/keybindings.js
+    // (e.g., "ctrl+shift+O"), or "" for a press of a modifier or Meta key by itself.
+    chord: function (e) {
+        if (this.isModifier(e) || [91, 92, 93, 224].includes(e.which)) return "";
+        const [keyName] = this.key(e);
+        if (!keyName) return "";
+        return (e.ctrlKey ? "ctrl+" : "") + (e.shiftKey ? "shift+" : "") + (e.altKey ? "alt+" : "") + (e.metaKey ? "meta+" : "") + keyName;
     },
     key: function (e, simple) {
         const mod =

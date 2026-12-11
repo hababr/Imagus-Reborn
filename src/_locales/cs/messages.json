@@ -164,30 +164,6 @@
   "HZ_WAITHIDE": {
     "message": "Počkat před zvětšením dalšího obrázku"
   },
-  "HZ_SC_TOGGLE": {
-    "message": "zakázat/povolit pro aktuální doménu"
-  },
-  "HZ_SC_PRELOAD": {
-    "message": "přednačíst obrázky na stránce"
-  },
-  "HZ_SC_FULLZOOM": {
-    "message": "režim plného zvětšení (<b>+ Shift</b> pro jiný režim pohybu)"
-  },
-  "HZ_SC_FULLSPACE": {
-    "message": "přepnout využití veškerého volného místa"
-  },
-  "HZ_SC_CAPTION": {
-    "message": "zalomit text titulku (<b>+ Shift</b> pro skrytí)"
-  },
-  "HZ_SC_OPEN": {
-    "message": "otevřít obrázek v novém panelu (<b>+ Shift</b> otevřít panel v pozadí, <b>+ Ctrl</b> pro vyskakovací okno)"
-  },
-  "HZ_SC_RESET": {
-    "message": "zavřít náhled a zastavit načítání jeho obsahu"
-  },
-  "SC_ZOOMINOUT": {
-    "message": "Přiblížit / oddálit"
-  },
   "SC_PREFS": {
     "message": "Nastavení"
   },
@@ -217,9 +193,6 @@
   },
   "SC_MFITH": {
     "message": "Roztáhnout na výšku"
-  },
-  "SC_SENDTO": {
-    "message": "Odeslat obrázek do..."
   },
   "OP_ZOOM": {
     "message": "Vynutit otevření obrázku v náhledu pomocí Ctrl + pravé tlačítko myši"
@@ -350,9 +323,6 @@
   "HZ_HISTORY_TIP": {
     "message": "Zobrazíte-li obrázek z odkazu v náhledu, bude přidán do historie prohlížeče, stejně jako kdybyste na něj klikli (obvykle takový odkaz změní barvu na fialovou).\nAlba budou do historie přidána až po zobrazení dvou obrázků z nich.\nPomocí klávesových zkratek (viz níže) můžete tyto odkazy z/do historie přidat/odebrat ručně.\nPomocí <b>Shift + klávesová zkratka</b> můžete tuto funkci globálně povolit/zakázat."
   },
-  "HZ_SC_HISTORY": {
-    "message": "přidat/smazat z historie"
-  },
   "IMPR_CLEAR_DATA": {
     "message": "Před importem vymazat data"
   },
@@ -415,12 +385,6 @@
   },
   "HZ_FZONPRESS_LONG": {
     "message": "dlouhé kliknutí"
-  },
-  "HZ_SC_SAVE": {
-    "message": "uložit obsah náhledu"
-  },
-  "HZ_SC_COPY": {
-    "message": "kopírovat URL (stisknutím dvakrát zkopírujete text titulku)"
   },
   "SIV_CACHERES": {
     "message": "Cachovat vypočítaný obsah"
@@ -517,12 +481,6 @@
   },
   "HZ_FZTOOLBAR": {
     "message": "Zobrazit panel nástrojů"
-  },
-  "HZ_SC_GALLERY": {
-    "message": "přepnout režim galerie"
-  },
-  "SC_HIRES": {
-    "message": "přepnout obrázek s vysokým rozlišením"
   },
   "TOOLBAR_IMG": {
     "message": "při najetí na obrázek"
@@ -644,17 +602,11 @@
   "SC_MFITBOTH": {
     "message": "Přizpůsobit obojímu"
   },
-  "HZ_SC_FRAMESTEP": {
-    "message": "O jeden snímek zpět/vpřed"
-  },
   "HZ_INVERTWHEEL": {
     "message": "Obrátit směr kolečka myši (hlasitost a časová osa)"
   },
   "HZ_HIDECONTROLS_TIP": {
     "message": "<b>-1</b> - vždy skryté\n<b>0</b> - vždy viditelné\n<b>&gt;0</b> - skrýt po zadané době (ms)\n\nTaké viditelné při pozastavení a při podržení mezerníku. Lze přepínat pomocí Shift+Space."
-  },
-  "HZ_SC_CLEAR": {
-    "message": "pro vymazání aktivní klávesové zkratky na této stránce"
   },
   "HZ_SAVEDIR": {
     "message": "Složka v Downloads pro uložení"
@@ -667,9 +619,6 @@
   },
   "HZ_SCALEUP_TIP": {
     "message": "Lze také přepínat pomocí klávesové zkratky."
-  },
-  "SC_TOGGSCALEUP": {
-    "message": "přepnout zvětšení malých obrázků tak, aby se vešly do okna"
   },
   "COPY_URL": {
     "message": "Kopírovat URL\nDvojité kliknutí: zkopírovat celé album"
@@ -712,9 +661,6 @@
   },
   "DOWNLOAD_START": {
     "message": "Stahování..."
-  },
-  "SC_COPY_IMG": {
-    "message": "zkopírujte snímek nebo snímek videa do schránky"
   },
   "ASYNC_RULES": {
     "message": "Vynutit asynchronní požadavky"

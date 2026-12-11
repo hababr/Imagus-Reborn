@@ -43,6 +43,8 @@
 	"background": {
 		"scripts": [
 			"lib/acorn.min.js",
+			"common/keybindings.js",
+			"common/keybindings-legacy.js",
 			"background/async_transform.js",
 			"background/service.js"
 		]

@@ -1,1 +1,7 @@
-importScripts("../lib/acorn.min.js", "async_transform.js", "service.js");
+importScripts(
+    "../lib/acorn.min.js",
+    "../common/keybindings.js",
+    "../common/keybindings-legacy.js", // LEGACY-KEYS
+    "async_transform.js",
+    "service.js",
+);

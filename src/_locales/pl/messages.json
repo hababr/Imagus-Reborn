@@ -164,30 +164,6 @@
   "HZ_WAITHIDE": {
     "message": "Czekaj przed powiększeniem kolejnego obrazka"
   },
-  "HZ_SC_TOGGLE": {
-    "message": "wyłącz/włącz dla bieżącej domeny"
-  },
-  "HZ_SC_PRELOAD": {
-    "message": "ładuj obrazki ręcznie"
-  },
-  "HZ_SC_FULLZOOM": {
-    "message": "aktywuj tryb pełnego powiększenia (<b>+ Shift</b> dla drugiego trybu ruchu)"
-  },
-  "HZ_SC_FULLSPACE": {
-    "message": "przełącza tryb wyświetlania na pełny obszar strony"
-  },
-  "HZ_SC_CAPTION": {
-    "message": "włącza zawijanie podpisu (lub ukrywa go przy wciśniętym klawiszu <b>Shift</b>)"
-  },
-  "HZ_SC_OPEN": {
-    "message": "otwiera obrazek na nowej karcie (<b>+ Shift</b> dla karty tła, <b>+ Ctrl</b> dla wyskakującego okienka)"
-  },
-  "HZ_SC_RESET": {
-    "message": "ukrywa okienko z podglądem i przerywa pobieranie jego zawartości"
-  },
-  "SC_ZOOMINOUT": {
-    "message": "Powiększ / Pomniejsz"
-  },
   "SC_PREFS": {
     "message": "Preferencje"
   },
@@ -217,9 +193,6 @@
   },
   "SC_MFITH": {
     "message": "Dopasuj do wysokości"
-  },
-  "SC_SENDTO": {
-    "message": "Wyślij obrazek do..."
   },
   "OP_ZOOM": {
     "message": "Ctrl + prawy przycisk myszy na obrazku otwiera go w okienku"
@@ -332,9 +305,6 @@
   "HZ_HISTORY_TIP": {
     "message": "Oznacza odnośniki jako odwiedzone po najechaniu na nie kursorem myszy i otwarciu okienka z podglądem. W przypadku albumów, przynajmniej dwa pierwsze obrazki muszą zostać wyświetlone.\nMożna oznaczać odnośniki ręcznie używając odpowiednich skrótów (sprawdź poniżej). Jeżeli odnośnik już znajduje się w historii, zostanie z niej wtedy usunięty.\n<b>Shift + klawisz skrótu</b> włącza/wyłącza tę funkcję."
   },
-  "HZ_SC_HISTORY": {
-    "message": "dodaj/usuń z historii"
-  },
   "IMPR_CLEAR_DATA": {
     "message": "Wyczyść istniejące dane przed importem"
   },
@@ -397,12 +367,6 @@
   },
   "HZ_FZONPRESS_LONG": {
     "message": "przy przytrzymaniu przycisku myszy"
-  },
-  "HZ_SC_SAVE": {
-    "message": "zapisz zawartość okienka z podglądem"
-  },
-  "HZ_SC_COPY": {
-    "message": "kopiuj URL (naciśnij dwukrotnie, aby skopiować tekst podpisu)"
   },
   "SIV_CACHERES": {
     "message": "Zawartość pamięci podręcznej"
@@ -517,12 +481,6 @@
   },
   "HZ_FZTOOLBAR": {
     "message": "Pokaż pasek narzędzi"
-  },
-  "HZ_SC_GALLERY": {
-    "message": "przełącz tryb galerii"
-  },
-  "SC_HIRES": {
-    "message": "przełącz obraz w wysokiej rozdzielczości"
   },
   "TOOLBAR_IMG": {
     "message": "po najechaniu na obraz"
@@ -644,17 +602,11 @@
   "SC_MFITBOTH": {
     "message": "Dopasuj do obu"
   },
-  "HZ_SC_FRAMESTEP": {
-    "message": "Do tyłu/do przodu o jedną klatkę"
-  },
   "HZ_INVERTWHEEL": {
     "message": "Odwróć kierunek kółka myszy (głośność i oś czasu)"
   },
   "HZ_HIDECONTROLS_TIP": {
     "message": "<b>-1</b> - zawsze ukryte\n<b>0</b> - zawsze widoczne\n<b>&gt;0</b> - ukryj po określonym czasie (ms)\n\nWidoczne również podczas wstrzymania odtwarzania oraz po przytrzymaniu klawisza Spacja. Można przełączać za pomocą Shift+Spacja."
-  },
-  "HZ_SC_CLEAR": {
-    "message": "aby wyczyścić aktywny klawisz skrótu na tej stronie"
   },
   "HZ_SAVEDIR": {
     "message": "Folder w Pobranych do zapisania"
@@ -667,9 +619,6 @@
   },
   "HZ_SCALEUP_TIP": {
     "message": "Można także przełączać za pomocą klawisza skrótu."
-  },
-  "SC_TOGGSCALEUP": {
-    "message": "przełącz, powiększ małe obrazy, aby dopasować je do okna"
   },
   "COPY_URL": {
     "message": "Kopiuj URL\nDwukrotne kliknięcie: skopiuj cały album"
@@ -712,9 +661,6 @@
   },
   "DOWNLOAD_START": {
     "message": "Ściąganie..."
-  },
-  "SC_COPY_IMG": {
-    "message": "skopiuj obraz lub klatkę wideo do schowka"
   },
   "ASYNC_RULES": {
     "message": "Wymuś żądania asynchroniczne"
