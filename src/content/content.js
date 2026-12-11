@@ -2644,6 +2644,7 @@
         key_action: function (e) {
             var pv;
             if (!cfg) return;
+            if (e?.type) PVI.lastEvent = e;
 
             if (PVI.iFrame) {
                 if (PVI.state >= 0 && !e.defaultPrevented) {
@@ -3084,6 +3085,7 @@
 
         fzClickAct: function (e) {
             if (e.button !== 0) return;
+            if (e?.type) PVI.lastEvent = e;
 
             // clicked inside the root element but handler is attached to the window
             if (PVI.ROOT === e.target) {
@@ -3209,6 +3211,7 @@
         wheeler: function () {},
 
         onWheel: function (e) {
+            PVI.lastEvent = e;
             if (e.clientX >= winW || e.clientY >= winH || PVI.state < 0) return;
             const target =
                 PVI.ROOT.shadowRoot.elementsFromPoint?.(e.clientX, e.clientY)?.[0] ||
@@ -3673,6 +3676,7 @@
             ) {
                 return;
             }
+            if (e?.type) PVI.lastEvent = e;
             rotate(0);
             let trg = e?.target;
             while (trg?.shadowRoot && trg !== PVI.TRG && e.clientX && e.clientY) {
