@@ -682,5 +682,518 @@
   },
   "TOOLBAR_EXPANDED": {
     "message": "всегда развёрнутой"
+  },
+  "SC_ACTION_ALBUM_BACK5": {
+    "message": "Назад на 5 элементов"
+  },
+  "SC_ACTION_ALBUM_FIRST": {
+    "message": "Первый элемент"
+  },
+  "SC_ACTION_ALBUM_FORWARD5": {
+    "message": "Вперёд на 5 элементов"
+  },
+  "SC_ACTION_ALBUM_GRID": {
+    "message": "Показать или скрыть сетку альбома"
+  },
+  "SC_ACTION_ALBUM_JUMP": {
+    "message": "Перейти к элементу по номеру или поиск по подписям"
+  },
+  "SC_ACTION_ALBUM_LAST": {
+    "message": "Последний элемент"
+  },
+  "SC_ACTION_ALBUM_NEXT": {
+    "message": "Следующий элемент"
+  },
+  "SC_ACTION_ALBUM_PREVIOUS": {
+    "message": "Предыдущий элемент"
+  },
+  "SC_ACTION_CAPTION_CYCLE": {
+    "message": "Переключить отображаемую информацию в подписи"
+  },
+  "SC_ACTION_CAPTION_WRAP": {
+    "message": "Переносить или не переносить текст подписи"
+  },
+  "SC_ACTION_GENERAL_AUTO_HISTORY": {
+    "message": "Включить или выключить автодобавление в историю до перезагрузки страницы"
+  },
+  "SC_ACTION_GENERAL_HISTORY": {
+    "message": "Добавить в историю или удалить из неё"
+  },
+  "SC_ACTION_GENERAL_PRELOAD": {
+    "message": "Предзагрузить изображения на этой странице"
+  },
+  "SC_ACTION_GENERAL_TOGGLE_SITE": {
+    "message": "Включить или выключить Imagus для этого сайта"
+  },
+  "SC_ACTION_MEDIA_BACK": {
+    "message": "Назад на 5 секунд"
+  },
+  "SC_ACTION_MEDIA_BACK_LONG": {
+    "message": "Назад на 15 секунд"
+  },
+  "SC_ACTION_MEDIA_CONTROLS": {
+    "message": "Показать или скрыть элементы управления плеером"
+  },
+  "SC_ACTION_MEDIA_FASTER": {
+    "message": "Быстрее"
+  },
+  "SC_ACTION_MEDIA_FORWARD": {
+    "message": "Вперёд на 5 секунд"
+  },
+  "SC_ACTION_MEDIA_FORWARD_LONG": {
+    "message": "Вперёд на 15 секунд"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_PERCENT": {
+    "message": "Перейти к $1%",
+    "description": ""
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_START": {
+    "message": "Перейти в начало"
+  },
+  "SC_ACTION_MEDIA_MUTE": {
+    "message": "Выключить или включить звук"
+  },
+  "SC_ACTION_MEDIA_NEXT_FRAME": {
+    "message": "Следующий кадр (аудио: вперёд на 4 секунды)"
+  },
+  "SC_ACTION_MEDIA_PLAY_PAUSE": {
+    "message": "Воспроизведение или пауза (удерживайте для двойной скорости)"
+  },
+  "SC_ACTION_MEDIA_PREVIOUS_FRAME": {
+    "message": "Предыдущий кадр (аудио: назад на 4 секунды)"
+  },
+  "SC_ACTION_MEDIA_SLOWER": {
+    "message": "Медленнее"
+  },
+  "SC_ACTION_MEDIA_VOLUME_DOWN": {
+    "message": "Тише"
+  },
+  "SC_ACTION_MEDIA_VOLUME_UP": {
+    "message": "Громче"
+  },
+  "SC_ACTION_OPEN_BACKGROUND_TAB": {
+    "message": "Открыть в фоновой вкладке"
+  },
+  "SC_ACTION_OPEN_SEND_TO": {
+    "message": "Отправить изображение на отмеченные сайты"
+  },
+  "SC_ACTION_OPEN_SEND_TO_BACKGROUND": {
+    "message": "Отправить изображение на отмеченные сайты в фоновых вкладках"
+  },
+  "SC_ACTION_OPEN_TAB": {
+    "message": "Открыть в новой вкладке"
+  },
+  "SC_ACTION_OPEN_WINDOW": {
+    "message": "Открыть во всплывающем окне"
+  },
+  "SC_ACTION_POPUP_CANCEL": {
+    "message": "Отменить всплывающее окно, которое ещё не появилось"
+  },
+  "SC_ACTION_POPUP_HIDE": {
+    "message": "Скрыть всплывающее окно и остановить загрузку"
+  },
+  "SC_ACTION_SAVE_COPY_IMAGE": {
+    "message": "Скопировать изображение или кадр видео"
+  },
+  "SC_ACTION_SAVE_COPY_URL": {
+    "message": "Скопировать URL (нажмите дважды для подписи)"
+  },
+  "SC_ACTION_SAVE_SAVE": {
+    "message": "Сохранить"
+  },
+  "SC_ACTION_VIEW_FULL_SPACE": {
+    "message": "Включить или выключить использование всего доступного пространства"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM": {
+    "message": "Войти в режим полного увеличения или выйти из него"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM_OTHER_MODE": {
+    "message": "Войти в полное увеличение в другом режиме перемещения или переключить режим"
+  },
+  "SC_ACTION_VIEW_HI_RES": {
+    "message": "Переключить между высоким и низким разрешением"
+  },
+  "SC_ACTION_VIEW_HI_RES_DEFAULT": {
+    "message": "Переключить разрешение и изменить выбор по умолчанию до перезагрузки страницы"
+  },
+  "SC_ACTION_VIEW_SCALE_UP": {
+    "message": "Включить или выключить масштабирование маленьких изображений"
+  },
+  "SC_ACTION_VIEW_ZOOM_IN": {
+    "message": "Увеличить"
+  },
+  "SC_ACTION_VIEW_ZOOM_OUT": {
+    "message": "Уменьшить"
+  },
+  "SC_CONTEXT_ALBUM": {
+    "message": "Альбом",
+    "description": ""
+  },
+  "SC_CONTEXT_FULL_ZOOM": {
+    "message": "Полное увеличение",
+    "description": ""
+  },
+  "SC_CONTEXT_IMAGE": {
+    "message": "Изображение",
+    "description": ""
+  },
+  "SC_CONTEXT_NOT": {
+    "message": "не $1",
+    "description": ""
+  },
+  "SC_CONTEXT_OR": {
+    "message": "или",
+    "description": ""
+  },
+  "SC_CONTEXT_PENDING": {
+    "message": "Ожидающее всплывающее окно",
+    "description": ""
+  },
+  "SC_CONTEXT_POPUP": {
+    "message": "Всплывающее окно",
+    "description": ""
+  },
+  "SC_CONTEXT_SINGLE_ARROW_SEEK": {
+    "message": "Перемотка одиночной стрелкой",
+    "description": ""
+  },
+  "SC_CONTEXT_VIDEO": {
+    "message": "Видео/аудио",
+    "description": ""
+  },
+  "SC_CONTEXT_VISIBLE": {
+    "message": "Открытое всплывающее окно",
+    "description": ""
+  },
+  "SC_EDITOR_ACTION_FILTER_TITLE": {
+    "message": "Фильтровать действия по наличию изменений в сочетаниях"
+  },
+  "SC_EDITOR_ACTIVATION_KEY_CONFLICT": {
+    "message": "$1 никогда не запускает это действие: удержание этой клавиши активирует всплывающие окна, поэтому её короткое нажатие нельзя использовать как сочетание.",
+    "description": ""
+  },
+  "SC_EDITOR_ADD": {
+    "message": "Добавить",
+    "description": ""
+  },
+  "SC_EDITOR_ADD_TITLE": {
+    "message": "Добавить сочетание: нажмите здесь, затем нажмите клавишу или кнопку"
+  },
+  "SC_EDITOR_BINDING_NOTE": {
+    "message": "$1: $2.",
+    "description": ""
+  },
+  "SC_EDITOR_CLEAR_FILTERS": {
+    "message": "Сбросить фильтры"
+  },
+  "SC_EDITOR_CLEAR_FILTERS_TITLE": {
+    "message": "Показать все действия: сбросить оба меню и очистить поиск"
+  },
+  "SC_EDITOR_CLEAR_SEARCH": {
+    "message": "Очистить поиск"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUT": {
+    "message": "⚠ $1 конфликтующее сочетание",
+    "description": ""
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUTS": {
+    "message": "⚠ Конфликтующих сочетаний: $1",
+    "description": ""
+  },
+  "SC_EDITOR_CONFLICT_MANY": {
+    "message": "$1 никогда не запускает это действие: $2 имеют приоритет везде, где применимы.",
+    "description": ""
+  },
+  "SC_EDITOR_CONFLICT_ONE": {
+    "message": "$1 никогда не запускает это действие: $2 имеет приоритет везде, где применимо.",
+    "description": ""
+  },
+  "SC_EDITOR_FILTER_ALL": {
+    "message": "Все",
+    "description": ""
+  },
+  "SC_EDITOR_FILTER_ANY_STATUS": {
+    "message": "Любой статус",
+    "description": ""
+  },
+  "SC_EDITOR_FILTER_CONFLICTING": {
+    "message": "Конфликтующие",
+    "description": ""
+  },
+  "SC_EDITOR_FILTER_DEFAULT": {
+    "message": "По умолчанию",
+    "description": ""
+  },
+  "SC_EDITOR_FILTER_MODIFIED": {
+    "message": "Изменённые",
+    "description": ""
+  },
+  "SC_EDITOR_FILTER_NOT_SET": {
+    "message": "Не задано",
+    "description": ""
+  },
+  "SC_EDITOR_FILTER_REUSED": {
+    "message": "Конфликтующие / Общие",
+    "description": ""
+  },
+  "SC_EDITOR_FILTER_SET": {
+    "message": "Задано",
+    "description": ""
+  },
+  "SC_EDITOR_FILTER_SHARED": {
+    "message": "Общие",
+    "description": ""
+  },
+  "SC_EDITOR_FILTER_UNIQUE": {
+    "message": "Уникальные",
+    "description": ""
+  },
+  "SC_EDITOR_HEADING": {
+    "message": "Сочетания клавиш и кнопок мыши"
+  },
+  "SC_EDITOR_ISSUES": {
+    "message": "Проблемы: $1",
+    "description": ""
+  },
+  "SC_EDITOR_ISSUES_CONFLICTS": {
+    "message": "⚠ Конфликты ($1)",
+    "description": ""
+  },
+  "SC_EDITOR_ISSUES_SHARED": {
+    "message": "Общие ($1)",
+    "description": ""
+  },
+  "SC_EDITOR_KEY_SEARCH_LABEL": {
+    "message": "Найти действия, назначенные на клавишу",
+    "description": ""
+  },
+  "SC_EDITOR_KEY_SEARCH_TITLE": {
+    "message": "Нажмите здесь, затем нажмите клавишу или кнопку мыши, чтобы найти назначенные на неё действия"
+  },
+  "SC_EDITOR_LISTENING_PROMPT": {
+    "message": "Нажмите клавишу или кнопку мыши…",
+    "description": ""
+  },
+  "SC_EDITOR_LIST_AND": {
+    "message": "$1 и $2",
+    "description": ""
+  },
+  "SC_EDITOR_NEW_SHORTCUT_FOR": {
+    "message": "Новое сочетание для $1: нажмите клавишу или кнопку мыши",
+    "description": ""
+  },
+  "SC_EDITOR_NO_MATCHES": {
+    "message": "Нет подходящих действий."
+  },
+  "SC_EDITOR_QUOTED": {
+    "message": "«$1»",
+    "description": ""
+  },
+  "SC_EDITOR_REMOVE": {
+    "message": "Удалить",
+    "description": ""
+  },
+  "SC_EDITOR_REMOVE_FROM": {
+    "message": "Удалить из $1",
+    "description": ""
+  },
+  "SC_EDITOR_REMOVE_HERE": {
+    "message": "Удалить $1 здесь",
+    "description": ""
+  },
+  "SC_EDITOR_RESET_ACTION": {
+    "message": "Изменено: нажмите, чтобы восстановить сочетания по умолчанию для этого действия"
+  },
+  "SC_EDITOR_RESET_ALL": {
+    "message": "↺ Сбросить все сочетания…",
+    "description": ""
+  },
+  "SC_EDITOR_RESET_ALL_CONFIRM": {
+    "message": "Вы уверены, что хотите восстановить сочетания по умолчанию для всех действий?"
+  },
+  "SC_EDITOR_RESET_DESCRIPTION": {
+    "message": "Восстановить сочетания по умолчанию для всех действий, удалив все ваши изменения."
+  },
+  "SC_EDITOR_RESET_HEADING": {
+    "message": "Сброс сочетаний"
+  },
+  "SC_EDITOR_SEARCH_PLACEHOLDER": {
+    "message": "Поиск действий или клавиш"
+  },
+  "SC_EDITOR_SHARED_MANY": {
+    "message": "$1 также назначено на $2, которые имеют приоритет там, где применимы.",
+    "description": ""
+  },
+  "SC_EDITOR_SHARED_ONE": {
+    "message": "$1 также назначено на $2, которое имеет приоритет там, где применимо.",
+    "description": ""
+  },
+  "SC_EDITOR_SHARED_SHORTCUT": {
+    "message": "$1 общее сочетание",
+    "description": ""
+  },
+  "SC_EDITOR_SHARED_SHORTCUTS": {
+    "message": "Общих сочетаний: $1",
+    "description": ""
+  },
+  "SC_EDITOR_SHOW_CONFLICTING": {
+    "message": "Показать действия с конфликтующими сочетаниями"
+  },
+  "SC_EDITOR_SHOW_SHARED": {
+    "message": "Показать действия с общими сочетаниями"
+  },
+  "SC_EDITOR_STATUS_FILTER_TITLE": {
+    "message": "Фильтровать действия по статусу их сочетаний"
+  },
+  "SC_EDITOR_STOP_LISTENING": {
+    "message": "Остановить запись"
+  },
+  "SC_EDITOR_TAKES_PRIORITY": {
+    "message": "Имеет приоритет над $1",
+    "description": ""
+  },
+  "SC_GROUP_ALBUM": {
+    "message": "Альбом",
+    "description": ""
+  },
+  "SC_GROUP_CAPTION": {
+    "message": "Подпись",
+    "description": ""
+  },
+  "SC_GROUP_GENERAL": {
+    "message": "Общие",
+    "description": ""
+  },
+  "SC_GROUP_MEDIA": {
+    "message": "Видео и аудио",
+    "description": ""
+  },
+  "SC_GROUP_OPEN": {
+    "message": "Открытие и отправка",
+    "description": ""
+  },
+  "SC_GROUP_POPUP": {
+    "message": "Всплывающее окно",
+    "description": ""
+  },
+  "SC_GROUP_SAVE": {
+    "message": "Сохранение и копирование",
+    "description": ""
+  },
+  "SC_GROUP_VIEW": {
+    "message": "Просмотр и полное увеличение",
+    "description": ""
+  },
+  "SC_KEY_ALT": {
+    "message": "Alt",
+    "description": ""
+  },
+  "SC_KEY_BACKSPACE": {
+    "message": "Backspace",
+    "description": ""
+  },
+  "SC_KEY_BACK_BUTTON": {
+    "message": "Кнопка «Назад»",
+    "description": ""
+  },
+  "SC_KEY_COMMAND": {
+    "message": "Cmd",
+    "description": ""
+  },
+  "SC_KEY_CTRL": {
+    "message": "Ctrl",
+    "description": ""
+  },
+  "SC_KEY_DELETE": {
+    "message": "Delete",
+    "description": ""
+  },
+  "SC_KEY_DOWN": {
+    "message": "Вниз",
+    "description": ""
+  },
+  "SC_KEY_END": {
+    "message": "End",
+    "description": ""
+  },
+  "SC_KEY_ENTER": {
+    "message": "Enter",
+    "description": ""
+  },
+  "SC_KEY_ESC": {
+    "message": "Esc",
+    "description": ""
+  },
+  "SC_KEY_FORWARD_BUTTON": {
+    "message": "Кнопка «Вперёд»",
+    "description": ""
+  },
+  "SC_KEY_HOME": {
+    "message": "Home",
+    "description": ""
+  },
+  "SC_KEY_INSERT": {
+    "message": "Insert",
+    "description": ""
+  },
+  "SC_KEY_LEFT": {
+    "message": "Влево",
+    "description": ""
+  },
+  "SC_KEY_META": {
+    "message": "Meta",
+    "description": ""
+  },
+  "SC_KEY_MIDDLE_BUTTON": {
+    "message": "Средняя кнопка",
+    "description": ""
+  },
+  "SC_KEY_OPTION": {
+    "message": "Option",
+    "description": ""
+  },
+  "SC_KEY_PAGE_DOWN": {
+    "message": "Page Down",
+    "description": ""
+  },
+  "SC_KEY_PAGE_UP": {
+    "message": "Page Up",
+    "description": ""
+  },
+  "SC_KEY_RIGHT": {
+    "message": "Вправо",
+    "description": ""
+  },
+  "SC_KEY_SHIFT": {
+    "message": "Shift",
+    "description": ""
+  },
+  "SC_KEY_SPACE": {
+    "message": "Пробел",
+    "description": ""
+  },
+  "SC_KEY_TAB": {
+    "message": "Tab",
+    "description": ""
+  },
+  "SC_KEY_TAP": {
+    "message": "$1 (нажатие)",
+    "description": ""
+  },
+  "SC_KEY_UP": {
+    "message": "Вверх",
+    "description": ""
+  },
+  "SC_NOTE_ONLY_WHEN": {
+    "message": "только когда: $1",
+    "description": ""
+  },
+  "SC_NOTE_SEEK_IN_ALBUMS": {
+    "message": "в альбомах, только когда включён параметр «Использовать одиночные клавиши Вправо/⁠Влево для перемотки видео в альбомах»",
+    "description": ""
+  },
+  "SC_SINGLE_ARROW_SEEK": {
+    "message": "Использовать одиночные клавиши <b>Вправо/Влево</b> для перемотки видео в альбомах",
+    "description": ""
   }
 }
