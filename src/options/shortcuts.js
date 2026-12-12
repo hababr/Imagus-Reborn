@@ -389,9 +389,11 @@ var ShortcutEditor = (() => {
                 disabled: !modified,
                 onclick: () => resetAction(action.id),
             }),
-            element("div", { className: "shortcut-label" }, [
+            element("div", {
+                className: "shortcut-label",
+                title: action.when ? Keybindings.describeWhen(action.when, localize) : "",
+            }, [
                 element("span", { text: actionLabel(action) }),
-                action.when && element("span", { className: "shortcut-context", text: Keybindings.describeWhen(action.when, localize) }),
             ]),
             element("div", { className: "shortcut-bindings-cell" }, [
                 element("div", { className: "shortcut-bindings" }, [
