@@ -1006,7 +1006,7 @@ section.warning {
 }
 .shortcut-toolbar button:disabled {
     cursor: default;
-    opacity: 0.5;
+    color: #00000040;
 }
 .shortcut-reset-section > p {
     margin: 0 0 8px;
@@ -1083,11 +1083,12 @@ section.warning {
 }
 .shortcut-row {
     display: grid;
-    grid-template-columns: 1.2em minmax(260px, 340px) 1fr;
+    grid-template-columns: 1.2em minmax(260px, 340px) 500px;
     align-items: start;
     gap: 2px 10px;
-    padding: 3px 4px;
+    padding: 4px 4px;
     border-radius: 3px;
+    align-items: center;
 }
 .shortcut-row:hover {
     background-color: #f0f8ff;
@@ -1123,6 +1124,7 @@ section.warning {
     transition: opacity 0.15s ease;
     padding-left: 2px;
     padding-right: 5px;
+    height: 30px;
 }
 .shortcut-row:hover .shortcut-bindings > .shortcut-add,
 .shortcut-row:focus-within .shortcut-bindings > .shortcut-add {
@@ -1132,12 +1134,15 @@ section.warning {
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    padding: 0 2px 0 6px;
+    padding: 2px 6px 0 6px;
     border: 1px solid #ccc;
     border-radius: 3px;
     box-shadow: 1px 1px 0 0 #8080804d;
     background: #fff;
     white-space: nowrap;
+    height: 24px;
+    position: relative;
+    background-image: linear-gradient(180deg, #fff, #f5f5f5);
 }
 .shortcut-chip kbd {
     font: inherit;
@@ -1153,13 +1158,18 @@ section.warning {
     }
 }
 .shortcut-row .shortcut-remove {
-    border: 0;
-    background: none;
-    color: #999;
-    padding: 0 3px;
+  border: 0;
+  background: #ffffff;
+  color: #c00;
+  padding: 0;
+  font-size: 24px;
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  transition: opacity 0.1s ease;
 }
-.shortcut-row .shortcut-remove:hover {
-    color: #c00;
+.shortcut-chip:hover .shortcut-remove {
+  opacity: 1;
 }
 .shortcut-row .shortcut-reset {
     border: 0;
