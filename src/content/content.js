@@ -46,7 +46,7 @@
     }
 
     async function transformToAsync(code) {
-        const m = /\bXMLHttpRequest\b[\s\S]+\.open\([^(),]+,[^(),]+,/.exec(code);
+        const m = /\bXMLHttpRequest\b[\s\S]+\.open\(.+,.+,/.exec(code);
         if (!cfg.hz.asyncRules || !m) return code;
 
         const result = await chrome.runtime.sendMessage({ cmd: "transform_to_async", code });
