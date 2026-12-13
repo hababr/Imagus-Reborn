@@ -67,18 +67,16 @@ var Keybindings = (() => {
     // - `defaults`: chords, or { key, when, noteMessage } objects.  The `when` narrows that binding
     //   further, and the `noteMessage` (a message name) explains it in the shortcut editor.
     //   Only defaults can narrow a binding this way; the editor adds plain bindings.
-    // - `shiftFallback: false`: Shift + an unbound chord never falls back to this action
-    //   (see `resolve()`).
     // - `inTextInput: true`: runs even while typing, when shortcuts are otherwise off there.
     const ACTIONS = [
         { id: "popup.reset", group: "popup", labelMessage: "SC_ACTION_POPUP_HIDE", when: "", defaults: ["Esc"], inTextInput: true },
-        { id: "media.playPause", group: "media", labelMessage: "SC_ACTION_MEDIA_PLAY_PAUSE", when: "visible && video", defaults: ["Space", "ctrl+Space"], shiftFallback: false },
+        { id: "media.playPause", group: "media", labelMessage: "SC_ACTION_MEDIA_PLAY_PAUSE", when: "visible && video", defaults: ["Space", "ctrl+Space"] },
         { id: "general.preload", group: "general", labelMessage: "SC_ACTION_GENERAL_PRELOAD", when: "", defaults: ["shift+alt+L"] },
         { id: "general.toggleSite", group: "general", labelMessage: "SC_ACTION_GENERAL_TOGGLE_SITE", when: "", defaults: ["shift+alt+D"] },
-        { id: "view.fullscreen", group: "view", labelMessage: "SC_FULLSCREEN", when: "visible", defaults: ["F"], shiftFallback: false },
-        { id: "save.save", group: "save", labelMessage: "SC_ACTION_SAVE_SAVE", when: "popup", defaults: ["ctrl+S"], shiftFallback: false },
-        { id: "save.copyImage", group: "save", labelMessage: "SC_ACTION_SAVE_COPY_IMAGE", when: "visible", defaults: ["I"], shiftFallback: false },
-        { id: "save.copyUrl", group: "save", labelMessage: "SC_ACTION_SAVE_COPY_URL", when: "visible", defaults: ["ctrl+C"], shiftFallback: false },
+        { id: "view.fullscreen", group: "view", labelMessage: "SC_FULLSCREEN", when: "visible", defaults: ["F"] },
+        { id: "save.save", group: "save", labelMessage: "SC_ACTION_SAVE_SAVE", when: "popup", defaults: ["ctrl+S"] },
+        { id: "save.copyImage", group: "save", labelMessage: "SC_ACTION_SAVE_COPY_IMAGE", when: "visible", defaults: ["I"] },
+        { id: "save.copyUrl", group: "save", labelMessage: "SC_ACTION_SAVE_COPY_URL", when: "visible", defaults: ["ctrl+C"] },
         { id: "view.zoomIn", group: "view", labelMessage: "SC_ACTION_VIEW_ZOOM_IN", when: "popup", defaults: ["+", "="] },
         { id: "view.zoomOut", group: "view", labelMessage: "SC_ACTION_VIEW_ZOOM_OUT", when: "popup", defaults: ["-"] },
         { id: "album.grid", group: "album", labelMessage: "SC_ACTION_ALBUM_GRID", when: "popup", defaults: ["A"] },
@@ -196,10 +194,6 @@ var Keybindings = (() => {
         const keyName = chord.endsWith("++") || chord === "+" ? "+" : chord.slice(chord.lastIndexOf("+") + 1);
         const modifierText = chord.slice(0, chord.length - keyName.length);
         return { modifiers: modifierText.split("+").filter(Boolean), key: keyName, tap: false };
-    }
-
-    function withoutShift(chord) {
-        return chord.startsWith("shift+") ? chord.slice(6) : chord.replace("+shift+", "+");
     }
 
     // Message names for the keys that have a name rather than a character, and for modifiers.
@@ -435,21 +429,14 @@ var Keybindings = (() => {
         };
     }
 
-    // Finds the action to run for a chord in a context.  The first active binding in priority
-    // order wins.  If nothing is bound to a chord that includes Shift, the chord without Shift
-    // is tried, because most actions have always ignored Shift unless it changes what they do.
+    // Finds the action to run for a chord in a context.
+    // The first active binding in priority order wins.
     function resolve(entriesByChord, chord, context, { inTextInput = false } = {}) {
-        const findActive = (candidateChord, isFallback) => {
-            for (const entry of entriesByChord.get(candidateChord) || []) {
-                if (inTextInput && !entry.action.inTextInput) continue;
-                if (isFallback && entry.action.shiftFallback === false) continue;
-                if (entry.isActive(context)) return entry;
-            }
-            return null;
-        };
-        const exactMatch = findActive(chord, false);
-        if (exactMatch || isTapChord(chord) || !splitChord(chord).modifiers.includes("shift")) return exactMatch;
-        return findActive(withoutShift(chord), true);
+        for (const entry of entriesByChord.get(chord) || []) {
+            if (inTextInput && !entry.action.inTextInput) continue;
+            if (entry.isActive(context)) return entry;
+        }
+        return null;
     }
 
     // MARK: ---- Overlap analysis ----

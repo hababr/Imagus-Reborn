@@ -155,16 +155,15 @@ test("resolution follows priority and context", () => {
     assert.equal(keymap.resolve("shift+alt+D", stateFlags).action.id, "general.toggleSite");
 });
 
-test("Shift falls back to the unshifted chord, except where Shift must not be held", () => {
-    const keymap = Keybindings.createKeymap({ "save.save": ["ctrl+S", "K"] });
-    assert.equal(keymap.resolve("shift+Q", visibleImage).action.id, "view.flipVertical");
+test("resolution matches chords exactly without falling back on Shift", () => {
+    const keymap = Keybindings.createKeymap({});
+    assert.equal(keymap.resolve("shift+Q", visibleImage), null);
     assert.equal(keymap.resolve("shift+O", visibleImage).action.id, "open.backgroundTab");
     assert.equal(keymap.resolve("shift+1", visibleVideo).action.id, "media.jumpTo10");
-    assert.equal(keymap.resolve("shift+1", visibleImage).action.id, "view.sizeNatural");
-    assert.equal(keymap.resolve("shift+K", visibleImage), null);
+    assert.equal(keymap.resolve("shift+1", visibleImage), null);
     assert.equal(keymap.resolve("ctrl+shift+S", visibleImage), null);
     assert.equal(keymap.resolve("shift+Space", visibleVideo).action.id, "media.controls");
-    assert.equal(keymap.resolve("shift+Esc", visibleImage).action.id, "popup.reset");
+    assert.equal(keymap.resolve("shift+Esc", visibleImage), null);
 });
 
 test("only text-input-safe actions run while typing", () => {
