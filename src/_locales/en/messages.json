@@ -1120,7 +1120,7 @@
   },
   "SC_EDITOR_BINDING_NOTE": {
     "message": "$1: $2.",
-    "description": "A caption under an action's shortcuts.  $1 is a shortcut, such as \"Right\"; $2 explains when it works."
+    "description": "A tooltip on a shortcut chip's note icon.  $1 is a shortcut, such as \"Right\"; $2 explains when it works."
   },
   "SC_EDITOR_ADD": {
     "message": "Add",

@@ -1098,15 +1098,6 @@ section.warning {
     font-size: 11px;
     color: #888;
 }
-/* Explains each default binding with its own context, under the row's shortcuts.  Size
-   containment keeps its natural width from widening the page (whose sections size to their
-   content); it wraps to the shortcuts column instead. */
-.shortcut-binding-notes {
-    margin-top: 4px;
-    contain: inline-size;
-    font-size: 11px;
-    color: #888;
-}
 .shortcut-bindings {
     display: flex;
     flex-wrap: wrap;
@@ -1147,6 +1138,30 @@ section.warning {
 .shortcut-chip kbd {
     font: inherit;
 }
+.shortcut-binding-note {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    margin: 0px 0 2px 6px;
+    border: 1px solid #999;
+    border-radius: 3px;
+    padding: 2px 0px 0 0;
+    color: #666;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: help;
+    position: relative;
+    z-index: 1;
+}
+.shortcut-binding-note:hover {
+    border-color: #555;
+    color: #222;
+    background: #fff;
+}
 /* a binding the user just recorded again, which the action already has */
 .shortcut-chip.flash {
     animation: shortcut-chip-flash 0.9s ease-out;
@@ -1168,7 +1183,10 @@ section.warning {
   inset: 0;
   transition: opacity 0.1s ease;
 }
-.shortcut-chip:hover .shortcut-remove {
+.shortcut-chip:has(.shortcut-binding-note) .shortcut-remove {
+  right: 23px;
+}
+.shortcut-chip:hover:not(:has(.shortcut-binding-note:hover)) .shortcut-remove {
   opacity: 1;
 }
 .shortcut-row .shortcut-reset {

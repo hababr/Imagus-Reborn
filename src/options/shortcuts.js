@@ -395,12 +395,9 @@ var ShortcutEditor = (() => {
             }, [
                 element("span", { text: actionLabel(action) }),
             ]),
-            element("div", { className: "shortcut-bindings-cell" }, [
-                element("div", { className: "shortcut-bindings" }, [
-                    ...chips,
-                    isRecordingHere ? rowListeningField(action) : rowRecordButton(action),
-                ]),
-                renderBindingNotes(action),
+            element("div", { className: "shortcut-bindings" }, [
+                ...chips,
+                isRecordingHere ? rowListeningField(action) : rowRecordButton(action),
             ]),
             renderIssues(action),
         ]);
@@ -439,15 +436,6 @@ var ShortcutEditor = (() => {
             ...conflicts.map(finding => renderFinding(action, finding)),
             ...shared.map(finding => renderFinding(action, finding)),
         ]);
-    }
-
-    // A caption under the shortcuts, for each binding with its own context, naming its key, e.g.,
-    // "Right: in albums, only when … is on."
-    function renderBindingNotes(action) {
-        const notes = workingBindings.get(action.id)
-            .filter(binding => binding.when)
-            .map(binding => element("div", { text: localize("SC_EDITOR_BINDING_NOTE", formatChord(binding.key), Keybindings.bindingNote(action.id, binding, localize)) }));
-        return notes.length ? element("div", { className: "shortcut-binding-notes" }, notes) : null;
     }
 
     function rowRecordButton(action) {
@@ -495,8 +483,11 @@ var ShortcutEditor = (() => {
             classes.push("takes-priority");
             notes.push(localize("SC_EDITOR_TAKES_PRIORITY", joinWithAnd(winningFindings.map(finding => quotedLabel(finding.actionId)))));
         }
+        const noteText = binding.when && Keybindings.bindingNote(action.id, binding, localize);
+        const bindingNote = noteText && localize("SC_EDITOR_BINDING_NOTE", formatChord(binding.key), noteText);
         return element("span", { className: classes.join(" "), "data-chord": binding.key, title: notes.join("\n") || undefined }, [
             element("kbd", { text: formatChord(binding.key) }),
+            bindingNote && element("span", { className: "shortcut-binding-note", title: bindingNote, "aria-label": bindingNote, text: "i" }),
             element("button", { type: "button", className: "shortcut-remove", title: localize("SC_EDITOR_REMOVE"), text: "×", onclick: () => removeBinding(action.id, binding.key) }),
         ]);
     }
