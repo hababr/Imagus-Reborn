@@ -2208,7 +2208,7 @@
                 if (cfg.hz.fzDefault && PVI.state === 4) {
                     win.requestAnimationFrame(PVI.fzEnable);
                 }
-                PVI.DIV.classList.toggle("album", !!PVI.TRG.IMGS_album);
+                PVI.DIV.classList.toggle("album", !!PVI.TRG?.IMGS_album);
             }
             var x = PVI.x;
             var y = PVI.y;
@@ -4131,7 +4131,6 @@
                 var rule = cfg.sieve[d.params.rule.id];
                 delete PVI.resolving[d.id];
                 if (!d.return_url) PVI.create();
-                if (PVI.state !== 3) return;
                 if (!d.cache && (d.m === true || d.params.rule.skip_resolve)) {
                     try {
                         if (rule.res === 1 && typeof d.params.rule.req_res === "string") {
@@ -4149,33 +4148,32 @@
                         }
                         PVI.node = trg;
                         d.m = await rule.res.call(PVI, d.params);
-                        if (PVI.state !== 3) return;
 
-                        if (PVI.CNT.filename && PVI.TRG) {
-                            PVI.TRG.IMGS_filename = PVI.CNT.filename;
+                        if (trg !== PVI.TRG) return;
+
+                        if (PVI.CNT.filename && trg) {
+                            trg.IMGS_filename = PVI.CNT.filename;
                         }
 
                     } catch (ex) {
                         if (cfg.hz.debugRules) PVI.showMsg("❌ " + ex.message);
                         console.error(cfg.app?.name + ": [rule " + d.params.rule.id + "] " + ex.message);
-                        if (!d.return_url && trg === PVI.TRG && PVI.state === 3) PVI.show("R_js");
+                        if (!d.return_url && trg === PVI.TRG) PVI.show("R_js");
                         return 1;
                     }
 
-                    if (PVI.TRG?.IMGS_ext_data &&
+                    if (trg?.IMGS_ext_data &&
                         (typeof d.m === "string" && d.m.trim().toLowerCase() === "imagus://extension" ||
                         typeof d.m?.loop === "string" && d.m.loop.trim().toLowerCase() === "imagus://extension"))
                     {
                         // prevent Extension rule from executing on Videojs item
-                        const ext = PVI.parseExtensionItem(PVI.TRG.IMGS_ext_data);
+                        const ext = PVI.parseExtensionItem(trg.IMGS_ext_data);
                         if (ext) {
                             d.m = ext;
                             d.noloop = true;
                         }
                     }
                     if (d.params.url) d.params.url = d.params.url.join("");
-                    if (cfg.tls.sieveCacheRes && !d.params.rule.skip_resolve && d.m)
-                        Port.send({ cmd: "resolve_cache", url: d.params.url, cache: JSON.stringify(d.m), rule_id: d.params.rule.id });
                 }
                 if (d.m && !Array.isArray(d.m) && typeof d.m === "object")
                     if (d.m[""]) {
