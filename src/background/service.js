@@ -678,7 +678,7 @@ function suggestName(item, suggest) {
     const msg = downloadItems[item.id];
 
     if (!msg.alterDownload && item.mime === "text/html") {
-        // calceling download of HTML files, most probably an error page
+        // canceling download of HTML files, most probably an error page
         chrome.downloads.cancel(item.id);
         chrome.downloads.erase({ id: item.id });
 
@@ -744,6 +744,16 @@ async function doRegisterContentScripts() {
         await chrome.runtime.onUserScriptMessage?.addListener(onMessage);
         await chrome.userScripts.unregister();
         await chrome.userScripts.register([
+            {
+                id: "main_world.js",
+                allFrames: true,
+                matches: ["<all_urls>"],
+                runAt: "document_start",
+                world: "MAIN",
+                js: [
+                    { file: "content/main_world.js" },
+                ],
+            },
             {
                 id: "content.js",
                 allFrames: true,

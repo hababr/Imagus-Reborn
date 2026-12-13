@@ -8,6 +8,36 @@ const app = {};
 const platform = navigator.userAgent.includes('Firefox') ? "firefox" : "chrome";
 const isExtensionPage = typeof location !== "undefined" && location.protocol.endsWith("-extension:");
 
+function getMainWorldVar(path) {
+    if (typeof document === "undefined") return undefined;
+    const isValidString = typeof path === "string" && path.length > 0;
+    const isValidArray =
+        Array.isArray(path) &&
+        path.length > 0 &&
+        path.every(k => typeof k === "string" || typeof k === "number");
+    if (!isValidString && !isValidArray) return undefined;
+
+    const root = document.documentElement;
+    if (!root) return undefined;
+
+    const EVENT_NAME = "imagus-get-main-var";
+    const REQ_ATTR = "data-imagus-var-req";
+    const RES_ATTR = "data-imagus-var-res";
+
+    root.removeAttribute(RES_ATTR);
+    root.setAttribute(REQ_ATTR, JSON.stringify(path));
+    try {
+        document.dispatchEvent(new Event(EVENT_NAME));
+        const raw = root.getAttribute(RES_ATTR);
+        return raw !== null ? JSON.parse(raw) : undefined;
+    } catch {
+        return undefined;
+    } finally {
+        root.removeAttribute(REQ_ATTR);
+        root.removeAttribute(RES_ATTR);
+    }
+}
+
 function buildNodes(element, nodes) {
     if (!element || !Array.isArray(nodes)) {
         return;
