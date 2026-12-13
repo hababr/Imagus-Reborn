@@ -161,30 +161,6 @@
   "HZ_WAITHIDE": {
     "message": "Aguardar antes de iniciar outro zoom"
   },
-  "HZ_SC_TOGGLE": {
-    "message": "desabilitar/habilitar para o domínio atual"
-  },
-  "HZ_SC_PRELOAD": {
-    "message": "pré-carregar imagens manualmente"
-  },
-  "HZ_SC_FULLZOOM": {
-    "message": "modo de zoom total (<b>+ Shift</b> para o outro modo de movimento)"
-  },
-  "HZ_SC_FULLSPACE": {
-    "message": "alternar usando todo o espaço disponível"
-  },
-  "HZ_SC_CAPTION": {
-    "message": "cobrir legenda (ou esconde-la quando <b>Shift</b> é pressionado)"
-  },
-  "HZ_SC_OPEN": {
-    "message": "abrir imagem em uma nova guia (<b>+ Shift</b> para abrir em segundo plano, <b>+ Ctrl</b> para pop-up)"
-  },
-  "HZ_SC_RESET": {
-    "message": "esconder pop-up e parar seu carregamento"
-  },
-  "SC_ZOOMINOUT": {
-    "message": "Zoom mais/menos"
-  },
   "SC_PREFS": {
     "message": "Preferências"
   },
@@ -214,9 +190,6 @@
   },
   "SC_MFITH": {
     "message": "Dimensionar à altura"
-  },
-  "SC_SENDTO": {
-    "message": "Enviar imagem para..."
   },
   "OP_ZOOM": {
     "message": "Ctrl + botão direito do mouse em cima de uma imagem à coloca em um pop-up"
@@ -326,9 +299,6 @@
   "HZ_HISTORY": {
     "message": "Adicionar links já vistos ao histórico do navegador"
   },
-  "HZ_SC_HISTORY": {
-    "message": "Adicionar ou remover link do histórico"
-  },
   "IMPR_CLEAR_DATA": {
     "message": "Limpar dados antes de importar"
   },
@@ -391,12 +361,6 @@
   },
   "HZ_FZONPRESS_LONG": {
     "message": "pressionamento longo"
-  },
-  "HZ_SC_SAVE": {
-    "message": "salvar conteúdo do pop-up"
-  },
-  "HZ_SC_COPY": {
-    "message": "copiar URL (prima duas vezes para copiar o álbum inteiro)"
   },
   "SIV_CACHERES": {
     "message": "Conteúdo de cache"
@@ -518,12 +482,6 @@
   "HZ_FZTOOLBAR": {
     "message": "Mostrar barra de ferramentas"
   },
-  "HZ_SC_GALLERY": {
-    "message": "alternar modo galeria"
-  },
-  "SC_HIRES": {
-    "message": "alternar imagem de alta resolução"
-  },
   "TOOLBAR_IMG": {
     "message": "ao passar o mouse sobre a imagem"
   },
@@ -644,17 +602,11 @@
   "SC_MFITBOTH": {
     "message": "Ajustar a ambos"
   },
-  "HZ_SC_FRAMESTEP": {
-    "message": "Retroceder/avançar um quadro"
-  },
   "HZ_INVERTWHEEL": {
     "message": "Inverter a direção da roda do rato (volume e linha do tempo)"
   },
   "HZ_HIDECONTROLS_TIP": {
     "message": "<b>-1</b> - sempre oculto\n<b>0</b> - sempre visível\n<b>&gt;0</b> - ocultar após o tempo especificado (ms)\n\nTambém visível quando a reprodução está em pausa e enquanto a barra de espaço estiver pressionada. Pode ser alternado com Shift+Espaço."
-  },
-  "HZ_SC_CLEAR": {
-    "message": "para limpar uma tecla de atalho focada nesta página"
   },
   "HZ_SAVEDIR": {
     "message": "Pasta em Downloads para guardar"
@@ -667,9 +619,6 @@
   },
   "HZ_SCALEUP_TIP": {
     "message": "Também pode ser alternado com uma tecla de atalho."
-  },
-  "SC_TOGGSCALEUP": {
-    "message": "alternar para aumentar imagens pequenas para caber na janela"
   },
   "COPY_URL": {
     "message": "Copiar URL\nClique duas vezes: copiar o álbum inteiro"
@@ -712,9 +661,6 @@
   },
   "DOWNLOAD_START": {
     "message": "Baixando..."
-  },
-  "SC_COPY_IMG": {
-    "message": "copiar imagem ou quadro de vídeo para a área de transferência"
   },
   "ASYNC_RULES": {
     "message": "Forçar solicitações assíncronas"

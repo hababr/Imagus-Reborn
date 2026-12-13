@@ -164,30 +164,6 @@
   "HZ_WAITHIDE": {
     "message": "Attendre avant d'afficher un nouvel aperçu"
   },
-  "HZ_SC_TOGGLE": {
-    "message": "désactiver/activer pour le domaine actuel"
-  },
-  "HZ_SC_PRELOAD": {
-    "message": "Précharger manuellement les images"
-  },
-  "HZ_SC_FULLZOOM": {
-    "message": "Zoom maximum (<b>+ Shift</b> pour l'autre mode de déplacement)"
-  },
-  "HZ_SC_FULLSPACE": {
-    "message": "Activer/désactiver l'utilisation de tout l'espace disponible"
-  },
-  "HZ_SC_CAPTION": {
-    "message": "Afficher la légende (ou la cacher lorsque <b>Maj</b> est maintenu)"
-  },
-  "HZ_SC_OPEN": {
-    "message": "Ouvrir l'image dans un nouvel onglet (<b>+ Maj</b> pour un onglet en arrière plan, <b>+ Ctrl</b> pour une fenêtre contextuelle)"
-  },
-  "HZ_SC_RESET": {
-    "message": "Cacher l'aperçu et arrêter de charger son contenu"
-  },
-  "SC_ZOOMINOUT": {
-    "message": "Zoom avant / arrière"
-  },
   "SC_PREFS": {
     "message": "Préférences"
   },
@@ -217,9 +193,6 @@
   },
   "SC_MFITH": {
     "message": "Adapter à la hauteur"
-  },
-  "SC_SENDTO": {
-    "message": "Envoyer l'image vers..."
   },
   "OP_ZOOM": {
     "message": "Maj + Clic droit sur une image la place dans une pop-up"
@@ -350,9 +323,6 @@
   "HZ_HISTORY_TIP": {
     "message": "Cette option considère automatiquement le lien survolé comme visité, au moment où l'aperçu apparaît.\nPour les albums, vous devez avoir au moins vu les deux premières images.\nIl est possible d'ajouter les liens manuellement en utilisant un raccourci (voir plus bas). Si le lien est déjà dans l'historique, il sera alors supprimé.\n<b>Maj + raccourci</b> permet d'activer/désactiver cette option."
   },
-  "HZ_SC_HISTORY": {
-    "message": "Ajouter/Supprimer de l'historique"
-  },
   "IMPR_CLEAR_DATA": {
     "message": "Effacer les données avant d'importer"
   },
@@ -415,12 +385,6 @@
   },
   "HZ_FZONPRESS_LONG": {
     "message": "clic prolongé"
-  },
-  "HZ_SC_SAVE": {
-    "message": "enregistrer le contenu de l'aperçu"
-  },
-  "HZ_SC_COPY": {
-    "message": "copier l'URL (appuyer deux fois pour copier le texte de la légende)"
   },
   "SIV_CACHERES": {
     "message": "Mettre le contenu traité dans le cache"
@@ -517,12 +481,6 @@
   },
   "HZ_FZTOOLBAR": {
     "message": "Afficher la barre d'outils"
-  },
-  "HZ_SC_GALLERY": {
-    "message": "basculer en mode galerie"
-  },
-  "SC_HIRES": {
-    "message": "basculer l'image haute résolution"
   },
   "TOOLBAR_IMG": {
     "message": "en survolant l'image"
@@ -644,17 +602,11 @@
   "SC_MFITBOTH": {
     "message": "Ajuster aux deux"
   },
-  "HZ_SC_FRAMESTEP": {
-    "message": "Reculer/avancer d’une image"
-  },
   "HZ_INVERTWHEEL": {
     "message": "Inverser le sens de la molette de la souris (volume et barre de lecture)"
   },
   "HZ_HIDECONTROLS_TIP": {
     "message": "<b>-1</b> - toujours masqué\n<b>0</b> - toujours visible\n<b>&gt;0</b> - masquer après le délai spécifié (ms)\n\nÉgalement visible lorsque la lecture est en pause et lorsque la barre d'espace est maintenue enfoncée. Peut être activé ou désactivé avec Maj+Espace."
-  },
-  "HZ_SC_CLEAR": {
-    "message": "pour effacer un raccourci clavier ciblé sur cette page"
   },
   "HZ_SAVEDIR": {
     "message": "Dossier dans Téléchargements pour enregistrer"
@@ -667,9 +619,6 @@
   },
   "HZ_SCALEUP_TIP": {
     "message": "Peut également être basculé avec un raccourci clavier."
-  },
-  "SC_TOGGSCALEUP": {
-    "message": "basculer l'échelle des petites images pour les adapter à la fenêtre"
   },
   "COPY_URL": {
     "message": "Copier l’URL\nDouble-clic : copier l’album entier"
@@ -712,9 +661,6 @@
   },
   "DOWNLOAD_START": {
     "message": "Téléchargement..."
-  },
-  "SC_COPY_IMG": {
-    "message": "copier une image ou une image vidéo dans le presse-papiers"
   },
   "ASYNC_RULES": {
     "message": "Forcer les requêtes asynchrones"

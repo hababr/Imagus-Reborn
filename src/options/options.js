@@ -317,9 +317,6 @@ var load = function () {
             });
             fld.value = fld.defValue = shosts.join("\n");
 
-        } else if (pref[0] === "keys") {
-            m = pref[1].replace("-", "_");
-            if (prefs.keys[m] !== void 0) fld.value = fld.defValue = prefs.keys[m];
         } else if (prefs[pref[0]] && prefs[pref[0]][pref[1]] !== void 0) {
             fld_type = fld.getAttribute("type") || "text";
             if (fld.type !== fld_type) fld_type = fld.type;
@@ -352,13 +349,10 @@ var load = function () {
             }
         }
     }
-
-    const fzExtra = [cfg.keys.mOrig, cfg.keys.mFit, cfg.keys.mFitBoth, cfg.keys.mFitW, cfg.keys.mFitH, cfg.keys.mZoomLock].filter(Boolean).map(k => `<b>${k}</b>`).join(", ");
-    document.querySelector("label[for='keys_hz-fullZm'] .extra").innerHTML = fzExtra ? ", " + fzExtra : "";
 };
 
 var save = async function () {
-    var i, m, fld, fldType, host, shidx, shosts, pref;
+    var i, fld, fldType, host, shidx, shosts, pref;
     var fields = document.querySelectorAll("input[name*=_], select[name*=_], textarea[name*=_]");
     var prefs = {};
     var rgxNewLine = /[\r\n]+/;
@@ -398,9 +392,6 @@ var save = async function () {
                         el.op + (el.rules || el.opts || "") + ":" + el.url;
                 })
                 .join("\n");
-        } else if (pref[0] === "keys") {
-            m = pref[1].replace("-", "_");
-            prefs.keys[m] = fld.value;
         } else if (prefs[pref[0]]) {
             fldType = fld.getAttribute("type");
             if (fldType === "checkbox") prefs[pref[0]][pref[1]] = fld.checked;
@@ -411,11 +402,11 @@ var save = async function () {
             } else prefs[pref[0]][pref[1]] = fld.value;
         }
     }
-    // to avoid conflicts with EXTENSION
-    prefs.keys.hz_open = "";
+    prefs.keybindings = ShortcutEditor.getOverrides();
 
     await chrome.runtime.sendMessage({ cmd: "savePrefs", prefs: prefs });
     await readCfg();
+    ShortcutEditor.load(cfg.keybindings);
     applyCustomCssOptions();
     updateSavedValues();
 };
@@ -436,8 +427,8 @@ var download = function (data, filename, exportAsText) {
 };
 
 var prefs = function (data, options, ev) {
-    var i,
-        pref_keys = ["hz", "keys", "tls", "grants", "grantUrls"];
+    // LEGACY-KEYS: `keys` is still exported, so older versions can import the file
+    var pref_keys = ["hz", "keybindings", "keys", "tls", "grants", "grantUrls"];
     if (typeof data === "object") {
         if (JSON.stringify(data) === "{}") return false;
         if ((options || {}).clear) chrome.runtime.sendMessage({ cmd: "cfg_del", keys: Object.keys(data) });
@@ -446,7 +437,7 @@ var prefs = function (data, options, ev) {
         return;
     }
     data = {};
-    for (i = 0; i < 5; ++i) if (pref_keys[i] in cfg) data[pref_keys[i]] = cfg[pref_keys[i]];
+    for (const key of pref_keys) if (key in cfg) data[key] = cfg[key];
     download(JSON.stringify(data, null, 2), app.name + "-conf.json", ev.ctrlKey);
 };
 
@@ -454,6 +445,7 @@ function onValueChange (e) {
     if (e.stopPropagation) e.stopPropagation();
     var t = e.target;
     if (t.id === 'sieve_search' || t.id === 'options_search') return;
+    if (t.closest?.("#shortcut_editor")) return;
 
     const id = t.id || t.name || t.dataset.id;
     if (!id) return;
@@ -519,7 +511,7 @@ function optionsPageSearch() {
         $("sieve_sec").style.display = $("info_sec").style.display = "none";
         $("nav_menu").querySelectorAll("a.active").forEach(a => a.classList.remove("active"));
 
-        var rows = document.querySelectorAll("#settings_sec .prow, #tools_sec .prow, #grants_sec .prow, .sub_shortcuts li");
+        var rows = document.querySelectorAll("#settings_sec .prow, #tools_sec .prow, #grants_sec .prow, .sub_shortcuts li, .shortcut-row");
         for (var i = 0; i < rows.length; i++) {
             var row = rows[i];
             var text = (row.textContent || "") + " " +
@@ -533,6 +525,7 @@ function optionsPageSearch() {
             var matched = regex.test(text);
             row.classList[matched ? "remove" : "add"]("hidden");
         }
+        document.querySelectorAll(".shortcut-group").forEach(group => group.classList.toggle("hidden", !group.querySelector(".shortcut-row:not(.hidden)")));
     } catch (e) {
         input.style.color = "red";
     }
@@ -544,7 +537,7 @@ function clearOptionsSearch() {
     if (!input) return;
 
     var hiddenRows =
-        document.querySelectorAll("#settings_sec .prow.hidden, #tools_sec .prow.hidden, #grants_sec .prow.hidden, .sub_shortcuts li.hidden");
+        document.querySelectorAll("#settings_sec .prow.hidden, #tools_sec .prow.hidden, #grants_sec .prow.hidden, .sub_shortcuts li.hidden, .shortcut-row.hidden, .shortcut-group.hidden");
     var wasSearching = !!input.value || !!hiddenRows.length;
     input.value = "";
     input.style.color = "";
@@ -705,36 +698,6 @@ window.addEventListener(
             $("options_search").focus();
         });
 
-        function keyHandler(e) {
-            var key = shortcut.key(e, true)[0];
-            if (e.repeat || !e.target.name?.startsWith("keys_") || e.ctrlKey || e.altKey || e.metaKey || !key ||
-                (key[0] === "F" && key[1]) // F1-12 key
-            ) {
-                return;
-            }
-            e.stopPropagation();
-            e.preventDefault();
-            color_trans(e.target, null);
-            var keys = document.body.querySelectorAll('input[name^="keys_"]');
-            for (var i = 0; i < keys.length; ++i) {
-                if (keys[i].value.toUpperCase() === key.toUpperCase() &&
-                    e.target !== keys[i] && e.target.dataset.altshift === keys[i].dataset.altshift)
-                {
-                    color_trans(e.target, "red");
-                    color_trans(keys[i], "red");
-                    return false;
-                }
-            }
-            if (e.code === 'Escape') {
-                if (!e.target.value) e.target.blur();
-                key = "";
-            }
-            e.target.value = key;
-            document.forms[0].onchange(e);
-        }
-        document.forms[0].addEventListener("keydown", keyHandler, false);
-        document.forms[0].addEventListener("mousedown", keyHandler, false);
-
         document.forms[0].addEventListener(
             "contextmenu",
             function (e) {
@@ -846,6 +809,10 @@ window.addEventListener(
 
         await readCfg();
         load();
+        ShortcutEditor.init($("shortcut_editor"));
+        ShortcutEditor.load(cfg.keybindings);
+        $("hz_singleArrowTimeJumpInAlbum").addEventListener("change", ShortcutEditor.render);
+        document.querySelector('[name="hz_actTrigger"]').addEventListener("change", ShortcutEditor.render);
         applyCustomCssOptions();
 
         const { active_options_page } = await chrome.storage.local.get("active_options_page");

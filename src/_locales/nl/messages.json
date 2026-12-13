@@ -164,30 +164,6 @@
   "HZ_WAITHIDE": {
     "message": "Wachten voor het starten met een andere zoom"
   },
-  "HZ_SC_TOGGLE": {
-    "message": "uitschakelen/inschakelen voor het huidige domein"
-  },
-  "HZ_SC_PRELOAD": {
-    "message": "handmatig afbeeldingen van tevoren laden"
-  },
-  "HZ_SC_FULLZOOM": {
-    "message": "volledige zoommodus (<b>+ Shift</b> voor de andere verplaatsingsmodus)"
-  },
-  "HZ_SC_FULLSPACE": {
-    "message": "schakelen tussen het gebruik van alle beschikbare ruimte"
-  },
-  "HZ_SC_CAPTION": {
-    "message": "onderschrift wrappen (of verbergen wanneer <b>Shift</b> wordt ingedrukt)"
-  },
-  "HZ_SC_OPEN": {
-    "message": "afbeelding in nieuwe tab openen (<b>+ Shift</b> voor achtergrond tab, <b>+ Ctrl</b> voor pop-up)"
-  },
-  "HZ_SC_RESET": {
-    "message": "pop-up verbergen en het laden van de huidige media stoppen"
-  },
-  "SC_ZOOMINOUT": {
-    "message": "In-/uitzoomen"
-  },
   "SC_PREFS": {
     "message": "Voorkeuren"
   },
@@ -217,9 +193,6 @@
   },
   "SC_MFITH": {
     "message": "Hoogte passend maken"
-  },
-  "SC_SENDTO": {
-    "message": "Afbeelding sturen naar..."
   },
   "OP_ZOOM": {
     "message": "Ctrl + Rechts klik op een afbeelding opent hem in een pop-up"
@@ -350,9 +323,6 @@
   "HZ_HISTORY_TIP": {
     "message": "Markeert automatisch de zwevende link als bezocht wanneer de pop-up zichtbaar wordt.\nBij albums moeten minimaal de eerste twee items bekeken worden.\nHet is mogelijk om links handmatig te markeren met de snelkoppeling (zie hieronder). Als de link al in de geschiedenis staat, wordt deze verwijderd.\n<b>Shift + sneltoets</b> schakelt deze optie direct in/uit."
   },
-  "HZ_SC_HISTORY": {
-    "message": "aan geschiedenis toevoegen / verwijderen van geschiedenis"
-  },
   "IMPR_CLEAR_DATA": {
     "message": "Gegevens verwijderen voor het importeren"
   },
@@ -415,12 +385,6 @@
   },
   "HZ_FZONPRESS_LONG": {
     "message": "ingedrukt houden"
-  },
-  "HZ_SC_SAVE": {
-    "message": "sla pop-up content op"
-  },
-  "HZ_SC_COPY": {
-    "message": "URL kopiëren (tweemaal drukken om de bijschrifttekst te kopiëren)"
   },
   "SIV_CACHERES": {
     "message": "Cache opgeloste content"
@@ -517,12 +481,6 @@
   },
   "HZ_FZTOOLBAR": {
     "message": "Werkbalk tonen"
-  },
-  "HZ_SC_GALLERY": {
-    "message": "schakel de galerijmodus in"
-  },
-  "SC_HIRES": {
-    "message": "hoge resolutie afbeelding schakelen"
   },
   "TOOLBAR_IMG": {
     "message": "wanneer u de afbeelding beweegt"
@@ -644,17 +602,11 @@
   "SC_MFITBOTH": {
     "message": "Aan beide aanpassen"
   },
-  "HZ_SC_FRAMESTEP": {
-    "message": "Eén frame achteruit/vooruit"
-  },
   "HZ_INVERTWHEEL": {
     "message": "Richting van het muiswiel omkeren (volume en tijdlijn)"
   },
   "HZ_HIDECONTROLS_TIP": {
     "message": "<b>-1</b> - altijd verborgen\n<b>0</b> - altijd zichtbaar\n<b>&gt;0</b> - verbergen na de opgegeven tijd (ms)\n\nOok zichtbaar tijdens pauzeren en wanneer de spatiebalk wordt ingedrukt gehouden. Kan worden in- of uitgeschakeld met Shift+Spatie."
-  },
-  "HZ_SC_CLEAR": {
-    "message": "om een ​​gerichte sneltoets op deze pagina te wissen"
   },
   "HZ_SAVEDIR": {
     "message": "Map in Downloads om op te slaan"
@@ -667,9 +619,6 @@
   },
   "HZ_SCALEUP_TIP": {
     "message": "Kan ook worden geschakeld met een sneltoets."
-  },
-  "SC_TOGGSCALEUP": {
-    "message": "schakel kleine afbeeldingen op om in het venster te passen"
   },
   "COPY_URL": {
     "message": "URL kopiëren\nDubbelklik: heel album kopiëren"
@@ -712,9 +661,6 @@
   },
   "DOWNLOAD_START": {
     "message": "Downloaden..."
-  },
-  "SC_COPY_IMG": {
-    "message": "kopieer afbeelding of videoframe naar klembord"
   },
   "ASYNC_RULES": {
     "message": "Forceer asynchrone verzoeken"

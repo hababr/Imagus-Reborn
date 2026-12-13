@@ -472,23 +472,6 @@ output {
 h3 {
     clear: left;
 }
-.shortcuts {
-    column-count: 2;
-    column-gap: 50px;
-    padding: 10px 30px;
-}
-.shortcuts > label {
-    display: block;
-}
-.shortcuts > label:hover input {
-    border: 1px solid #aaa;
-}
-.shortcuts input,
-.sub_shortcuts input {
-    text-align: center;
-    width: 50px;
-    box-shadow: 1px 1px 0 0 #8080804d;
-}
 .sub_shortcuts li {
     line-height: 200%;
 }
@@ -931,4 +914,362 @@ section.warning {
 }
 #sieve_container.moving .move-target {
   display: block;
+}
+/* Shortcut editor (shortcuts.js) */
+.shortcut-editor {
+    margin: 4px 30px 30px 30px;
+}
+.shortcut-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+/* A text field with buttons inside its trailing edge: the search field, and an action row's
+   listening field (`.shortcut-recorder`). */
+.shortcut-field {
+    position: relative;
+    display: inline-flex;
+}
+.shortcut-toolbar input[type="search"] {
+    width: 260px;
+    /* room for the clear and key-search buttons */
+    padding: 4px 48px 4px 6px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+.shortcut-recorder > input {
+    width: 250px;
+    /* room for the stop button */
+    padding: 4px 28px 4px 6px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+/* while the search filters the list */
+.shortcut-toolbar input[type="search"].filtering {
+    background: #eef4ff;
+}
+/* the browser's own clear button, where there is one, would duplicate ours */
+.shortcut-toolbar input[type="search"]::-webkit-search-cancel-button {
+    appearance: none;
+}
+/* Zero width, with the buttons packed at the end, so they overflow to the left: the group stays
+   anchored at the field's right edge and grows leftward when the clear button appears. */
+.shortcut-field-accessories {
+    position: relative;
+    right: 7px;
+    width: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+.shortcut-editor .shortcut-field-accessories button {
+    border: 0;
+    background: none;
+    /* horizontal spacing comes from .shortcut-before-divider, or the record button's own rule */
+    padding-top: 0;
+    padding-bottom: 2px;
+    color: #666;
+    font-size: 1.3em;
+}
+.shortcut-editor .shortcut-field-accessories button:hover {
+    border: 0;
+    color: #000;
+}
+.shortcut-editor .shortcut-field-accessories button[hidden] {
+    display: none;
+}
+/* a field listening for a key */
+.shortcut-field > input.recording {
+    border-color: #1155ef;
+    box-shadow: 0 0 0 2px #1155ef55;
+}
+.shortcut-toolbar-spacer {
+    flex: 1;
+}
+.shortcut-reset-section {
+    margin-top: 32px;
+}
+.shortcut-toolbar button,
+.shortcut-row button,
+.shortcut-reset-section button {
+    cursor: pointer;
+    background: linear-gradient(180deg, #fff, #f5f5f5);
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    padding: 4px 6px;
+}
+.shortcut-toolbar button:hover:not(:disabled),
+.shortcut-row button:hover:not(:disabled),
+.shortcut-reset-section button:hover {
+    border-color: #aaa;
+}
+.shortcut-toolbar button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+.shortcut-reset-section > p {
+    margin: 0 0 8px;
+}
+.shortcut-reset-all {
+    color: #c00;
+}
+/* The record button: its icon is a small shape with an inner shadow, so it looks faintly pressed
+   in.  Inside a field it has no bezel, and an engraved divider sits to its left; in an action
+   row it has the row buttons' bezel.  The icon is a red dot, which becomes a square in the text
+   color while listening.  Kept subtle so it suits every browser's field styling. */
+.shortcut-record-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+/* A labeled record button ("Add" in each action row): the icon sits in a wrapper with the same
+   spacing as the search field's record button, so the shared divider below falls between them. */
+.shortcut-record-glyph {
+    position: relative;
+    display: inline-flex;
+}
+.shortcut-editor .shortcut-field-accessories .shortcut-record-button,
+.shortcut-record-glyph {
+    margin-left: 6px;
+    padding: 2px 3px;
+}
+.shortcut-record-icon {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background-color: hsl(8, 85%, 30%);
+    box-shadow:
+        inset 0  1px 1.5px rgba(  0,   0,   0, 0.60),
+        inset 0 -1px 1.0px rgba(255, 255, 255, 0.75);
+    transition: border-radius 0.15s ease, background-color 0.15s ease;
+}
+.shortcut-record-button:hover .shortcut-record-icon {
+    background-color: hsl(8, 95%, 52%);
+}
+.shortcut-record-button.listening .shortcut-record-icon {
+    border-radius: 1.5px;
+    background-color: #444;
+    box-shadow:
+        inset 0  1px 1.5px rgba(  0,   0,   0, 0.75),
+        inset 0 -1px 1.0px rgba(255, 255, 255, 0.5);
+}
+/* Even horizontal spacing for what sits just before an engraved divider: the search field's
+   clear button, and the label of a labeled record button ("Add"). */
+.shortcut-editor .shortcut-before-divider {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+/* the engraved divider: in a field, before its record button; in a labeled record button,
+   between the label and the icon */
+.shortcut-field-accessories .shortcut-record-button::before,
+.shortcut-record-glyph::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: -2px;
+    bottom: -2px;
+    width: 0.5px;
+    background: rgba(0, 0, 0, 0.333);
+    box-shadow: 0.5px 0.5px 0 rgba(255, 255, 255, 0.95);
+}
+/* the editor's headings: each action group's, and the Reset Shortcuts section's */
+.shortcut-heading {
+    margin: 12px 0 4px;
+    font-size: 13px;
+    color: #555;
+    border-bottom: 1px solid #eee;
+}
+.shortcut-row {
+    display: grid;
+    grid-template-columns: 1.2em minmax(260px, 340px) 1fr;
+    align-items: start;
+    gap: 2px 10px;
+    padding: 3px 4px;
+    border-radius: 3px;
+}
+.shortcut-row:hover {
+    background-color: #f0f8ff;
+}
+.shortcut-context {
+    display: block;
+    font-size: 11px;
+    color: #888;
+}
+/* Explains each default binding with its own context, under the row's shortcuts.  Size
+   containment keeps its natural width from widening the page (whose sections size to their
+   content); it wraps to the shortcuts column instead. */
+.shortcut-binding-notes {
+    margin-top: 4px;
+    contain: inline-size;
+    font-size: 11px;
+    color: #888;
+}
+.shortcut-bindings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+/* The record button for a new shortcut sits at the right end of the bindings, and appears only
+   while the row is hovered or has keyboard focus.  It fades instead of hiding, so it stays in the
+   tab order.  Its listening field takes the same spot. */
+.shortcut-bindings > .shortcut-add,
+.shortcut-bindings > .shortcut-recorder {
+    margin-left: auto;
+}
+.shortcut-bindings > .shortcut-add {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    padding-left: 2px;
+    padding-right: 5px;
+}
+.shortcut-row:hover .shortcut-bindings > .shortcut-add,
+.shortcut-row:focus-within .shortcut-bindings > .shortcut-add {
+    opacity: 1;
+}
+.shortcut-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 2px 0 6px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    box-shadow: 1px 1px 0 0 #8080804d;
+    background: #fff;
+    white-space: nowrap;
+}
+.shortcut-chip kbd {
+    font: inherit;
+}
+/* a binding the user just recorded again, which the action already has */
+.shortcut-chip.flash {
+    animation: shortcut-chip-flash 0.9s ease-out;
+}
+@keyframes shortcut-chip-flash {
+    0%, 40% {
+        background-color: #fff3b0;
+        border-color: #d9a400;
+    }
+}
+.shortcut-row .shortcut-remove {
+    border: 0;
+    background: none;
+    color: #999;
+    padding: 0 3px;
+}
+.shortcut-row .shortcut-remove:hover {
+    color: #c00;
+}
+.shortcut-row .shortcut-reset {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: #1155ef;
+}
+.shortcut-row .shortcut-reset:hover:not(:disabled) {
+    color: #000;
+}
+.shortcut-row .shortcut-reset:disabled {
+    visibility: hidden;
+}
+.shortcut-empty {
+    color: #888;
+}
+/* a filter menu that's narrowing the list, tinted like the search field when it filters */
+.shortcut-toolbar select.filtering {
+    background-image: none;
+    background-color: #eef4ff;
+}
+/* the counts line under the toolbar, which takes no space while there's nothing to count */
+.shortcut-summary {
+    margin: -2px 0 8px;
+    color: #888;
+}
+.shortcut-summary:empty {
+    display: none;
+}
+.shortcut-editor .shortcut-summary-link {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: #1155ef;
+}
+.shortcut-editor .shortcut-summary-link:hover {
+    text-decoration: underline;
+}
+.shortcut-editor .shortcut-summary-link.conflicting {
+    color: #c00;
+}
+.shortcut-editor .shortcut-summary-link.shared {
+    color: #8a5a00;
+}
+.shortcut-chip.conflict {
+    border-color: #d33;
+    background: #fff0f0;
+}
+.shortcut-chip.overlap {
+    border-color: #e0a030;
+    background: #fff8e8;
+}
+/* a binding whose key is shared, on the side that takes priority; the shadowed side is marked
+   with its finding's severity (`conflict` or `overlap`, which users see as "shared") */
+.shortcut-chip.takes-priority {
+    border-style: dashed;
+}
+/* A finding, in its row's issues: its explanation, then its fix buttons on their own line. */
+.shortcut-finding {
+    margin: 4px 0 6px 14px;
+}
+.shortcut-finding-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 3px;
+}
+/* A row's conflicts and shared keys, collapsed unless expanded (or the status menu shows actions by
+   their issues).  The heading is gray, with each kind's count in that kind's color.  Size
+   containment keeps long explanations from widening the page; they wrap to the row instead. */
+.shortcut-issues {
+    grid-column: 2 / -1;
+    margin: 0 0 2px 12px;
+    font-size: 12px;
+    contain: inline-size;
+}
+.shortcut-issues > summary {
+    color: #666;
+    cursor: pointer;
+    /* the native disclosure triangle gives way to the chevron below */
+    list-style: none;
+}
+.shortcut-issues > summary::-webkit-details-marker {
+    display: none;
+}
+/* a chevron drawn from two borders: pointing down while collapsed, up while expanded */
+.shortcut-issues > summary::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin: 0 7px 2px 2px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+}
+.shortcut-issues[open] > summary::before {
+    margin-bottom: -1px;
+    transform: rotate(-135deg);
+}
+.shortcut-issues-conflicts {
+    color: #c00;
+}
+.shortcut-issues-shared {
+    color: #8a5a00;
+}
+.shortcut-finding.conflict > .shortcut-finding-message {
+    color: #c00;
+}
+.shortcut-finding.overlap > .shortcut-finding-message {
+    color: #8a5a00;
 }

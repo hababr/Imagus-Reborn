@@ -83,9 +83,6 @@
   "HZ_HIRES": {
     "message": "Prefer images with higher resolution"
   },
-  "SC_HIRES": {
-    "message": "toggle high resolution image"
-  },
   "HZ_HIRES_TIP": {
     "message": "Many hosts provide different sizes for the same image. The filters are able to create URLs for these images, and mark them as high (usually the original image) and low (mid-sized images, around 800-1024px) resolution.\nIf this option is un-checked, then by default the low resolution will be shown, but switching between resolutions is possible at any time with the Tab key (or only in full-zoom by clicking on the dimensions in the caption).\nIf showing image dimensions on caption is enabled, then the color of the dimensions (depending on the style of the caption) will be cyan or red for low resolution, indicating that (maybe) there is a larger image."
   },
@@ -191,33 +188,6 @@
   "HZ_WAITHIDE": {
     "message": "Wait before start another zoom"
   },
-  "HZ_SC_TOGGLE": {
-    "message": "disable/enable for the current domain"
-  },
-  "HZ_SC_PRELOAD": {
-    "message": "manually preload images"
-  },
-  "HZ_SC_FULLZOOM": {
-    "message": "full-zoom mode (<b>+ Shift</b> for the other move mode)"
-  },
-  "HZ_SC_FULLSPACE": {
-    "message": "toggle using all available space"
-  },
-  "HZ_SC_GALLERY": {
-    "message": "toggle gallery mode"
-  },
-  "HZ_SC_CAPTION": {
-    "message": "wrap caption (or hide it when <b>Shift</b> is held)"
-  },
-  "HZ_SC_OPEN": {
-    "message": "open image in new tab (<b>+ Shift</b> for background tab, <b>+ Ctrl</b> for popup)"
-  },
-  "HZ_SC_RESET": {
-    "message": "hide the pop-up and stop loading its content"
-  },
-  "SC_ZOOMINOUT": {
-    "message": "Zoom in / out"
-  },
   "SC_PREFS": {
     "message": "Preferences"
   },
@@ -253,12 +223,6 @@
   },
   "SC_MZOOMLOCK": {
     "message": "Zoom lock"
-  },
-  "SC_TOGGSCALEUP": {
-    "message": "toggle scale up small images to fit window"
-  },
-  "SC_SENDTO": {
-    "message": "Send image to..."
   },
   "SC_SCRLVIDWITHKEY": {
     "message": "Ctrl must be held to scroll video"
@@ -398,9 +362,6 @@
   "COPY_URLS_DONE": {
     "message": "All URLs copied"
   },
-  "SC_COPY_IMG": {
-    "message": "copy image or video frame to clipboard"
-  },
   "COPY_IMG": {
     "message": "Copy image"
   },
@@ -426,7 +387,7 @@
     "message": "Fullscreen"
   },
   "SC_FULLSCREEN": {
-    "message": "toggle fullscreen"
+    "message": "Toggle fullscreen"
   },
   "GOTO_SEARCH": {
     "message": "Goto / Search"
@@ -487,9 +448,6 @@
   },
   "HZ_HISTORY_TIP": {
     "message": "Automatically marks the hovered link as visited when the pop-up becomes visible.\nIn case of albums, at least the first two items must be viewed.\nIt's possible to mark links manually by using the shortcut (see below). If the link is already in the history, then it will be removed.\n<b>Shift + shortcut key</b> will enable/disable this option on demand."
-  },
-  "HZ_SC_HISTORY": {
-    "message": "add or remove to/from history"
   },
   "IMPR_CLEAR_DATA": {
     "message": "Clear data before importing"
@@ -565,12 +523,6 @@
   },
   "HZ_FZONPRESS_LONG": {
     "message": "long-press"
-  },
-  "HZ_SC_SAVE": {
-    "message": "save pop-up content"
-  },
-  "HZ_SC_COPY": {
-    "message": "copy URL (press twice to copy the caption text)"
   },
   "SIV_CACHERES": {
     "message": "Cache resolved content"
@@ -710,12 +662,6 @@
   "SIV_RULES_CNT": {
     "message": "Total rules count (count of active)"
   },
-  "HZ_SC_FRAMESTEP": {
-    "message": "Backward/forward one frame"
-  },
-  "HZ_SC_CLEAR": {
-    "message": "to clear a focused hotkey on this page"
-  },
   "HZ_SAVEDIR": {
     "message": "Folder in Downloads to save to"
   },
@@ -736,5 +682,518 @@
   },
   "HZ_CURSORHINTS": {
     "message": "Show mouse wheel action hints"
+  },
+  "SC_ACTION_POPUP_CANCEL": {
+    "message": "Cancel a pop-up that hasn't appeared yet"
+  },
+  "SC_ACTION_MEDIA_PLAY_PAUSE": {
+    "message": "Play or pause (hold for double speed)"
+  },
+  "SC_ACTION_GENERAL_PRELOAD": {
+    "message": "Preload this page's images"
+  },
+  "SC_ACTION_GENERAL_TOGGLE_SITE": {
+    "message": "Turn Imagus on or off for this site"
+  },
+  "SC_ACTION_SAVE_SAVE": {
+    "message": "Save"
+  },
+  "SC_ACTION_SAVE_COPY_IMAGE": {
+    "message": "Copy the image or video frame"
+  },
+  "SC_ACTION_SAVE_COPY_URL": {
+    "message": "Copy the URL (press twice for the caption)"
+  },
+  "SC_ACTION_VIEW_ZOOM_IN": {
+    "message": "Zoom in"
+  },
+  "SC_ACTION_VIEW_ZOOM_OUT": {
+    "message": "Zoom out"
+  },
+  "SC_ACTION_ALBUM_GRID": {
+    "message": "Show or hide the album grid"
+  },
+  "SC_ACTION_VIEW_HI_RES": {
+    "message": "Switch between high and low resolution"
+  },
+  "SC_ACTION_VIEW_HI_RES_DEFAULT": {
+    "message": "Switch resolution, and flip the default until the page reloads"
+  },
+  "SC_ACTION_POPUP_HIDE": {
+    "message": "Hide the pop-up and stop loading"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM": {
+    "message": "Enter or leave full-zoom"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM_OTHER_MODE": {
+    "message": "Enter full-zoom in the other move mode, or switch modes"
+  },
+  "SC_ACTION_MEDIA_CONTROLS": {
+    "message": "Show or hide the player controls"
+  },
+  "SC_ACTION_MEDIA_FORWARD": {
+    "message": "Forward 5 seconds"
+  },
+  "SC_ACTION_MEDIA_BACK": {
+    "message": "Back 5 seconds"
+  },
+  "SC_ACTION_MEDIA_FORWARD_LONG": {
+    "message": "Forward 15 seconds"
+  },
+  "SC_ACTION_MEDIA_BACK_LONG": {
+    "message": "Back 15 seconds"
+  },
+  "SC_ACTION_MEDIA_VOLUME_UP": {
+    "message": "Volume up"
+  },
+  "SC_ACTION_MEDIA_VOLUME_DOWN": {
+    "message": "Volume down"
+  },
+  "SC_ACTION_MEDIA_FASTER": {
+    "message": "Faster"
+  },
+  "SC_ACTION_MEDIA_SLOWER": {
+    "message": "Slower"
+  },
+  "SC_ACTION_ALBUM_NEXT": {
+    "message": "Next item"
+  },
+  "SC_ACTION_ALBUM_PREVIOUS": {
+    "message": "Previous item"
+  },
+  "SC_ACTION_ALBUM_FORWARD5": {
+    "message": "Forward 5 items"
+  },
+  "SC_ACTION_ALBUM_BACK5": {
+    "message": "Back 5 items"
+  },
+  "SC_ACTION_ALBUM_FIRST": {
+    "message": "First item"
+  },
+  "SC_ACTION_ALBUM_LAST": {
+    "message": "Last item"
+  },
+  "SC_ACTION_ALBUM_JUMP": {
+    "message": "Go to an item number, or search the captions"
+  },
+  "SC_ACTION_MEDIA_NEXT_FRAME": {
+    "message": "Next frame (audio: forward 4 seconds)"
+  },
+  "SC_ACTION_MEDIA_PREVIOUS_FRAME": {
+    "message": "Previous frame (audio: back 4 seconds)"
+  },
+  "SC_ACTION_VIEW_SCALE_UP": {
+    "message": "Turn scaling up small images on or off"
+  },
+  "SC_ACTION_VIEW_FULL_SPACE": {
+    "message": "Turn using all available space on or off"
+  },
+  "SC_ACTION_CAPTION_WRAP": {
+    "message": "Wrap or unwrap the caption"
+  },
+  "SC_ACTION_CAPTION_CYCLE": {
+    "message": "Cycle what the caption shows"
+  },
+  "SC_ACTION_GENERAL_HISTORY": {
+    "message": "Add to or remove from history"
+  },
+  "SC_ACTION_GENERAL_AUTO_HISTORY": {
+    "message": "Turn automatic history on or off until the page reloads"
+  },
+  "SC_ACTION_OPEN_SEND_TO": {
+    "message": "Send the image to the marked sites"
+  },
+  "SC_ACTION_OPEN_SEND_TO_BACKGROUND": {
+    "message": "Send the image to the marked sites, in background tabs"
+  },
+  "SC_ACTION_OPEN_TAB": {
+    "message": "Open in a new tab"
+  },
+  "SC_ACTION_OPEN_BACKGROUND_TAB": {
+    "message": "Open in a background tab"
+  },
+  "SC_ACTION_OPEN_WINDOW": {
+    "message": "Open in a popup window"
+  },
+  "SC_ACTION_MEDIA_MUTE": {
+    "message": "Mute or unmute"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_START": {
+    "message": "Jump to the start"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_PERCENT": {
+    "message": "Jump to $1%",
+    "description": "$1 is a percentage of the video's length: 10, 20, … 90."
+  },
+  "SC_GROUP_POPUP": {
+    "message": "Pop-up",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_VIEW": {
+    "message": "View and Full-Zoom",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_ALBUM": {
+    "message": "Album",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_MEDIA": {
+    "message": "Video and Audio",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_CAPTION": {
+    "message": "Caption",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_SAVE": {
+    "message": "Save and Copy",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_OPEN": {
+    "message": "Open and Send",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_GENERAL": {
+    "message": "General",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_NOTE_SEEK_IN_ALBUMS": {
+    "message": "in albums, only when “Use single Right/\u2060Left keys to seek videos in albums” is on",
+    "description": "Explains when Right/Left (and Shift+Right/Left) seek a video in an album; shown as \"Right: …\".  Quotes the option SC_SINGLE_ARROW_SEEK, so keep the two in step.  The invisible word joiner after the slash keeps \"Right/Left\" on one line."
+  },
+  "SC_KEY_MIDDLE_BUTTON": {
+    "message": "Middle click",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_BACK_BUTTON": {
+    "message": "Back button",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_FORWARD_BUTTON": {
+    "message": "Forward button",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_BACKSPACE": {
+    "message": "Backspace",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_TAB": {
+    "message": "Tab",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_ESC": {
+    "message": "Esc",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_SPACE": {
+    "message": "Space",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_ENTER": {
+    "message": "Enter",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_INSERT": {
+    "message": "Insert",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_DELETE": {
+    "message": "Delete",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_HOME": {
+    "message": "Home",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_END": {
+    "message": "End",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_PAGE_UP": {
+    "message": "Page Up",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_PAGE_DOWN": {
+    "message": "Page Down",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_LEFT": {
+    "message": "Left",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_UP": {
+    "message": "Up",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_RIGHT": {
+    "message": "Right",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_DOWN": {
+    "message": "Down",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_CTRL": {
+    "message": "Ctrl",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_SHIFT": {
+    "message": "Shift",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_ALT": {
+    "message": "Alt",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_META": {
+    "message": "Meta",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_OPTION": {
+    "message": "Option",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_COMMAND": {
+    "message": "Cmd",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_TAP": {
+    "message": "$1 (tap)",
+    "description": "A shortcut made by tapping a modifier key by itself.  $1 is the key, such as \"Shift\"."
+  },
+  "SC_CONTEXT_PENDING": {
+    "message": "Pending pop-up",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_POPUP": {
+    "message": "Pop-up",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_VISIBLE": {
+    "message": "Shown pop-up",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_FULL_ZOOM": {
+    "message": "Full-zoom",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_ALBUM": {
+    "message": "Album",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_VIDEO": {
+    "message": "Video/audio",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_IMAGE": {
+    "message": "Image",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_SINGLE_ARROW_SEEK": {
+    "message": "Single-arrow seeking",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_NOT": {
+    "message": "not $1",
+    "description": "Negates a context, e.g., \"not Full-zoom\"."
+  },
+  "SC_CONTEXT_OR": {
+    "message": "or",
+    "description": "Joins two contexts, e.g., \"not Album, or Single-arrow seeking\"."
+  },
+  "SC_NOTE_ONLY_WHEN": {
+    "message": "only when: $1",
+    "description": "Explains a shortcut that only works in some contexts; $1 lists them.  Shown as \"Right: only when: …\"."
+  },
+  "SC_EDITOR_STOP_LISTENING": {
+    "message": "Stop listening"
+  },
+  "SC_EDITOR_LISTENING_PROMPT": {
+    "message": "Press a key or mouse button…",
+    "description": "Shown in a field that's waiting for a key or mouse button."
+  },
+  "SC_EDITOR_SEARCH_PLACEHOLDER": {
+    "message": "Search actions or keys"
+  },
+  "SC_EDITOR_CLEAR_SEARCH": {
+    "message": "Clear the search"
+  },
+  "SC_EDITOR_KEY_SEARCH_TITLE": {
+    "message": "Click, then press a key or mouse button to find the actions bound to it"
+  },
+  "SC_EDITOR_ACTION_FILTER_TITLE": {
+    "message": "Show actions by whether their shortcuts are modified"
+  },
+  "SC_EDITOR_STATUS_FILTER_TITLE": {
+    "message": "Show actions by the status of their shortcuts"
+  },
+  "SC_EDITOR_CLEAR_FILTERS": {
+    "message": "Clear Filters"
+  },
+  "SC_EDITOR_CLEAR_FILTERS_TITLE": {
+    "message": "Show every action: reset both menus and clear the search"
+  },
+  "SC_EDITOR_RESET_HEADING": {
+    "message": "Reset Shortcuts"
+  },
+  "SC_EDITOR_RESET_DESCRIPTION": {
+    "message": "Restore every action to its default shortcuts, removing all of your modifications."
+  },
+  "SC_EDITOR_RESET_ALL": {
+    "message": "↺ Reset All Shortcuts…",
+    "description": "A button; the ellipsis means it asks for confirmation."
+  },
+  "SC_EDITOR_RESET_ALL_CONFIRM": {
+    "message": "Are you sure you want to restore all actions to their default shortcuts?"
+  },
+  "SC_EDITOR_FILTER_ALL": {
+    "message": "All",
+    "description": "An option in the menu that filters actions by whether their shortcuts are modified."
+  },
+  "SC_EDITOR_FILTER_MODIFIED": {
+    "message": "Modified",
+    "description": "An option in the menu that filters actions by whether their shortcuts are modified."
+  },
+  "SC_EDITOR_FILTER_DEFAULT": {
+    "message": "Default",
+    "description": "An option in the menu that filters actions by whether their shortcuts are modified."
+  },
+  "SC_EDITOR_FILTER_ANY_STATUS": {
+    "message": "Any Status",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_FILTER_NOT_SET": {
+    "message": "Not Set",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_FILTER_SET": {
+    "message": "Set",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_FILTER_UNIQUE": {
+    "message": "Unique",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_FILTER_CONFLICTING": {
+    "message": "Conflicting",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_FILTER_SHARED": {
+    "message": "Shared",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_FILTER_REUSED": {
+    "message": "Conflicting / Shared",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_SHOW_CONFLICTING": {
+    "message": "Show the actions with conflicting shortcuts"
+  },
+  "SC_EDITOR_SHOW_SHARED": {
+    "message": "Show the actions with shared shortcuts"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUT": {
+    "message": "⚠ $1 Conflicting Shortcut",
+    "description": "Part of the line counting the shortcuts that never run.  $1 is 1."
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUTS": {
+    "message": "⚠ $1 Conflicting Shortcuts",
+    "description": "Part of the line counting the shortcuts that never run.  $1 is a number greater than 1."
+  },
+  "SC_EDITOR_SHARED_SHORTCUT": {
+    "message": "$1 Shared Shortcut",
+    "description": "Part of the line counting the shortcuts that run different actions in different contexts.  $1 is 1."
+  },
+  "SC_EDITOR_SHARED_SHORTCUTS": {
+    "message": "$1 Shared Shortcuts",
+    "description": "Part of the line counting the shortcuts that run different actions in different contexts.  $1 is a number greater than 1."
+  },
+  "SC_EDITOR_KEY_SEARCH_LABEL": {
+    "message": "Find the actions bound to a key",
+    "description": "The key-search button's name for screen readers."
+  },
+  "SC_EDITOR_NO_MATCHES": {
+    "message": "No actions match."
+  },
+  "SC_EDITOR_RESET_ACTION": {
+    "message": "Modified: click to restore this action's default shortcuts"
+  },
+  "SC_EDITOR_BINDING_NOTE": {
+    "message": "$1: $2.",
+    "description": "A caption under an action's shortcuts.  $1 is a shortcut, such as \"Right\"; $2 explains when it works."
+  },
+  "SC_EDITOR_ADD": {
+    "message": "Add",
+    "description": "A button that records a new shortcut for an action."
+  },
+  "SC_EDITOR_ADD_TITLE": {
+    "message": "Add a shortcut: click, then press it"
+  },
+  "SC_EDITOR_NEW_SHORTCUT_FOR": {
+    "message": "New shortcut for $1: press a key or mouse button",
+    "description": "For screen readers.  $1 is a quoted action name."
+  },
+  "SC_EDITOR_QUOTED": {
+    "message": "“$1”",
+    "description": "Quotes an action name; use your language's quotation marks."
+  },
+  "SC_EDITOR_LIST_AND": {
+    "message": "$1 and $2",
+    "description": "Joins action names, e.g., “Next item” and “Play or pause”."
+  },
+  "SC_EDITOR_ACTIVATION_KEY_CONFLICT": {
+    "message": "$1 never runs this action: holding that key activates pop-ups, so tapping it can't be a shortcut.",
+    "description": "$1 is a modifier tap, such as \"Shift (tap)\"."
+  },
+  "SC_EDITOR_CONFLICT_ONE": {
+    "message": "$1 never runs this action: $2 has priority wherever it applies.",
+    "description": "$1 is a shortcut; $2 is a quoted action name."
+  },
+  "SC_EDITOR_CONFLICT_MANY": {
+    "message": "$1 never runs this action: $2 have priority wherever they apply.",
+    "description": "$1 is a shortcut; $2 is a list of quoted action names."
+  },
+  "SC_EDITOR_SHARED_ONE": {
+    "message": "$1 is shared with $2, which takes priority where it also applies.",
+    "description": "$1 is a shortcut; $2 is a quoted action name."
+  },
+  "SC_EDITOR_SHARED_MANY": {
+    "message": "$1 is shared with $2, which take priority where they also apply.",
+    "description": "$1 is a shortcut; $2 is a list of quoted action names."
+  },
+  "SC_EDITOR_REMOVE_HERE": {
+    "message": "Remove $1 here",
+    "description": "A button.  $1 is a shortcut, such as \"Ctrl+Z\"."
+  },
+  "SC_EDITOR_REMOVE_FROM": {
+    "message": "Remove it from $1",
+    "description": "A button.  $1 is a quoted action name."
+  },
+  "SC_EDITOR_TAKES_PRIORITY": {
+    "message": "Takes priority over $1",
+    "description": "A tooltip on a shortcut.  $1 is one or more quoted action names."
+  },
+  "SC_EDITOR_REMOVE": {
+    "message": "Remove",
+    "description": "The tooltip of the × on a shortcut."
+  },
+  "SC_SINGLE_ARROW_SEEK": {
+    "message": "Use single <b>Right/Left</b> keys to seek videos in albums",
+    "description": "An option.  SC_NOTE_SEEK_IN_ALBUMS quotes it, so keep the two in step."
+  },
+  "SC_EDITOR_HEADING": {
+    "message": "Keyboard and Mouse Shortcuts"
+  },
+  "SC_EDITOR_ISSUES": {
+    "message": "Issues: $1",
+    "description": "The heading of an action's collapsible list of conflicting and shared shortcuts.  $1 is the counts, e.g., \"⚠ Conflicts (2) ⋅ Shared (1)\"."
+  },
+  "SC_EDITOR_ISSUES_CONFLICTS": {
+    "message": "⚠ Conflicts ($1)",
+    "description": "Part of the Issues heading.  $1 is how many of the action's shortcuts conflict."
+  },
+  "SC_EDITOR_ISSUES_SHARED": {
+    "message": "Shared ($1)",
+    "description": "Part of the Issues heading.  $1 is how many of the action's shortcuts are shared with other actions."
   }
 }
