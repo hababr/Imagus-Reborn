@@ -164,14 +164,14 @@ test("Shift falls back to the unshifted chord, except where Shift must not be he
     assert.equal(keymap.resolve("shift+K", visibleImage), null);
     assert.equal(keymap.resolve("ctrl+shift+S", visibleImage), null);
     assert.equal(keymap.resolve("shift+Space", visibleVideo).action.id, "media.controls");
-    assert.equal(keymap.resolve("shift+Esc", visibleImage), null);
+    assert.equal(keymap.resolve("shift+Esc", visibleImage).action.id, "popup.reset");
 });
 
 test("only text-input-safe actions run while typing", () => {
     const keymap = Keybindings.createKeymap({});
     const pending = contextOf({ pending: true });
-    assert.equal(keymap.resolve("Esc", pending, { inTextInput: true }).action.id, "popup.cancel");
-    assert.equal(keymap.resolve("Esc", visibleImage, { inTextInput: true }), null);
+    assert.equal(keymap.resolve("Esc", pending, { inTextInput: true }).action.id, "popup.reset");
+    assert.equal(keymap.resolve("Esc", visibleImage, { inTextInput: true }).action.id, "popup.reset");
 });
 
 test("overrides keep only actions that differ from the defaults, in any order", () => {
@@ -221,7 +221,7 @@ test("customized legacy keys migrate with their implied variants", () => {
     assert.deepEqual(overrides, {
         "general.preload": ["shift+alt+K"],
         "save.save": ["ctrl+S", "S"],
-        "popup.hide": ["Esc", "shift"],
+        "popup.reset": ["Esc", "shift"],
         "view.sizeFitWidth": ["3"],
         "view.sizeFitBoth": [],
         "caption.wrap": [],

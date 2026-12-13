@@ -792,9 +792,14 @@
     // What each action in common/keybindings.js does when its shortcut is pressed.  A handler
     // that returns false leaves the event to the page; otherwise the event stops here.
     var shortcutActions = {
-        "popup.cancel": function () {
-            PVI.m_over({ relatedTarget: PVI.TRG });
-            return false;
+        "popup.reset": function () {
+            if (PVI.state < 3 && PVI.fireHide) {
+                PVI.m_over({ relatedTarget: PVI.TRG });
+                return;
+            }
+            // leave the key to the browser, so it can exit fullscreen
+            if (PVI.isFullscreenVideo()) return false;
+            PVI.reset(true);
         },
         "media.playPause": function (e) {
             if (e.repeat) {
@@ -845,11 +850,6 @@
         },
         "view.hiResDefault": function () {
             PVI.hiResToggle({ shiftKey: true });
-        },
-        "popup.hide": function () {
-            // leave the key to the browser, so it can exit fullscreen
-            if (PVI.isFullscreenVideo()) return false;
-            PVI.reset(true);
         },
         "view.fullZoom": function () {
             if (PVI.fullZm) {

@@ -77,7 +77,7 @@ var LegacyKeys = (() => {
         }
 
         const keyBased = {
-            "popup.cancel": ["Esc"],
+            "popup.reset": ["Esc", key("hz_reset")],
             "media.playPause": [key("pause"), "ctrl+Space"],
             "general.preload": [prefixed("shift+alt+", "hz_preload")],
             "general.toggleSite": [prefixed("shift+alt+", "hz_toggle")],
@@ -87,7 +87,6 @@ var LegacyKeys = (() => {
             "album.grid": [key("gallery")],
             "view.hiRes": [key("hiResToggle")],
             "view.hiResDefault": [prefixed("shift+", "hiResToggle")],
-            "popup.hide": ["Esc", key("hz_reset")],
             "view.fullscreen": [key("fullscreen"), key("fullscreen2")],
             "view.fullZoom": [key("hz_fullZm"), key("hz_fullZm2")],
             "view.fullZoomOtherMode": [prefixed("shift+", "hz_fullZm"), prefixed("shift+", "hz_fullZm2")],
@@ -167,7 +166,7 @@ var LegacyKeys = (() => {
         hz_history: { actionId: "general.history" },
         hz_save: { actionId: "save.save" },
         hz_copy: { actionId: "save.copyUrl" },
-        hz_reset: { actionId: "popup.hide", skip: "Esc" },
+        hz_reset: { actionId: "popup.reset", skip: "Esc" },
     };
 
     // Builds a read-only, `keys`-shaped object from the current bindings, for sieve rules that

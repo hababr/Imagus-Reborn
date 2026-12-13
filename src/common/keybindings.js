@@ -71,7 +71,7 @@ var Keybindings = (() => {
     //   (see `resolve()`).
     // - `inTextInput: true`: runs even while typing, when shortcuts are otherwise off there.
     const ACTIONS = [
-        { id: "popup.cancel", group: "popup", labelMessage: "SC_ACTION_POPUP_CANCEL", when: "pending", defaults: ["Esc"], inTextInput: true },
+        { id: "popup.reset", group: "popup", labelMessage: "SC_ACTION_POPUP_HIDE", when: "", defaults: ["Esc"], inTextInput: true },
         { id: "media.playPause", group: "media", labelMessage: "SC_ACTION_MEDIA_PLAY_PAUSE", when: "visible && video", defaults: ["Space", "ctrl+Space"], shiftFallback: false },
         { id: "general.preload", group: "general", labelMessage: "SC_ACTION_GENERAL_PRELOAD", when: "", defaults: ["shift+alt+L"] },
         { id: "general.toggleSite", group: "general", labelMessage: "SC_ACTION_GENERAL_TOGGLE_SITE", when: "", defaults: ["shift+alt+D"] },
@@ -84,7 +84,6 @@ var Keybindings = (() => {
         { id: "album.grid", group: "album", labelMessage: "SC_ACTION_ALBUM_GRID", when: "popup", defaults: ["A"] },
         { id: "view.hiRes", group: "view", labelMessage: "SC_ACTION_VIEW_HI_RES", when: "popup", defaults: ["Tab"] },
         { id: "view.hiResDefault", group: "view", labelMessage: "SC_ACTION_VIEW_HI_RES_DEFAULT", when: "popup", defaults: ["shift+Tab"] },
-        { id: "popup.hide", group: "popup", labelMessage: "SC_ACTION_POPUP_HIDE", when: "popup", defaults: ["Esc"], shiftFallback: false },
         { id: "view.fullZoom", group: "view", labelMessage: "SC_ACTION_VIEW_FULL_ZOOM", when: "popup", defaults: ["Z", "Enter"] },
         { id: "view.fullZoomOtherMode", group: "view", labelMessage: "SC_ACTION_VIEW_FULL_ZOOM_OTHER_MODE", when: "popup", defaults: ["shift+Z", "shift+Enter"] },
         { id: "media.controls", group: "media", labelMessage: "SC_ACTION_MEDIA_CONTROLS", when: "popup && video", defaults: ["shift+Space"] },
