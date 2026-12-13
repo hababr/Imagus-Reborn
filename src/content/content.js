@@ -4123,6 +4123,7 @@
                 var rule = cfg.sieve[d.params.rule.id];
                 delete PVI.resolving[d.id];
                 if (!d.return_url) PVI.create();
+                if (PVI.state !== 3) return;
                 if (!d.cache && (d.m === true || d.params.rule.skip_resolve)) {
                     try {
                         if (rule.res === 1 && typeof d.params.rule.req_res === "string") {
@@ -4140,6 +4141,7 @@
                         }
                         PVI.node = trg;
                         d.m = await rule.res.call(PVI, d.params);
+                        if (PVI.state !== 3) return;
 
                         if (PVI.CNT.filename && PVI.TRG) {
                             PVI.TRG.IMGS_filename = PVI.CNT.filename;
@@ -4148,7 +4150,7 @@
                     } catch (ex) {
                         if (cfg.hz.debugRules) PVI.showMsg("❌ " + ex.message);
                         console.error(cfg.app?.name + ": [rule " + d.params.rule.id + "] " + ex.message);
-                        if (!d.return_url && trg === PVI.TRG) PVI.show("R_js");
+                        if (!d.return_url && trg === PVI.TRG && PVI.state === 3) PVI.show("R_js");
                         return 1;
                     }
 
