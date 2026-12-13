@@ -658,7 +658,7 @@
         return PVI.ROOT?.shadowRoot?.elementFromPoint(x, y) || doc.elementFromPoint(x, y);
     }
 
-    function getElementsFromPoint(x, y) {
+    function getElementsFromPoint(x, y, importantFirst = true) {
         let limit = 20;
         let elements = doc.elementsFromPoint(x, y);
         while (elements?.[0]?.shadowRoot && limit-- > 0) {
@@ -667,6 +667,18 @@
             if (!newElems.length) break;
             elements.unshift(...newElems);
         }
+
+        if (importantFirst) {
+            const importantTags = ['VIDEO', 'IMG', 'A'];
+            elements.sort((a, b) => {
+                const A = a?.nodeName?.toUpperCase() || '';
+                const B = b?.nodeName?.toUpperCase() || '';
+                const aImportant = importantTags.includes(A) || A.includes('PLAYER');
+                const bImportant = importantTags.includes(B) || B.includes('PLAYER');
+                return bImportant - aImportant;
+            });
+        }
+
         // TODO: perhaps we should also get elements with "pointer-events: none"
         return elements;
     }
@@ -1845,26 +1857,31 @@
                 tmp_el,
                 attrModNode;
             do {
-                if (n.nodeType !== undefined)
+                if (n.nodeType !== undefined) {
                     if (n.nodeType !== 1 || n === doc.body) break;
-                    else if (n.localName !== "a" && i < 4) continue;
+                    else if (n.localName !== "a") {
+                        if (i < 4) continue;
+                        else n = trg;
+                    }
+                }
                 if (!n.href && n.localName === "a") {
                     if (n.href === "") PVI.listen_attr_changes(n);
                     break;
                 }
                 n.href ||= "";
                 if (n instanceof win.HTMLElement) {
-                    if (n.childElementCount && n.querySelector("iframe, object, embed")) break;
                     if (typeof x === "number" && typeof y === "number") {
                         tmp_el = getElementsFromPoint(x, y);
                         for (i = 0; i < 5; ++i) {
-                            if (!tmp_el[i] || tmp_el[i] === doc.body) break;
+                            if (!tmp_el[i] || tmp_el[i] === doc.body || /^(iframe|object|embed)$/i.test(tmp_el[i].localName)) break;
 
                             const src =
+                                tmp_el[i].href ||
                                 tmp_el[i].currentSrc ||
                                 tmp_el[i].src ||
                                 tmp_el[i].attributes?.src?.value ||
-                                tmp_el[i].style.backgroundImage.slice(4, -1).replace(/["']/g, "");
+                                tmp_el[i].style.backgroundImage.startsWith("url(") &&
+                                    tmp_el[i].style.backgroundImage.slice(4, -1).replace(/["']/g, "");
                             if (!src) continue;
                             n.href ||= src;
 
@@ -2133,7 +2150,7 @@
                 if (use_img === 2) trg.IMGS_thumb_ok = true;
                 trg.IMGS_thumb = imgs;
             } else if (use_img === 3) trg.IMGS_thumb = true;
-            tmp_el = n && n.href ? (n.textContent || "").trim() : null;
+            tmp_el = n && n.href && n.localName === 'a' ? (n.textContent || "").trim() : null;
             if (tmp_el === n.href) tmp_el = null;
             i = 0;
             n = trg;
