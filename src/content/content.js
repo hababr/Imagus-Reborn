@@ -385,13 +385,25 @@
     var isUrlIgnored = function(url) {
         if (!cfg.hz.grantUrlsEnabled || !cfg.grantUrls?.length || !url) return false;
 
-        for (const g of cfg.grantUrls) {
-            if (g.op[1] && typeof g.url === "string") {
-                g.url = new RegExp(g.url, "i");
-            }
-            if (g.op[0] === "!" && (typeof g.url.test === "function" ? g.url.test(url) : url.includes(g.url))) {
-                console.log(`Imagus ignore element with url: ${url}`);
-                return true;
+        if (Array.isArray(url)) {
+            return url.some(checkUrl);
+        } else if (typeof url === "string") {
+            return checkUrl(url);
+        }
+
+        function checkUrl(url) {
+            for (const g of cfg.grantUrls) {
+                try {
+                    if (g.op[1] && typeof g.url === "string") {
+                        g.url = new RegExp(g.url, "i");
+                    }
+                    if (g.op[0] === "!" && (typeof g.url.test === "function" ? g.url.test(url) : url.includes(g.url))) {
+                        console.log(`Imagus ignore element with url: ${url}`);
+                        return true;
+                    }
+                } catch (error) {
+                    console.error("Error processing grants:", error);
+                }
             }
         }
     }
