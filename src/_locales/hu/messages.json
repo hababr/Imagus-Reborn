@@ -682,5 +682,437 @@
   },
   "TOOLBAR_EXPANDED": {
     "message": "mindig kibontva"
+  },
+  "SC_ACTION_POPUP_CANCEL": {
+    "message": "Még meg nem jelent előugró ablak megszakítása"
+  },
+  "SC_ACTION_MEDIA_PLAY_PAUSE": {
+    "message": "Lejátszás vagy szünet (tartás dupla sebességhez)"
+  },
+  "SC_ACTION_GENERAL_PRELOAD": {
+    "message": "Az oldal képeinek előtöltése"
+  },
+  "SC_ACTION_GENERAL_TOGGLE_SITE": {
+    "message": "Az Imagus be- vagy kikapcsolása ezen az oldalon"
+  },
+  "SC_ACTION_SAVE_SAVE": {
+    "message": "Mentés"
+  },
+  "SC_ACTION_SAVE_COPY_IMAGE": {
+    "message": "Kép vagy videokép másolása"
+  },
+  "SC_ACTION_SAVE_COPY_URL": {
+    "message": "URL másolása (kétszeri nyomás a feliratért)"
+  },
+  "SC_ACTION_VIEW_ZOOM_IN": {
+    "message": "Nagyítás"
+  },
+  "SC_ACTION_VIEW_ZOOM_OUT": {
+    "message": "Kicsinyítés"
+  },
+  "SC_ACTION_ALBUM_GRID": {
+    "message": "Albumrács megjelenítése vagy elrejtése"
+  },
+  "SC_ACTION_VIEW_HI_RES": {
+    "message": "Váltás magas és alacsony felbontás között"
+  },
+  "SC_ACTION_VIEW_HI_RES_DEFAULT": {
+    "message": "Felbontásváltás és az alapérték megfordítása az oldal újratöltéséig"
+  },
+  "SC_ACTION_POPUP_HIDE": {
+    "message": "Előugró ablak elrejtése és betöltés leállítása"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM": {
+    "message": "Belépés vagy kilépés a teljes nagyításból"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM_OTHER_MODE": {
+    "message": "Belépés teljes nagyításba a másik mozgatási módban vagy módváltás"
+  },
+  "SC_ACTION_MEDIA_CONTROLS": {
+    "message": "Lejátszóvezérlők megjelenítése vagy elrejtése"
+  },
+  "SC_ACTION_MEDIA_FORWARD": {
+    "message": "Előretekerés 5 másodperccel"
+  },
+  "SC_ACTION_MEDIA_BACK": {
+    "message": "Visszatekerés 5 másodperccel"
+  },
+  "SC_ACTION_MEDIA_FORWARD_LONG": {
+    "message": "Előretekerés 15 másodperccel"
+  },
+  "SC_ACTION_MEDIA_BACK_LONG": {
+    "message": "Visszatekerés 15 másodperccel"
+  },
+  "SC_ACTION_MEDIA_VOLUME_UP": {
+    "message": "Hangosítás"
+  },
+  "SC_ACTION_MEDIA_VOLUME_DOWN": {
+    "message": "Halkítás"
+  },
+  "SC_ACTION_MEDIA_FASTER": {
+    "message": "Gyorsítás"
+  },
+  "SC_ACTION_MEDIA_SLOWER": {
+    "message": "Lassítás"
+  },
+  "SC_ACTION_ALBUM_NEXT": {
+    "message": "Következő elem"
+  },
+  "SC_ACTION_ALBUM_PREVIOUS": {
+    "message": "Előző elem"
+  },
+  "SC_ACTION_ALBUM_FORWARD5": {
+    "message": "Előrelépés 5 elemet"
+  },
+  "SC_ACTION_ALBUM_BACK5": {
+    "message": "Visszalépés 5 elemet"
+  },
+  "SC_ACTION_ALBUM_FIRST": {
+    "message": "Első elem"
+  },
+  "SC_ACTION_ALBUM_LAST": {
+    "message": "Utolsó elem"
+  },
+  "SC_ACTION_ALBUM_JUMP": {
+    "message": "Ugrás elemszámra vagy keresés a feliratokban"
+  },
+  "SC_ACTION_MEDIA_NEXT_FRAME": {
+    "message": "Következő képkocka (hang: előre 4 másodperc)"
+  },
+  "SC_ACTION_MEDIA_PREVIOUS_FRAME": {
+    "message": "Előző képkocka (hang: vissza 4 másodperc)"
+  },
+  "SC_ACTION_VIEW_SCALE_UP": {
+    "message": "Kis képek felnagyításának be- vagy kikapcsolása"
+  },
+  "SC_ACTION_VIEW_FULL_SPACE": {
+    "message": "Az összes rendelkezésre álló hely használatának be- vagy kikapcsolása"
+  },
+  "SC_ACTION_CAPTION_WRAP": {
+    "message": "Felirat tördelése vagy tördelés megszüntetése"
+  },
+  "SC_ACTION_CAPTION_CYCLE": {
+    "message": "Felirat tartalmának váltogatása"
+  },
+  "SC_ACTION_GENERAL_HISTORY": {
+    "message": "Hozzáadás vagy eltávolítás az előzményekből"
+  },
+  "SC_ACTION_GENERAL_AUTO_HISTORY": {
+    "message": "Automatikus előzménykezelés be- vagy kikapcsolása az oldal újratöltéséig"
+  },
+  "SC_ACTION_OPEN_SEND_TO": {
+    "message": "Kép küldése a megjelölt webhelyekre"
+  },
+  "SC_ACTION_OPEN_SEND_TO_BACKGROUND": {
+    "message": "Kép küldése a megjelölt webhelyekre háttérfüleken"
+  },
+  "SC_ACTION_OPEN_TAB": {
+    "message": "Megnyitás új lapon"
+  },
+  "SC_ACTION_OPEN_BACKGROUND_TAB": {
+    "message": "Megnyitás háttérlapon"
+  },
+  "SC_ACTION_OPEN_WINDOW": {
+    "message": "Megnyitás előugró ablakban"
+  },
+  "SC_ACTION_MEDIA_MUTE": {
+    "message": "Némítás vagy némítás megszüntetése"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_START": {
+    "message": "Ugrás az elejére"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_PERCENT": {
+    "message": "Ugrás $1%-ra"
+  },
+  "SC_GROUP_POPUP": {
+    "message": "Előugró ablak"
+  },
+  "SC_GROUP_VIEW": {
+    "message": "Nézet és teljes nagyítás"
+  },
+  "SC_GROUP_ALBUM": {
+    "message": "Album"
+  },
+  "SC_GROUP_MEDIA": {
+    "message": "Videó és hang"
+  },
+  "SC_GROUP_CAPTION": {
+    "message": "Felirat"
+  },
+  "SC_GROUP_SAVE": {
+    "message": "Mentés és másolás"
+  },
+  "SC_GROUP_OPEN": {
+    "message": "Megnyitás és küldés"
+  },
+  "SC_GROUP_GENERAL": {
+    "message": "Általános"
+  },
+  "SC_NOTE_SEEK_IN_ALBUMS": {
+    "message": "albumokban, csak ha az „Egyetlen Jobbra/Balra billentyű használata videók kereséséhez albumokban” be van kapcsolva"
+  },
+  "SC_KEY_MIDDLE_BUTTON": {
+    "message": "Középső kattintás"
+  },
+  "SC_KEY_BACK_BUTTON": {
+    "message": "Vissza gomb"
+  },
+  "SC_KEY_FORWARD_BUTTON": {
+    "message": "Előre gomb"
+  },
+  "SC_KEY_BACKSPACE": {
+    "message": "Backspace"
+  },
+  "SC_KEY_TAB": {
+    "message": "Tab"
+  },
+  "SC_KEY_ESC": {
+    "message": "Esc"
+  },
+  "SC_KEY_SPACE": {
+    "message": "Szóköz"
+  },
+  "SC_KEY_ENTER": {
+    "message": "Enter"
+  },
+  "SC_KEY_INSERT": {
+    "message": "Insert"
+  },
+  "SC_KEY_DELETE": {
+    "message": "Delete"
+  },
+  "SC_KEY_HOME": {
+    "message": "Home"
+  },
+  "SC_KEY_END": {
+    "message": "End"
+  },
+  "SC_KEY_PAGE_UP": {
+    "message": "Page Up"
+  },
+  "SC_KEY_PAGE_DOWN": {
+    "message": "Page Down"
+  },
+  "SC_KEY_LEFT": {
+    "message": "Balra"
+  },
+  "SC_KEY_UP": {
+    "message": "Fel"
+  },
+  "SC_KEY_RIGHT": {
+    "message": "Jobbra"
+  },
+  "SC_KEY_DOWN": {
+    "message": "Le"
+  },
+  "SC_KEY_CTRL": {
+    "message": "Ctrl"
+  },
+  "SC_KEY_SHIFT": {
+    "message": "Shift"
+  },
+  "SC_KEY_ALT": {
+    "message": "Alt"
+  },
+  "SC_KEY_META": {
+    "message": "Meta"
+  },
+  "SC_KEY_OPTION": {
+    "message": "Option"
+  },
+  "SC_KEY_COMMAND": {
+    "message": "Cmd"
+  },
+  "SC_KEY_TAP": {
+    "message": "$1 (egyszeri érintés)"
+  },
+  "SC_CONTEXT_PENDING": {
+    "message": "Függőben lévő előugró ablak"
+  },
+  "SC_CONTEXT_POPUP": {
+    "message": "Előugró ablak"
+  },
+  "SC_CONTEXT_VISIBLE": {
+    "message": "Látható előugró ablak"
+  },
+  "SC_CONTEXT_FULL_ZOOM": {
+    "message": "Teljes nagyítás"
+  },
+  "SC_CONTEXT_ALBUM": {
+    "message": "Album"
+  },
+  "SC_CONTEXT_VIDEO": {
+    "message": "Videó/hang"
+  },
+  "SC_CONTEXT_IMAGE": {
+    "message": "Kép"
+  },
+  "SC_CONTEXT_SINGLE_ARROW_SEEK": {
+    "message": "Egynyilas keresés"
+  },
+  "SC_CONTEXT_NOT": {
+    "message": "nem $1"
+  },
+  "SC_CONTEXT_OR": {
+    "message": "vagy"
+  },
+  "SC_NOTE_ONLY_WHEN": {
+    "message": "csak akkor: $1"
+  },
+  "SC_EDITOR_STOP_LISTENING": {
+    "message": "Hallgatás leállítása"
+  },
+  "SC_EDITOR_LISTENING_PROMPT": {
+    "message": "Nyomjon meg egy billentyűt vagy egérgombot…"
+  },
+  "SC_EDITOR_SEARCH_PLACEHOLDER": {
+    "message": "Műveletek vagy billentyűk keresése"
+  },
+  "SC_EDITOR_CLEAR_SEARCH": {
+    "message": "Keresés törlése"
+  },
+  "SC_EDITOR_KEY_SEARCH_TITLE": {
+    "message": "Kattintson, majd nyomjon meg egy billentyűt vagy egérgombot a hozzárendelt műveletek kereséséhez"
+  },
+  "SC_EDITOR_ACTION_FILTER_TITLE": {
+    "message": "Műveletek megjelenítése aszerint, hogy módosítottak-e a gyorsbillentyűik"
+  },
+  "SC_EDITOR_STATUS_FILTER_TITLE": {
+    "message": "Műveletek megjelenítése gyorsbillentyűik állapota szerint"
+  },
+  "SC_EDITOR_CLEAR_FILTERS": {
+    "message": "Szűrők törlése"
+  },
+  "SC_EDITOR_CLEAR_FILTERS_TITLE": {
+    "message": "Minden művelet megjelenítése: mindkét menü alaphelyzetbe és a keresés törlése"
+  },
+  "SC_EDITOR_RESET_HEADING": {
+    "message": "Gyorsbillentyűk visszaállítása"
+  },
+  "SC_EDITOR_RESET_DESCRIPTION": {
+    "message": "Minden művelet alapértelmezett gyorsbillentyűinek visszaállítása és az összes módosítás eltávolítása."
+  },
+  "SC_EDITOR_RESET_ALL": {
+    "message": "↺ Minden gyorsbillentyű visszaállítása…"
+  },
+  "SC_EDITOR_RESET_ALL_CONFIRM": {
+    "message": "Biztosan visszaállítja minden művelet alapértelmezett gyorsbillentyűit?"
+  },
+  "SC_EDITOR_FILTER_ALL": {
+    "message": "Mind"
+  },
+  "SC_EDITOR_FILTER_MODIFIED": {
+    "message": "Módosított"
+  },
+  "SC_EDITOR_FILTER_DEFAULT": {
+    "message": "Alapértelmezett"
+  },
+  "SC_EDITOR_FILTER_ANY_STATUS": {
+    "message": "Bármely állapot"
+  },
+  "SC_EDITOR_FILTER_NOT_SET": {
+    "message": "Nincs beállítva"
+  },
+  "SC_EDITOR_FILTER_SET": {
+    "message": "Beállítva"
+  },
+  "SC_EDITOR_FILTER_UNIQUE": {
+    "message": "Egyedi"
+  },
+  "SC_EDITOR_FILTER_CONFLICTING": {
+    "message": "Ütköző"
+  },
+  "SC_EDITOR_FILTER_SHARED": {
+    "message": "Megosztott"
+  },
+  "SC_EDITOR_FILTER_REUSED": {
+    "message": "Ütköző / Megosztott"
+  },
+  "SC_EDITOR_SHOW_CONFLICTING": {
+    "message": "Ütköző gyorsbillentyűkkel rendelkező műveletek megjelenítése"
+  },
+  "SC_EDITOR_SHOW_SHARED": {
+    "message": "Megosztott gyorsbillentyűkkel rendelkező műveletek megjelenítése"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUT": {
+    "message": "⚠ $1 ütköző gyorsbillentyű"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUTS": {
+    "message": "⚠ $1 ütköző gyorsbillentyű"
+  },
+  "SC_EDITOR_SHARED_SHORTCUT": {
+    "message": "$1 megosztott gyorsbillentyű"
+  },
+  "SC_EDITOR_SHARED_SHORTCUTS": {
+    "message": "$1 megosztott gyorsbillentyű"
+  },
+  "SC_EDITOR_KEY_SEARCH_LABEL": {
+    "message": "A billentyűhöz rendelt műveletek keresése"
+  },
+  "SC_EDITOR_NO_MATCHES": {
+    "message": "Nincs megfelelő művelet."
+  },
+  "SC_EDITOR_RESET_ACTION": {
+    "message": "Módosított: kattintson a művelet alapértelmezett gyorsbillentyűinek visszaállításához"
+  },
+  "SC_EDITOR_BINDING_NOTE": {
+    "message": "$1: $2."
+  },
+  "SC_EDITOR_ADD": {
+    "message": "Hozzáadás"
+  },
+  "SC_EDITOR_ADD_TITLE": {
+    "message": "Gyorsbillentyű hozzáadása: kattintson, majd nyomja meg"
+  },
+  "SC_EDITOR_NEW_SHORTCUT_FOR": {
+    "message": "Új gyorsbillentyű ehhez: $1: nyomjon meg egy billentyűt vagy egérgombot"
+  },
+  "SC_EDITOR_QUOTED": {
+    "message": "„$1”"
+  },
+  "SC_EDITOR_LIST_AND": {
+    "message": "$1 és $2"
+  },
+  "SC_EDITOR_ACTIVATION_KEY_CONFLICT": {
+    "message": "$1 soha nem futtatja ezt a műveletet: a billentyű lenyomva tartása előugró ablakokat aktivál, ezért egyszeri érintése nem lehet gyorsbillentyű."
+  },
+  "SC_EDITOR_CONFLICT_ONE": {
+    "message": "$1 soha nem futtatja ezt a műveletet: $2 elsőbbséget élvez ott, ahol alkalmazható."
+  },
+  "SC_EDITOR_CONFLICT_MANY": {
+    "message": "$1 soha nem futtatja ezt a műveletet: $2 elsőbbséget élvez ott, ahol alkalmazhatók."
+  },
+  "SC_EDITOR_SHARED_ONE": {
+    "message": "$1 meg van osztva $2 művelettel, amely ott élvez elsőbbséget, ahol szintén alkalmazható."
+  },
+  "SC_EDITOR_SHARED_MANY": {
+    "message": "$1 meg van osztva $2 műveletekkel, amelyek ott élveznek elsőbbséget, ahol szintén alkalmazhatók."
+  },
+  "SC_EDITOR_REMOVE_HERE": {
+    "message": "$1 eltávolítása itt"
+  },
+  "SC_EDITOR_REMOVE_FROM": {
+    "message": "Eltávolítás innen: $1"
+  },
+  "SC_EDITOR_TAKES_PRIORITY": {
+    "message": "Elsőbbséget élvez $1 művelettel szemben"
+  },
+  "SC_EDITOR_REMOVE": {
+    "message": "Eltávolítás"
+  },
+  "SC_SINGLE_ARROW_SEEK": {
+    "message": "Egyetlen <b>Jobbra/Balra</b> billentyű használata albumok videóinak kereséséhez"
+  },
+  "SC_EDITOR_HEADING": {
+    "message": "Billentyű- és egérgyorsbillentyűk"
+  },
+  "SC_EDITOR_ISSUES": {
+    "message": "Problémák: $1"
+  },
+  "SC_EDITOR_ISSUES_CONFLICTS": {
+    "message": "⚠ Ütközések ($1)"
+  },
+  "SC_EDITOR_ISSUES_SHARED": {
+    "message": "Megosztottak ($1)"
   }
 }

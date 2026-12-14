@@ -682,5 +682,437 @@
   },
   "TOOLBAR_EXPANDED": {
     "message": "immer ausgeklappt"
+  },
+  "SC_ACTION_POPUP_CANCEL": {
+    "message": "Noch nicht erschienenes Pop-up abbrechen"
+  },
+  "SC_ACTION_MEDIA_PLAY_PAUSE": {
+    "message": "Wiedergabe oder Pause (gedrückt halten für doppelte Geschwindigkeit)"
+  },
+  "SC_ACTION_GENERAL_PRELOAD": {
+    "message": "Bilder dieser Seite vorladen"
+  },
+  "SC_ACTION_GENERAL_TOGGLE_SITE": {
+    "message": "Imagus für diese Website ein- oder ausschalten"
+  },
+  "SC_ACTION_SAVE_SAVE": {
+    "message": "Speichern"
+  },
+  "SC_ACTION_SAVE_COPY_IMAGE": {
+    "message": "Bild oder Videobild kopieren"
+  },
+  "SC_ACTION_SAVE_COPY_URL": {
+    "message": "URL kopieren (zweimal drücken für Beschriftung)"
+  },
+  "SC_ACTION_VIEW_ZOOM_IN": {
+    "message": "Vergrößern"
+  },
+  "SC_ACTION_VIEW_ZOOM_OUT": {
+    "message": "Verkleinern"
+  },
+  "SC_ACTION_ALBUM_GRID": {
+    "message": "Albumraster ein- oder ausblenden"
+  },
+  "SC_ACTION_VIEW_HI_RES": {
+    "message": "Zwischen hoher und niedriger Auflösung wechseln"
+  },
+  "SC_ACTION_VIEW_HI_RES_DEFAULT": {
+    "message": "Auflösung wechseln und Standard bis zum Neuladen der Seite umkehren"
+  },
+  "SC_ACTION_POPUP_HIDE": {
+    "message": "Pop-up ausblenden und Laden stoppen"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM": {
+    "message": "Vollzoom aktivieren oder verlassen"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM_OTHER_MODE": {
+    "message": "Vollzoom im anderen Verschiebemodus öffnen oder Modus wechseln"
+  },
+  "SC_ACTION_MEDIA_CONTROLS": {
+    "message": "Player-Steuerelemente ein- oder ausblenden"
+  },
+  "SC_ACTION_MEDIA_FORWARD": {
+    "message": "5 Sekunden vor"
+  },
+  "SC_ACTION_MEDIA_BACK": {
+    "message": "5 Sekunden zurück"
+  },
+  "SC_ACTION_MEDIA_FORWARD_LONG": {
+    "message": "15 Sekunden vor"
+  },
+  "SC_ACTION_MEDIA_BACK_LONG": {
+    "message": "15 Sekunden zurück"
+  },
+  "SC_ACTION_MEDIA_VOLUME_UP": {
+    "message": "Lauter"
+  },
+  "SC_ACTION_MEDIA_VOLUME_DOWN": {
+    "message": "Leiser"
+  },
+  "SC_ACTION_MEDIA_FASTER": {
+    "message": "Schneller"
+  },
+  "SC_ACTION_MEDIA_SLOWER": {
+    "message": "Langsamer"
+  },
+  "SC_ACTION_ALBUM_NEXT": {
+    "message": "Nächstes Element"
+  },
+  "SC_ACTION_ALBUM_PREVIOUS": {
+    "message": "Vorheriges Element"
+  },
+  "SC_ACTION_ALBUM_FORWARD5": {
+    "message": "5 Elemente vor"
+  },
+  "SC_ACTION_ALBUM_BACK5": {
+    "message": "5 Elemente zurück"
+  },
+  "SC_ACTION_ALBUM_FIRST": {
+    "message": "Erstes Element"
+  },
+  "SC_ACTION_ALBUM_LAST": {
+    "message": "Letztes Element"
+  },
+  "SC_ACTION_ALBUM_JUMP": {
+    "message": "Zu einer Elementnummer springen oder Beschriftungen durchsuchen"
+  },
+  "SC_ACTION_MEDIA_NEXT_FRAME": {
+    "message": "Nächstes Einzelbild (Audio: 4 Sekunden vor)"
+  },
+  "SC_ACTION_MEDIA_PREVIOUS_FRAME": {
+    "message": "Vorheriges Einzelbild (Audio: 4 Sekunden zurück)"
+  },
+  "SC_ACTION_VIEW_SCALE_UP": {
+    "message": "Hochskalieren kleiner Bilder ein- oder ausschalten"
+  },
+  "SC_ACTION_VIEW_FULL_SPACE": {
+    "message": "Nutzung des gesamten verfügbaren Platzes ein- oder ausschalten"
+  },
+  "SC_ACTION_CAPTION_WRAP": {
+    "message": "Zeilenumbruch der Beschriftung ein- oder ausschalten"
+  },
+  "SC_ACTION_CAPTION_CYCLE": {
+    "message": "Anzeige der Beschriftung durchschalten"
+  },
+  "SC_ACTION_GENERAL_HISTORY": {
+    "message": "Zum Verlauf hinzufügen oder daraus entfernen"
+  },
+  "SC_ACTION_GENERAL_AUTO_HISTORY": {
+    "message": "Automatischen Verlauf bis zum Neuladen der Seite ein- oder ausschalten"
+  },
+  "SC_ACTION_OPEN_SEND_TO": {
+    "message": "Bild an die markierten Websites senden"
+  },
+  "SC_ACTION_OPEN_SEND_TO_BACKGROUND": {
+    "message": "Bild in Hintergrund-Tabs an die markierten Websites senden"
+  },
+  "SC_ACTION_OPEN_TAB": {
+    "message": "In neuem Tab öffnen"
+  },
+  "SC_ACTION_OPEN_BACKGROUND_TAB": {
+    "message": "In Hintergrund-Tab öffnen"
+  },
+  "SC_ACTION_OPEN_WINDOW": {
+    "message": "In Pop-up-Fenster öffnen"
+  },
+  "SC_ACTION_MEDIA_MUTE": {
+    "message": "Stumm schalten oder Ton aktivieren"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_START": {
+    "message": "Zum Anfang springen"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_PERCENT": {
+    "message": "Zu $1% springen"
+  },
+  "SC_GROUP_POPUP": {
+    "message": "Pop-up"
+  },
+  "SC_GROUP_VIEW": {
+    "message": "Ansicht und Vollzoom"
+  },
+  "SC_GROUP_ALBUM": {
+    "message": "Album"
+  },
+  "SC_GROUP_MEDIA": {
+    "message": "Video und Audio"
+  },
+  "SC_GROUP_CAPTION": {
+    "message": "Beschriftung"
+  },
+  "SC_GROUP_SAVE": {
+    "message": "Speichern und Kopieren"
+  },
+  "SC_GROUP_OPEN": {
+    "message": "Öffnen und Senden"
+  },
+  "SC_GROUP_GENERAL": {
+    "message": "Allgemein"
+  },
+  "SC_NOTE_SEEK_IN_ALBUMS": {
+    "message": "in Alben nur, wenn „Einzelne Tasten Rechts/\u2060Links zum Spulen von Videos in Alben verwenden“ aktiviert ist"
+  },
+  "SC_KEY_MIDDLE_BUTTON": {
+    "message": "Mittelklick"
+  },
+  "SC_KEY_BACK_BUTTON": {
+    "message": "Zurück-Taste"
+  },
+  "SC_KEY_FORWARD_BUTTON": {
+    "message": "Vorwärts-Taste"
+  },
+  "SC_KEY_BACKSPACE": {
+    "message": "Rücktaste"
+  },
+  "SC_KEY_TAB": {
+    "message": "Tab"
+  },
+  "SC_KEY_ESC": {
+    "message": "Esc"
+  },
+  "SC_KEY_SPACE": {
+    "message": "Leertaste"
+  },
+  "SC_KEY_ENTER": {
+    "message": "Enter"
+  },
+  "SC_KEY_INSERT": {
+    "message": "Einfg"
+  },
+  "SC_KEY_DELETE": {
+    "message": "Entf"
+  },
+  "SC_KEY_HOME": {
+    "message": "Pos1"
+  },
+  "SC_KEY_END": {
+    "message": "Ende"
+  },
+  "SC_KEY_PAGE_UP": {
+    "message": "Bild auf"
+  },
+  "SC_KEY_PAGE_DOWN": {
+    "message": "Bild ab"
+  },
+  "SC_KEY_LEFT": {
+    "message": "Links"
+  },
+  "SC_KEY_UP": {
+    "message": "Hoch"
+  },
+  "SC_KEY_RIGHT": {
+    "message": "Rechts"
+  },
+  "SC_KEY_DOWN": {
+    "message": "Runter"
+  },
+  "SC_KEY_CTRL": {
+    "message": "Strg"
+  },
+  "SC_KEY_SHIFT": {
+    "message": "Umschalt"
+  },
+  "SC_KEY_ALT": {
+    "message": "Alt"
+  },
+  "SC_KEY_META": {
+    "message": "Meta"
+  },
+  "SC_KEY_OPTION": {
+    "message": "Option"
+  },
+  "SC_KEY_COMMAND": {
+    "message": "Cmd"
+  },
+  "SC_KEY_TAP": {
+    "message": "$1 (tippen)"
+  },
+  "SC_CONTEXT_PENDING": {
+    "message": "Ausstehendes Pop-up"
+  },
+  "SC_CONTEXT_POPUP": {
+    "message": "Pop-up"
+  },
+  "SC_CONTEXT_VISIBLE": {
+    "message": "Angezeigtes Pop-up"
+  },
+  "SC_CONTEXT_FULL_ZOOM": {
+    "message": "Vollzoom"
+  },
+  "SC_CONTEXT_ALBUM": {
+    "message": "Album"
+  },
+  "SC_CONTEXT_VIDEO": {
+    "message": "Video/Audio"
+  },
+  "SC_CONTEXT_IMAGE": {
+    "message": "Bild"
+  },
+  "SC_CONTEXT_SINGLE_ARROW_SEEK": {
+    "message": "Spulen mit einzelner Pfeiltaste"
+  },
+  "SC_CONTEXT_NOT": {
+    "message": "nicht $1"
+  },
+  "SC_CONTEXT_OR": {
+    "message": "oder"
+  },
+  "SC_NOTE_ONLY_WHEN": {
+    "message": "nur wenn: $1"
+  },
+  "SC_EDITOR_STOP_LISTENING": {
+    "message": "Aufnahme beenden"
+  },
+  "SC_EDITOR_LISTENING_PROMPT": {
+    "message": "Taste oder Maustaste drücken…"
+  },
+  "SC_EDITOR_SEARCH_PLACEHOLDER": {
+    "message": "Aktionen oder Tasten suchen"
+  },
+  "SC_EDITOR_CLEAR_SEARCH": {
+    "message": "Suche leeren"
+  },
+  "SC_EDITOR_KEY_SEARCH_TITLE": {
+    "message": "Klicken und dann eine Taste oder Maustaste drücken, um die zugeordneten Aktionen zu finden"
+  },
+  "SC_EDITOR_ACTION_FILTER_TITLE": {
+    "message": "Aktionen danach filtern, ob ihre Kürzel geändert wurden"
+  },
+  "SC_EDITOR_STATUS_FILTER_TITLE": {
+    "message": "Aktionen nach dem Status ihrer Kürzel filtern"
+  },
+  "SC_EDITOR_CLEAR_FILTERS": {
+    "message": "Filter zurücksetzen"
+  },
+  "SC_EDITOR_CLEAR_FILTERS_TITLE": {
+    "message": "Alle Aktionen anzeigen: beide Menüs zurücksetzen und Suche leeren"
+  },
+  "SC_EDITOR_RESET_HEADING": {
+    "message": "Kürzel zurücksetzen"
+  },
+  "SC_EDITOR_RESET_DESCRIPTION": {
+    "message": "Alle Aktionen auf ihre Standardkürzel zurücksetzen und alle eigenen Änderungen entfernen."
+  },
+  "SC_EDITOR_RESET_ALL": {
+    "message": "↺ Alle Kürzel zurücksetzen…"
+  },
+  "SC_EDITOR_RESET_ALL_CONFIRM": {
+    "message": "Möchtest du wirklich alle Aktionen auf ihre Standardkürzel zurücksetzen?"
+  },
+  "SC_EDITOR_FILTER_ALL": {
+    "message": "Alle"
+  },
+  "SC_EDITOR_FILTER_MODIFIED": {
+    "message": "Geändert"
+  },
+  "SC_EDITOR_FILTER_DEFAULT": {
+    "message": "Standard"
+  },
+  "SC_EDITOR_FILTER_ANY_STATUS": {
+    "message": "Beliebiger Status"
+  },
+  "SC_EDITOR_FILTER_NOT_SET": {
+    "message": "Nicht festgelegt"
+  },
+  "SC_EDITOR_FILTER_SET": {
+    "message": "Festgelegt"
+  },
+  "SC_EDITOR_FILTER_UNIQUE": {
+    "message": "Eindeutig"
+  },
+  "SC_EDITOR_FILTER_CONFLICTING": {
+    "message": "In Konflikt"
+  },
+  "SC_EDITOR_FILTER_SHARED": {
+    "message": "Geteilt"
+  },
+  "SC_EDITOR_FILTER_REUSED": {
+    "message": "In Konflikt / Geteilt"
+  },
+  "SC_EDITOR_SHOW_CONFLICTING": {
+    "message": "Aktionen mit in Konflikt stehenden Kürzeln anzeigen"
+  },
+  "SC_EDITOR_SHOW_SHARED": {
+    "message": "Aktionen mit geteilten Kürzeln anzeigen"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUT": {
+    "message": "⚠ $1 Kürzel im Konflikt"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUTS": {
+    "message": "⚠ $1 Kürzel im Konflikt"
+  },
+  "SC_EDITOR_SHARED_SHORTCUT": {
+    "message": "$1 geteiltes Kürzel"
+  },
+  "SC_EDITOR_SHARED_SHORTCUTS": {
+    "message": "$1 geteilte Kürzel"
+  },
+  "SC_EDITOR_KEY_SEARCH_LABEL": {
+    "message": "Aktionen finden, die einer Taste zugeordnet sind"
+  },
+  "SC_EDITOR_NO_MATCHES": {
+    "message": "Keine passenden Aktionen."
+  },
+  "SC_EDITOR_RESET_ACTION": {
+    "message": "Geändert: klicken, um die Standardkürzel dieser Aktion wiederherzustellen"
+  },
+  "SC_EDITOR_BINDING_NOTE": {
+    "message": "$1: $2."
+  },
+  "SC_EDITOR_ADD": {
+    "message": "Hinzufügen"
+  },
+  "SC_EDITOR_ADD_TITLE": {
+    "message": "Kürzel hinzufügen: klicken und dann drücken"
+  },
+  "SC_EDITOR_NEW_SHORTCUT_FOR": {
+    "message": "Neues Kürzel für $1: Taste oder Maustaste drücken"
+  },
+  "SC_EDITOR_QUOTED": {
+    "message": "„$1“"
+  },
+  "SC_EDITOR_LIST_AND": {
+    "message": "$1 und $2"
+  },
+  "SC_EDITOR_ACTIVATION_KEY_CONFLICT": {
+    "message": "$1 führt diese Aktion nie aus: Das Gedrückthalten dieser Taste aktiviert Pop-ups, daher kann kurzes Tippen kein Kürzel sein."
+  },
+  "SC_EDITOR_CONFLICT_ONE": {
+    "message": "$1 führt diese Aktion nie aus: $2 hat überall dort Vorrang, wo es zutrifft."
+  },
+  "SC_EDITOR_CONFLICT_MANY": {
+    "message": "$1 führt diese Aktion nie aus: $2 haben überall dort Vorrang, wo sie zutreffen."
+  },
+  "SC_EDITOR_SHARED_ONE": {
+    "message": "$1 wird mit $2 geteilt, das Vorrang hat, wo es ebenfalls zutrifft."
+  },
+  "SC_EDITOR_SHARED_MANY": {
+    "message": "$1 wird mit $2 geteilt, die Vorrang haben, wo sie ebenfalls zutreffen."
+  },
+  "SC_EDITOR_REMOVE_HERE": {
+    "message": "$1 hier entfernen"
+  },
+  "SC_EDITOR_REMOVE_FROM": {
+    "message": "Aus $1 entfernen"
+  },
+  "SC_EDITOR_TAKES_PRIORITY": {
+    "message": "Hat Vorrang vor $1"
+  },
+  "SC_EDITOR_REMOVE": {
+    "message": "Entfernen"
+  },
+  "SC_SINGLE_ARROW_SEEK": {
+    "message": "Einzelne Tasten <b>Rechts/Links</b> zum Spulen von Videos in Alben verwenden"
+  },
+  "SC_EDITOR_HEADING": {
+    "message": "Tastatur- und Mauskürzel"
+  },
+  "SC_EDITOR_ISSUES": {
+    "message": "Probleme: $1"
+  },
+  "SC_EDITOR_ISSUES_CONFLICTS": {
+    "message": "⚠ Konflikte ($1)"
+  },
+  "SC_EDITOR_ISSUES_SHARED": {
+    "message": "Geteilt ($1)"
   }
 }
