@@ -518,7 +518,7 @@
             return;
         }
         if (e.button === 0) {
-            if (PVI.isVideo() && target?.closest(".vjs-control-bar")) return;
+            if (PVI.isVideo() && target?.closest?.(".vjs-control-bar")) return;
 
             if (PVI.fullZm) {
                 if (e.fromIframe) return;
@@ -3218,6 +3218,11 @@
 
             if (PVI.GLR.contains(target) || PVI.TBAR?.contains(target)) {
                 // clicking inside the gallery or toolbar - ignore
+                return;
+            }
+
+            if (PVI.isVideo() && target?.closest?.(".vjs-control-bar")) {
+                // leave Video.js controls to their own click handlers
                 return;
             }
 
