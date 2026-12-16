@@ -682,5 +682,437 @@
   },
   "TOOLBAR_EXPANDED": {
     "message": "her zaman genişletilmiş"
+  },
+  "SC_ACTION_POPUP_CANCEL": {
+    "message": "Henüz görünmemiş bir açılır pencereyi iptal et"
+  },
+  "SC_ACTION_MEDIA_PLAY_PAUSE": {
+    "message": "Oynat veya duraklat (iki kat hız için basılı tutun)"
+  },
+  "SC_ACTION_GENERAL_PRELOAD": {
+    "message": "Bu sayfadaki resimleri önceden yükle"
+  },
+  "SC_ACTION_GENERAL_TOGGLE_SITE": {
+    "message": "Bu site için Imagus'u aç veya kapat"
+  },
+  "SC_ACTION_SAVE_SAVE": {
+    "message": "Kaydet"
+  },
+  "SC_ACTION_SAVE_COPY_IMAGE": {
+    "message": "Resmi veya video karesini kopyala"
+  },
+  "SC_ACTION_SAVE_COPY_URL": {
+    "message": "URL'yi kopyala (başlık için iki kez basın)"
+  },
+  "SC_ACTION_VIEW_ZOOM_IN": {
+    "message": "Yakınlaştır"
+  },
+  "SC_ACTION_VIEW_ZOOM_OUT": {
+    "message": "Uzaklaştır"
+  },
+  "SC_ACTION_ALBUM_GRID": {
+    "message": "Albüm ızgarasını göster veya gizle"
+  },
+  "SC_ACTION_VIEW_HI_RES": {
+    "message": "Yüksek ve düşük çözünürlük arasında geçiş yap"
+  },
+  "SC_ACTION_VIEW_HI_RES_DEFAULT": {
+    "message": "Çözünürlüğü değiştir ve sayfa yeniden yüklenene kadar varsayılanı tersine çevir"
+  },
+  "SC_ACTION_POPUP_HIDE": {
+    "message": "Açılır pencereyi gizle ve yüklemeyi durdur"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM": {
+    "message": "Tam yakınlaştırmaya gir veya çık"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM_OTHER_MODE": {
+    "message": "Diğer taşıma modunda tam yakınlaştırmaya gir veya modu değiştir"
+  },
+  "SC_ACTION_MEDIA_CONTROLS": {
+    "message": "Oynatıcı denetimlerini göster veya gizle"
+  },
+  "SC_ACTION_MEDIA_FORWARD": {
+    "message": "5 saniye ileri"
+  },
+  "SC_ACTION_MEDIA_BACK": {
+    "message": "5 saniye geri"
+  },
+  "SC_ACTION_MEDIA_FORWARD_LONG": {
+    "message": "15 saniye ileri"
+  },
+  "SC_ACTION_MEDIA_BACK_LONG": {
+    "message": "15 saniye geri"
+  },
+  "SC_ACTION_MEDIA_VOLUME_UP": {
+    "message": "Sesi artır"
+  },
+  "SC_ACTION_MEDIA_VOLUME_DOWN": {
+    "message": "Sesi azalt"
+  },
+  "SC_ACTION_MEDIA_FASTER": {
+    "message": "Daha hızlı"
+  },
+  "SC_ACTION_MEDIA_SLOWER": {
+    "message": "Daha yavaş"
+  },
+  "SC_ACTION_ALBUM_NEXT": {
+    "message": "Sonraki öge"
+  },
+  "SC_ACTION_ALBUM_PREVIOUS": {
+    "message": "Önceki öge"
+  },
+  "SC_ACTION_ALBUM_FORWARD5": {
+    "message": "5 öge ileri"
+  },
+  "SC_ACTION_ALBUM_BACK5": {
+    "message": "5 öge geri"
+  },
+  "SC_ACTION_ALBUM_FIRST": {
+    "message": "İlk öge"
+  },
+  "SC_ACTION_ALBUM_LAST": {
+    "message": "Son öge"
+  },
+  "SC_ACTION_ALBUM_JUMP": {
+    "message": "Bir öge numarasına git veya başlıklarda ara"
+  },
+  "SC_ACTION_MEDIA_NEXT_FRAME": {
+    "message": "Sonraki kare (ses: 4 saniye ileri)"
+  },
+  "SC_ACTION_MEDIA_PREVIOUS_FRAME": {
+    "message": "Önceki kare (ses: 4 saniye geri)"
+  },
+  "SC_ACTION_VIEW_SCALE_UP": {
+    "message": "Küçük resimleri büyütmeyi aç veya kapat"
+  },
+  "SC_ACTION_VIEW_FULL_SPACE": {
+    "message": "Kullanılabilir tüm alanı kullanmayı aç veya kapat"
+  },
+  "SC_ACTION_CAPTION_WRAP": {
+    "message": "Başlık satır kaydırmayı aç veya kapat"
+  },
+  "SC_ACTION_CAPTION_CYCLE": {
+    "message": "Başlıkta gösterilen bilgileri değiştir"
+  },
+  "SC_ACTION_GENERAL_HISTORY": {
+    "message": "Geçmişe ekle veya geçmişten kaldır"
+  },
+  "SC_ACTION_GENERAL_AUTO_HISTORY": {
+    "message": "Sayfa yeniden yüklenene kadar otomatik geçmişi aç veya kapat"
+  },
+  "SC_ACTION_OPEN_SEND_TO": {
+    "message": "Resmi işaretli sitelere gönder"
+  },
+  "SC_ACTION_OPEN_SEND_TO_BACKGROUND": {
+    "message": "Resmi arka plan sekmelerinde işaretli sitelere gönder"
+  },
+  "SC_ACTION_OPEN_TAB": {
+    "message": "Yeni sekmede aç"
+  },
+  "SC_ACTION_OPEN_BACKGROUND_TAB": {
+    "message": "Arka plan sekmesinde aç"
+  },
+  "SC_ACTION_OPEN_WINDOW": {
+    "message": "Açılır pencerede aç"
+  },
+  "SC_ACTION_MEDIA_MUTE": {
+    "message": "Sesi kapat veya aç"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_START": {
+    "message": "Başa atla"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_PERCENT": {
+    "message": "%$1 konumuna atla"
+  },
+  "SC_GROUP_POPUP": {
+    "message": "Açılır pencere"
+  },
+  "SC_GROUP_VIEW": {
+    "message": "Görünüm ve Tam Yakınlaştırma"
+  },
+  "SC_GROUP_ALBUM": {
+    "message": "Albüm"
+  },
+  "SC_GROUP_MEDIA": {
+    "message": "Video ve Ses"
+  },
+  "SC_GROUP_CAPTION": {
+    "message": "Başlık"
+  },
+  "SC_GROUP_SAVE": {
+    "message": "Kaydetme ve Kopyalama"
+  },
+  "SC_GROUP_OPEN": {
+    "message": "Açma ve Gönderme"
+  },
+  "SC_GROUP_GENERAL": {
+    "message": "Genel"
+  },
+  "SC_NOTE_SEEK_IN_ALBUMS": {
+    "message": "albümlerde yalnızca “Albümlerdeki videoları sarmak için tek Sağ/\u2060Sol tuşlarını kullan” açıkken"
+  },
+  "SC_KEY_MIDDLE_BUTTON": {
+    "message": "Orta tıklama"
+  },
+  "SC_KEY_BACK_BUTTON": {
+    "message": "Geri düğmesi"
+  },
+  "SC_KEY_FORWARD_BUTTON": {
+    "message": "İleri düğmesi"
+  },
+  "SC_KEY_BACKSPACE": {
+    "message": "Backspace"
+  },
+  "SC_KEY_TAB": {
+    "message": "Tab"
+  },
+  "SC_KEY_ESC": {
+    "message": "Esc"
+  },
+  "SC_KEY_SPACE": {
+    "message": "Boşluk"
+  },
+  "SC_KEY_ENTER": {
+    "message": "Enter"
+  },
+  "SC_KEY_INSERT": {
+    "message": "Insert"
+  },
+  "SC_KEY_DELETE": {
+    "message": "Delete"
+  },
+  "SC_KEY_HOME": {
+    "message": "Home"
+  },
+  "SC_KEY_END": {
+    "message": "End"
+  },
+  "SC_KEY_PAGE_UP": {
+    "message": "Page Up"
+  },
+  "SC_KEY_PAGE_DOWN": {
+    "message": "Page Down"
+  },
+  "SC_KEY_LEFT": {
+    "message": "Sol"
+  },
+  "SC_KEY_UP": {
+    "message": "Yukarı"
+  },
+  "SC_KEY_RIGHT": {
+    "message": "Sağ"
+  },
+  "SC_KEY_DOWN": {
+    "message": "Aşağı"
+  },
+  "SC_KEY_CTRL": {
+    "message": "Ctrl"
+  },
+  "SC_KEY_SHIFT": {
+    "message": "Shift"
+  },
+  "SC_KEY_ALT": {
+    "message": "Alt"
+  },
+  "SC_KEY_META": {
+    "message": "Meta"
+  },
+  "SC_KEY_OPTION": {
+    "message": "Option"
+  },
+  "SC_KEY_COMMAND": {
+    "message": "Cmd"
+  },
+  "SC_KEY_TAP": {
+    "message": "$1 (kısa basma)"
+  },
+  "SC_CONTEXT_PENDING": {
+    "message": "Bekleyen açılır pencere"
+  },
+  "SC_CONTEXT_POPUP": {
+    "message": "Açılır pencere"
+  },
+  "SC_CONTEXT_VISIBLE": {
+    "message": "Görünen açılır pencere"
+  },
+  "SC_CONTEXT_FULL_ZOOM": {
+    "message": "Tam yakınlaştırma"
+  },
+  "SC_CONTEXT_ALBUM": {
+    "message": "Albüm"
+  },
+  "SC_CONTEXT_VIDEO": {
+    "message": "Video/ses"
+  },
+  "SC_CONTEXT_IMAGE": {
+    "message": "Resim"
+  },
+  "SC_CONTEXT_SINGLE_ARROW_SEEK": {
+    "message": "Tek ok tuşuyla sarma"
+  },
+  "SC_CONTEXT_NOT": {
+    "message": "$1 değil"
+  },
+  "SC_CONTEXT_OR": {
+    "message": "veya"
+  },
+  "SC_NOTE_ONLY_WHEN": {
+    "message": "yalnızca şu durumda: $1"
+  },
+  "SC_EDITOR_STOP_LISTENING": {
+    "message": "Dinlemeyi durdur"
+  },
+  "SC_EDITOR_LISTENING_PROMPT": {
+    "message": "Bir tuşa veya fare düğmesine basın…"
+  },
+  "SC_EDITOR_SEARCH_PLACEHOLDER": {
+    "message": "Eylemleri veya tuşları ara"
+  },
+  "SC_EDITOR_CLEAR_SEARCH": {
+    "message": "Aramayı temizle"
+  },
+  "SC_EDITOR_KEY_SEARCH_TITLE": {
+    "message": "Tıklayın, ardından bağlı eylemleri bulmak için bir tuşa veya fare düğmesine basın"
+  },
+  "SC_EDITOR_ACTION_FILTER_TITLE": {
+    "message": "Eylemleri kısayollarının değiştirilip değiştirilmediğine göre göster"
+  },
+  "SC_EDITOR_STATUS_FILTER_TITLE": {
+    "message": "Eylemleri kısayollarının durumuna göre göster"
+  },
+  "SC_EDITOR_CLEAR_FILTERS": {
+    "message": "Filtreleri Temizle"
+  },
+  "SC_EDITOR_CLEAR_FILTERS_TITLE": {
+    "message": "Tüm eylemleri göster: her iki menüyü sıfırla ve aramayı temizle"
+  },
+  "SC_EDITOR_RESET_HEADING": {
+    "message": "Kısayolları Sıfırla"
+  },
+  "SC_EDITOR_RESET_DESCRIPTION": {
+    "message": "Tüm değişikliklerinizi kaldırarak her eylemin varsayılan kısayollarını geri yükleyin."
+  },
+  "SC_EDITOR_RESET_ALL": {
+    "message": "↺ Tüm Kısayolları Sıfırla…"
+  },
+  "SC_EDITOR_RESET_ALL_CONFIRM": {
+    "message": "Tüm eylemleri varsayılan kısayollarına geri yüklemek istediğinizden emin misiniz?"
+  },
+  "SC_EDITOR_FILTER_ALL": {
+    "message": "Tümü"
+  },
+  "SC_EDITOR_FILTER_MODIFIED": {
+    "message": "Değiştirilmiş"
+  },
+  "SC_EDITOR_FILTER_DEFAULT": {
+    "message": "Varsayılan"
+  },
+  "SC_EDITOR_FILTER_ANY_STATUS": {
+    "message": "Herhangi Bir Durum"
+  },
+  "SC_EDITOR_FILTER_NOT_SET": {
+    "message": "Ayarlanmamış"
+  },
+  "SC_EDITOR_FILTER_SET": {
+    "message": "Ayarlanmış"
+  },
+  "SC_EDITOR_FILTER_UNIQUE": {
+    "message": "Benzersiz"
+  },
+  "SC_EDITOR_FILTER_CONFLICTING": {
+    "message": "Çakışan"
+  },
+  "SC_EDITOR_FILTER_SHARED": {
+    "message": "Paylaşılan"
+  },
+  "SC_EDITOR_FILTER_REUSED": {
+    "message": "Çakışan / Paylaşılan"
+  },
+  "SC_EDITOR_SHOW_CONFLICTING": {
+    "message": "Çakışan kısayollara sahip eylemleri göster"
+  },
+  "SC_EDITOR_SHOW_SHARED": {
+    "message": "Paylaşılan kısayollara sahip eylemleri göster"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUT": {
+    "message": "⚠ $1 Çakışan Kısayol"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUTS": {
+    "message": "⚠ $1 Çakışan Kısayol"
+  },
+  "SC_EDITOR_SHARED_SHORTCUT": {
+    "message": "$1 Paylaşılan Kısayol"
+  },
+  "SC_EDITOR_SHARED_SHORTCUTS": {
+    "message": "$1 Paylaşılan Kısayol"
+  },
+  "SC_EDITOR_KEY_SEARCH_LABEL": {
+    "message": "Bir tuşa bağlı eylemleri bul"
+  },
+  "SC_EDITOR_NO_MATCHES": {
+    "message": "Eşleşen eylem yok."
+  },
+  "SC_EDITOR_RESET_ACTION": {
+    "message": "Değiştirildi: bu eylemin varsayılan kısayollarını geri yüklemek için tıklayın"
+  },
+  "SC_EDITOR_BINDING_NOTE": {
+    "message": "$1: $2."
+  },
+  "SC_EDITOR_ADD": {
+    "message": "Ekle"
+  },
+  "SC_EDITOR_ADD_TITLE": {
+    "message": "Kısayol ekle: tıklayın, ardından tuşa basın"
+  },
+  "SC_EDITOR_NEW_SHORTCUT_FOR": {
+    "message": "$1 için yeni kısayol: bir tuşa veya fare düğmesine basın"
+  },
+  "SC_EDITOR_QUOTED": {
+    "message": "“$1”"
+  },
+  "SC_EDITOR_LIST_AND": {
+    "message": "$1 ve $2"
+  },
+  "SC_EDITOR_ACTIVATION_KEY_CONFLICT": {
+    "message": "$1 bu eylemi asla çalıştırmaz: bu tuşu basılı tutmak açılır pencereleri etkinleştirdiğinden kısa basma kısayol olamaz."
+  },
+  "SC_EDITOR_CONFLICT_ONE": {
+    "message": "$1 bu eylemi asla çalıştırmaz: $2 geçerli olduğu her yerde önceliğe sahiptir."
+  },
+  "SC_EDITOR_CONFLICT_MANY": {
+    "message": "$1 bu eylemi asla çalıştırmaz: $2 geçerli oldukları her yerde önceliğe sahiptir."
+  },
+  "SC_EDITOR_SHARED_ONE": {
+    "message": "$1, $2 ile paylaşılır ve geçerli olduğu yerlerde o önceliklidir."
+  },
+  "SC_EDITOR_SHARED_MANY": {
+    "message": "$1, $2 ile paylaşılır ve geçerli oldukları yerlerde onlar önceliklidir."
+  },
+  "SC_EDITOR_REMOVE_HERE": {
+    "message": "$1 kısayolunu buradan kaldır"
+  },
+  "SC_EDITOR_REMOVE_FROM": {
+    "message": "$1 eyleminden kaldır"
+  },
+  "SC_EDITOR_TAKES_PRIORITY": {
+    "message": "$1 üzerinde önceliğe sahiptir"
+  },
+  "SC_EDITOR_REMOVE": {
+    "message": "Kaldır"
+  },
+  "SC_SINGLE_ARROW_SEEK": {
+    "message": "Albümlerdeki videoları sarmak için tek <b>Sağ/Sol</b> tuşlarını kullan"
+  },
+  "SC_EDITOR_HEADING": {
+    "message": "Klavye ve Fare Kısayolları"
+  },
+  "SC_EDITOR_ISSUES": {
+    "message": "Sorunlar: $1"
+  },
+  "SC_EDITOR_ISSUES_CONFLICTS": {
+    "message": "⚠ Çakışmalar ($1)"
+  },
+  "SC_EDITOR_ISSUES_SHARED": {
+    "message": "Paylaşılan ($1)"
   }
 }

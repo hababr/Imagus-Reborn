@@ -682,5 +682,518 @@
   },
   "TOOLBAR_EXPANDED": {
     "message": "πάντα ανεπτυγμένη"
+  },
+  "SC_ACTION_POPUP_CANCEL": {
+    "message": "Ακύρωση αναδυόμενου παραθύρου που δεν εμφανίστηκε ακόμη"
+  },
+  "SC_ACTION_MEDIA_PLAY_PAUSE": {
+    "message": "Αναπαραγωγή ή παύση (κρατήστε για διπλή ταχύτητα)"
+  },
+  "SC_ACTION_GENERAL_PRELOAD": {
+    "message": "Προφόρτιση εικόνων αυτής της σελίδας"
+  },
+  "SC_ACTION_GENERAL_TOGGLE_SITE": {
+    "message": "Ενεργοποίηση ή απενεργοποίηση του Imagus για αυτόν τον ιστότοπο"
+  },
+  "SC_ACTION_SAVE_SAVE": {
+    "message": "Αποθήκευση"
+  },
+  "SC_ACTION_SAVE_COPY_IMAGE": {
+    "message": "Αντιγραφή της εικόνας ή του καρέ βίντεο"
+  },
+  "SC_ACTION_SAVE_COPY_URL": {
+    "message": "Αντιγραφή της διεύθυνσης URL (πατήστε δύο φορές για τη λεζάντα)"
+  },
+  "SC_ACTION_VIEW_ZOOM_IN": {
+    "message": "Μεγέθυνση"
+  },
+  "SC_ACTION_VIEW_ZOOM_OUT": {
+    "message": "Σμίκρυνση"
+  },
+  "SC_ACTION_ALBUM_GRID": {
+    "message": "Εμφάνιση ή απόκρυψη πλέγματος άλμπουμ"
+  },
+  "SC_ACTION_VIEW_HI_RES": {
+    "message": "Εναλλαγή μεταξύ υψηλής και χαμηλής ανάλυσης"
+  },
+  "SC_ACTION_VIEW_HI_RES_DEFAULT": {
+    "message": "Εναλλαγή ανάλυσης και αλλαγή της προεπιλογής μέχρι να επαναφορτωθεί η σελίδα"
+  },
+  "SC_ACTION_POPUP_HIDE": {
+    "message": "Απόκρυψη του αναδυόμενου παραθύρου και διακοπή φόρτωσης"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM": {
+    "message": "Είσοδος ή έξοδος από την πλήρη μεγέθυνση"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM_OTHER_MODE": {
+    "message": "Είσοδος στην πλήρη μεγέθυνση με την άλλη λειτουργία μετακίνησης ή εναλλαγή λειτουργιών"
+  },
+  "SC_ACTION_MEDIA_CONTROLS": {
+    "message": "Εμφάνιση ή απόκρυψη στοιχείων ελέγχου αναπαραγωγής"
+  },
+  "SC_ACTION_MEDIA_FORWARD": {
+    "message": "Μπροστά 5 δευτερόλεπτα"
+  },
+  "SC_ACTION_MEDIA_BACK": {
+    "message": "Πίσω 5 δευτερόλεπτα"
+  },
+  "SC_ACTION_MEDIA_FORWARD_LONG": {
+    "message": "Μπροστά 15 δευτερόλεπτα"
+  },
+  "SC_ACTION_MEDIA_BACK_LONG": {
+    "message": "Πίσω 15 δευτερόλεπτα"
+  },
+  "SC_ACTION_MEDIA_VOLUME_UP": {
+    "message": "Αύξηση έντασης"
+  },
+  "SC_ACTION_MEDIA_VOLUME_DOWN": {
+    "message": "Μείωση έντασης"
+  },
+  "SC_ACTION_MEDIA_FASTER": {
+    "message": "Πιο γρήγορα"
+  },
+  "SC_ACTION_MEDIA_SLOWER": {
+    "message": "Πιο αργά"
+  },
+  "SC_ACTION_ALBUM_NEXT": {
+    "message": "Επόμενο στοιχείο"
+  },
+  "SC_ACTION_ALBUM_PREVIOUS": {
+    "message": "Προηγούμενο στοιχείο"
+  },
+  "SC_ACTION_ALBUM_FORWARD5": {
+    "message": "Μπροστά 5 στοιχεία"
+  },
+  "SC_ACTION_ALBUM_BACK5": {
+    "message": "Πίσω 5 στοιχεία"
+  },
+  "SC_ACTION_ALBUM_FIRST": {
+    "message": "Πρώτο στοιχείο"
+  },
+  "SC_ACTION_ALBUM_LAST": {
+    "message": "Τελευταίο στοιχείο"
+  },
+  "SC_ACTION_ALBUM_JUMP": {
+    "message": "Μετάβαση σε αριθμό στοιχείου ή αναζήτηση στις λεζάντες"
+  },
+  "SC_ACTION_MEDIA_NEXT_FRAME": {
+    "message": "Επόμενο καρέ (ήχος: μπροστά 4 δευτερόλεπτα)"
+  },
+  "SC_ACTION_MEDIA_PREVIOUS_FRAME": {
+    "message": "Προηγούμενο καρέ (ήχος: πίσω 4 δευτερόλεπτα)"
+  },
+  "SC_ACTION_VIEW_SCALE_UP": {
+    "message": "Ενεργοποίηση ή απενεργοποίηση κλιμάκωσης μικρών εικόνων"
+  },
+  "SC_ACTION_VIEW_FULL_SPACE": {
+    "message": "Ενεργοποίηση ή απενεργοποίηση χρήσης όλου του διαθέσιμου χώρου"
+  },
+  "SC_ACTION_CAPTION_WRAP": {
+    "message": "Αναδίπλωση ή μη αναδίπλωση της λεζάντας"
+  },
+  "SC_ACTION_CAPTION_CYCLE": {
+    "message": "Εναλλαγή των πληροφοριών που εμφανίζει η λεζάντα"
+  },
+  "SC_ACTION_GENERAL_HISTORY": {
+    "message": "Προσθήκη ή αφαίρεση από το ιστορικό"
+  },
+  "SC_ACTION_GENERAL_AUTO_HISTORY": {
+    "message": "Ενεργοποίηση ή απενεργοποίηση αυτόματου ιστορικού μέχρι να επαναφορτωθεί η σελίδα"
+  },
+  "SC_ACTION_OPEN_SEND_TO": {
+    "message": "Αποστολή της εικόνας στους επισημασμένους ιστότοπους"
+  },
+  "SC_ACTION_OPEN_SEND_TO_BACKGROUND": {
+    "message": "Αποστολή της εικόνας στους επισημασμένους ιστότοπους σε καρτέλες παρασκηνίου"
+  },
+  "SC_ACTION_OPEN_TAB": {
+    "message": "Άνοιγμα σε νέα καρτέλα"
+  },
+  "SC_ACTION_OPEN_BACKGROUND_TAB": {
+    "message": "Άνοιγμα σε καρτέλα παρασκηνίου"
+  },
+  "SC_ACTION_OPEN_WINDOW": {
+    "message": "Άνοιγμα σε αναδυόμενο παράθυρο"
+  },
+  "SC_ACTION_MEDIA_MUTE": {
+    "message": "Σίγαση ή κατάργηση σίγασης"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_START": {
+    "message": "Μετάβαση στην αρχή"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_PERCENT": {
+    "message": "Μετάβαση στο $1%",
+    "description": "$1 is a percentage of the video's length: 10, 20, … 90."
+  },
+  "SC_GROUP_POPUP": {
+    "message": "Αναδυόμενο παράθυρο",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_VIEW": {
+    "message": "Προβολή και πλήρης μεγέθυνση",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_ALBUM": {
+    "message": "Άλμπουμ",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_MEDIA": {
+    "message": "Βίντεο και ήχος",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_CAPTION": {
+    "message": "Λεζάντα",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_SAVE": {
+    "message": "Αποθήκευση και αντιγραφή",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_OPEN": {
+    "message": "Άνοιγμα και αποστολή",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_GROUP_GENERAL": {
+    "message": "Γενικά",
+    "description": "A heading for a group of actions in the shortcut editor."
+  },
+  "SC_NOTE_SEEK_IN_ALBUMS": {
+    "message": "στα άλμπουμ, μόνο όταν είναι ενεργό το «Χρήση μεμονωμένων πλήκτρων Δεξιά/Αριστερά για μετακίνηση στα βίντεο των άλμπουμ»",
+    "description": "Explains when Right/Left (and Shift+Right/Left) seek a video in an album; shown as \"Right: …\".  Quotes the option SC_SINGLE_ARROW_SEEK, so keep the two in step.  The invisible word joiner after the slash keeps \"Right/Left\" on one line."
+  },
+  "SC_KEY_MIDDLE_BUTTON": {
+    "message": "Μεσαίο κουμπί",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_BACK_BUTTON": {
+    "message": "Κουμπί επιστροφής",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_FORWARD_BUTTON": {
+    "message": "Κουμπί προώθησης",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_BACKSPACE": {
+    "message": "Backspace",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_TAB": {
+    "message": "Tab",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_ESC": {
+    "message": "Esc",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_SPACE": {
+    "message": "Διάστημα",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_ENTER": {
+    "message": "Enter",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_INSERT": {
+    "message": "Insert",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_DELETE": {
+    "message": "Delete",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_HOME": {
+    "message": "Home",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_END": {
+    "message": "End",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_PAGE_UP": {
+    "message": "Page Up",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_PAGE_DOWN": {
+    "message": "Page Down",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_LEFT": {
+    "message": "Αριστερά",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_UP": {
+    "message": "Πάνω",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_RIGHT": {
+    "message": "Δεξιά",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_DOWN": {
+    "message": "Κάτω",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_CTRL": {
+    "message": "Ctrl",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_SHIFT": {
+    "message": "Shift",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_ALT": {
+    "message": "Alt",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_META": {
+    "message": "Meta",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_OPTION": {
+    "message": "Option",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_COMMAND": {
+    "message": "Cmd",
+    "description": "A key name, as shown in a shortcut such as \"Ctrl+Shift+O\"."
+  },
+  "SC_KEY_TAP": {
+    "message": "$1 (πάτημα)",
+    "description": "A shortcut made by tapping a modifier key by itself.  $1 is the key, such as \"Shift\"."
+  },
+  "SC_CONTEXT_PENDING": {
+    "message": "Εκκρεμές αναδυόμενο παράθυρο",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_POPUP": {
+    "message": "Αναδυόμενο παράθυρο",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_VISIBLE": {
+    "message": "Ορατό αναδυόμενο παράθυρο",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_FULL_ZOOM": {
+    "message": "Πλήρης μεγέθυνση",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_ALBUM": {
+    "message": "Άλμπουμ",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_VIDEO": {
+    "message": "Βίντεο/ήχος",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_IMAGE": {
+    "message": "Εικόνα",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_SINGLE_ARROW_SEEK": {
+    "message": "Μετακίνηση με μονό βέλος",
+    "description": "Where an action works, shown under its name in the shortcut editor, e.g., \"Pop-up · Video/audio\"."
+  },
+  "SC_CONTEXT_NOT": {
+    "message": "όχι $1",
+    "description": "Negates a context, e.g., \"not Full-zoom\"."
+  },
+  "SC_CONTEXT_OR": {
+    "message": "ή",
+    "description": "Joins two contexts, e.g., \"not Album, or Single-arrow seeking\"."
+  },
+  "SC_NOTE_ONLY_WHEN": {
+    "message": "μόνο όταν: $1",
+    "description": "Explains a shortcut that only works in some contexts; $1 lists them.  Shown as \"Right: only when: …\"."
+  },
+  "SC_EDITOR_STOP_LISTENING": {
+    "message": "Διακοπή ακρόασης"
+  },
+  "SC_EDITOR_LISTENING_PROMPT": {
+    "message": "Πατήστε ένα πλήκτρο ή κουμπί ποντικιού…",
+    "description": "Shown in a field that's waiting for a key or mouse button."
+  },
+  "SC_EDITOR_SEARCH_PLACEHOLDER": {
+    "message": "Αναζήτηση ενεργειών ή πλήκτρων"
+  },
+  "SC_EDITOR_CLEAR_SEARCH": {
+    "message": "Εκκαθάριση αναζήτησης"
+  },
+  "SC_EDITOR_KEY_SEARCH_TITLE": {
+    "message": "Κάντε κλικ και πατήστε ένα πλήκτρο ή κουμπί ποντικιού για να βρείτε τις συνδεδεμένες ενέργειες"
+  },
+  "SC_EDITOR_ACTION_FILTER_TITLE": {
+    "message": "Εμφάνιση ενεργειών ανάλογα με το αν έχουν τροποποιηθεί οι συντομεύσεις"
+  },
+  "SC_EDITOR_STATUS_FILTER_TITLE": {
+    "message": "Εμφάνιση ενεργειών ανάλογα με την κατάσταση των συντομεύσεων"
+  },
+  "SC_EDITOR_CLEAR_FILTERS": {
+    "message": "Εκκαθάριση φίλτρων"
+  },
+  "SC_EDITOR_CLEAR_FILTERS_TITLE": {
+    "message": "Εμφάνιση όλων των ενεργειών: επαναφορά και των δύο μενού και εκκαθάριση αναζήτησης"
+  },
+  "SC_EDITOR_RESET_HEADING": {
+    "message": "Επαναφορά συντομεύσεων"
+  },
+  "SC_EDITOR_RESET_DESCRIPTION": {
+    "message": "Επαναφορά όλων των ενεργειών στις προεπιλεγμένες συντομεύσεις και αφαίρεση όλων των τροποποιήσεων."
+  },
+  "SC_EDITOR_RESET_ALL": {
+    "message": "↺ Επαναφορά όλων των συντομεύσεων…",
+    "description": "A button; the ellipsis means it asks for confirmation."
+  },
+  "SC_EDITOR_RESET_ALL_CONFIRM": {
+    "message": "Θέλετε σίγουρα να επαναφέρετε όλες τις ενέργειες στις προεπιλεγμένες συντομεύσεις;"
+  },
+  "SC_EDITOR_FILTER_ALL": {
+    "message": "Όλες",
+    "description": "An option in the menu that filters actions by whether their shortcuts are modified."
+  },
+  "SC_EDITOR_FILTER_MODIFIED": {
+    "message": "Τροποποιημένες",
+    "description": "An option in the menu that filters actions by whether their shortcuts are modified."
+  },
+  "SC_EDITOR_FILTER_DEFAULT": {
+    "message": "Προεπιλογή",
+    "description": "An option in the menu that filters actions by whether their shortcuts are modified."
+  },
+  "SC_EDITOR_FILTER_ANY_STATUS": {
+    "message": "Οποιαδήποτε κατάσταση",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_FILTER_NOT_SET": {
+    "message": "Δεν έχει οριστεί",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_FILTER_SET": {
+    "message": "Ορισμένη",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_FILTER_UNIQUE": {
+    "message": "Μοναδική",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_FILTER_CONFLICTING": {
+    "message": "Σε σύγκρουση",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_FILTER_SHARED": {
+    "message": "Κοινόχρηστη",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_FILTER_REUSED": {
+    "message": "Σε σύγκρουση / Κοινόχρηστη",
+    "description": "An option in the menu that filters actions by the status of their shortcuts."
+  },
+  "SC_EDITOR_SHOW_CONFLICTING": {
+    "message": "Εμφάνιση ενεργειών με συντομεύσεις σε σύγκρουση"
+  },
+  "SC_EDITOR_SHOW_SHARED": {
+    "message": "Εμφάνιση ενεργειών με κοινόχρηστες συντομεύσεις"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUT": {
+    "message": "⚠ $1 συντομεύση σε σύγκρουση",
+    "description": "Part of the line counting the shortcuts that never run.  $1 is 1."
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUTS": {
+    "message": "⚠ $1 συντομεύσεις σε σύγκρουση",
+    "description": "Part of the line counting the shortcuts that never run.  $1 is a number greater than 1."
+  },
+  "SC_EDITOR_SHARED_SHORTCUT": {
+    "message": "$1 κοινόχρηστη συντόμευση",
+    "description": "Part of the line counting the shortcuts that run different actions in different contexts.  $1 is 1."
+  },
+  "SC_EDITOR_SHARED_SHORTCUTS": {
+    "message": "$1 κοινόχρηστες συντομεύσεις",
+    "description": "Part of the line counting the shortcuts that run different actions in different contexts.  $1 is a number greater than 1."
+  },
+  "SC_EDITOR_KEY_SEARCH_LABEL": {
+    "message": "Εύρεση των ενεργειών που συνδέονται με ένα πλήκτρο",
+    "description": "The key-search button's name for screen readers."
+  },
+  "SC_EDITOR_NO_MATCHES": {
+    "message": "Δεν υπάρχουν αντίστοιχες ενέργειες."
+  },
+  "SC_EDITOR_RESET_ACTION": {
+    "message": "Τροποποιημένη: κάντε κλικ για επαναφορά των προεπιλεγμένων συντομεύσεων αυτής της ενέργειας"
+  },
+  "SC_EDITOR_BINDING_NOTE": {
+    "message": "$1: $2.",
+    "description": "A tooltip on a shortcut chip's note icon.  $1 is a shortcut, such as \"Right\"; $2 explains when it works."
+  },
+  "SC_EDITOR_ADD": {
+    "message": "Προσθήκη",
+    "description": "A button that records a new shortcut for an action."
+  },
+  "SC_EDITOR_ADD_TITLE": {
+    "message": "Προσθήκη συντόμευσης: κάντε κλικ και πατήστε τη"
+  },
+  "SC_EDITOR_NEW_SHORTCUT_FOR": {
+    "message": "Νέα συντόμευση για $1: πατήστε ένα πλήκτρο ή κουμπί ποντικιού",
+    "description": "For screen readers.  $1 is a quoted action name."
+  },
+  "SC_EDITOR_QUOTED": {
+    "message": "«$1»",
+    "description": "Quotes an action name; use your language's quotation marks."
+  },
+  "SC_EDITOR_LIST_AND": {
+    "message": "$1 και $2",
+    "description": "Joins action names, e.g., “Next item” and “Play or pause”."
+  },
+  "SC_EDITOR_ACTIVATION_KEY_CONFLICT": {
+    "message": "$1 δεν εκτελεί ποτέ αυτή την ενέργεια: κρατώντας το πλήκτρο ενεργοποιούνται τα αναδυόμενα παράθυρα, οπότε το πάτημά του δεν μπορεί να είναι συντόμευση.",
+    "description": "$1 is a modifier tap, such as \"Shift (tap)\"."
+  },
+  "SC_EDITOR_CONFLICT_ONE": {
+    "message": "$1 δεν εκτελεί ποτέ αυτή την ενέργεια: το $2 έχει προτεραιότητα όπου εφαρμόζεται.",
+    "description": "$1 is a shortcut; $2 is a quoted action name."
+  },
+  "SC_EDITOR_CONFLICT_MANY": {
+    "message": "$1 δεν εκτελεί ποτέ αυτή την ενέργεια: τα $2 έχουν προτεραιότητα όπου εφαρμόζονται.",
+    "description": "$1 is a shortcut; $2 is a list of quoted action names."
+  },
+  "SC_EDITOR_SHARED_ONE": {
+    "message": "Το $1 είναι κοινόχρηστο με το $2, το οποίο έχει προτεραιότητα όπου εφαρμόζεται επίσης.",
+    "description": "$1 is a shortcut; $2 is a quoted action name."
+  },
+  "SC_EDITOR_SHARED_MANY": {
+    "message": "Το $1 είναι κοινόχρηστο με τα $2, τα οποία έχουν προτεραιότητα όπου εφαρμόζονται επίσης.",
+    "description": "$1 is a shortcut; $2 is a list of quoted action names."
+  },
+  "SC_EDITOR_REMOVE_HERE": {
+    "message": "Αφαίρεση $1 εδώ",
+    "description": "A button.  $1 is a shortcut, such as \"Ctrl+Z\"."
+  },
+  "SC_EDITOR_REMOVE_FROM": {
+    "message": "Αφαίρεσή του από το $1",
+    "description": "A button.  $1 is a quoted action name."
+  },
+  "SC_EDITOR_TAKES_PRIORITY": {
+    "message": "Έχει προτεραιότητα έναντι του $1",
+    "description": "A tooltip on a shortcut.  $1 is one or more quoted action names."
+  },
+  "SC_EDITOR_REMOVE": {
+    "message": "Αφαίρεση",
+    "description": "The tooltip of the × on a shortcut."
+  },
+  "SC_SINGLE_ARROW_SEEK": {
+    "message": "Χρήση μεμονωμένων πλήκτρων <b>Δεξιά/Αριστερά</b> για μετακίνηση στα βίντεο των άλμπουμ",
+    "description": "An option.  SC_NOTE_SEEK_IN_ALBUMS quotes it, so keep the two in step."
+  },
+  "SC_EDITOR_HEADING": {
+    "message": "Συντομεύσεις πληκτρολογίου και ποντικιού"
+  },
+  "SC_EDITOR_ISSUES": {
+    "message": "Προβλήματα: $1",
+    "description": "The heading of an action's collapsible list of conflicting and shared shortcuts.  $1 is the counts, e.g., \"⚠ Conflicts (2) ⋅ Shared (1)\"."
+  },
+  "SC_EDITOR_ISSUES_CONFLICTS": {
+    "message": "⚠ Συγκρούσεις ($1)",
+    "description": "Part of the Issues heading.  $1 is how many of the action's shortcuts conflict."
+  },
+  "SC_EDITOR_ISSUES_SHARED": {
+    "message": "Κοινόχρηστες ($1)",
+    "description": "Part of the Issues heading.  $1 is how many of the action's shortcuts are shared with other actions."
   }
 }

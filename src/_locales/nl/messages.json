@@ -682,5 +682,437 @@
   },
   "TOOLBAR_EXPANDED": {
     "message": "altijd uitgeklapt"
+  },
+  "SC_ACTION_POPUP_CANCEL": {
+    "message": "Een pop-up annuleren die nog niet is verschenen"
+  },
+  "SC_ACTION_MEDIA_PLAY_PAUSE": {
+    "message": "Afspelen of pauzeren (vasthouden voor dubbele snelheid)"
+  },
+  "SC_ACTION_GENERAL_PRELOAD": {
+    "message": "Afbeeldingen van deze pagina vooraf laden"
+  },
+  "SC_ACTION_GENERAL_TOGGLE_SITE": {
+    "message": "Imagus voor deze website in- of uitschakelen"
+  },
+  "SC_ACTION_SAVE_SAVE": {
+    "message": "Opslaan"
+  },
+  "SC_ACTION_SAVE_COPY_IMAGE": {
+    "message": "Afbeelding of videobeeld kopiëren"
+  },
+  "SC_ACTION_SAVE_COPY_URL": {
+    "message": "URL kopiëren (twee keer drukken voor het onderschrift)"
+  },
+  "SC_ACTION_VIEW_ZOOM_IN": {
+    "message": "Inzoomen"
+  },
+  "SC_ACTION_VIEW_ZOOM_OUT": {
+    "message": "Uitzoomen"
+  },
+  "SC_ACTION_ALBUM_GRID": {
+    "message": "Albumraster tonen of verbergen"
+  },
+  "SC_ACTION_VIEW_HI_RES": {
+    "message": "Tussen hoge en lage resolutie schakelen"
+  },
+  "SC_ACTION_VIEW_HI_RES_DEFAULT": {
+    "message": "Resolutie wijzigen en standaardwaarde omkeren tot de pagina opnieuw wordt geladen"
+  },
+  "SC_ACTION_POPUP_HIDE": {
+    "message": "Pop-up verbergen en laden stoppen"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM": {
+    "message": "Volledige zoom openen of verlaten"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM_OTHER_MODE": {
+    "message": "Volledige zoom openen in de andere verplaatsmodus of van modus wisselen"
+  },
+  "SC_ACTION_MEDIA_CONTROLS": {
+    "message": "Spelerknoppen tonen of verbergen"
+  },
+  "SC_ACTION_MEDIA_FORWARD": {
+    "message": "5 seconden vooruit"
+  },
+  "SC_ACTION_MEDIA_BACK": {
+    "message": "5 seconden terug"
+  },
+  "SC_ACTION_MEDIA_FORWARD_LONG": {
+    "message": "15 seconden vooruit"
+  },
+  "SC_ACTION_MEDIA_BACK_LONG": {
+    "message": "15 seconden terug"
+  },
+  "SC_ACTION_MEDIA_VOLUME_UP": {
+    "message": "Volume verhogen"
+  },
+  "SC_ACTION_MEDIA_VOLUME_DOWN": {
+    "message": "Volume verlagen"
+  },
+  "SC_ACTION_MEDIA_FASTER": {
+    "message": "Sneller"
+  },
+  "SC_ACTION_MEDIA_SLOWER": {
+    "message": "Langzamer"
+  },
+  "SC_ACTION_ALBUM_NEXT": {
+    "message": "Volgend item"
+  },
+  "SC_ACTION_ALBUM_PREVIOUS": {
+    "message": "Vorige item"
+  },
+  "SC_ACTION_ALBUM_FORWARD5": {
+    "message": "5 items vooruit"
+  },
+  "SC_ACTION_ALBUM_BACK5": {
+    "message": "5 items terug"
+  },
+  "SC_ACTION_ALBUM_FIRST": {
+    "message": "Eerste item"
+  },
+  "SC_ACTION_ALBUM_LAST": {
+    "message": "Laatste item"
+  },
+  "SC_ACTION_ALBUM_JUMP": {
+    "message": "Naar een itemnummer gaan of in de onderschriften zoeken"
+  },
+  "SC_ACTION_MEDIA_NEXT_FRAME": {
+    "message": "Volgend beeld (audio: 4 seconden vooruit)"
+  },
+  "SC_ACTION_MEDIA_PREVIOUS_FRAME": {
+    "message": "Vorige beeld (audio: 4 seconden terug)"
+  },
+  "SC_ACTION_VIEW_SCALE_UP": {
+    "message": "Vergroten van kleine afbeeldingen in- of uitschakelen"
+  },
+  "SC_ACTION_VIEW_FULL_SPACE": {
+    "message": "Gebruik van alle beschikbare ruimte in- of uitschakelen"
+  },
+  "SC_ACTION_CAPTION_WRAP": {
+    "message": "Onderschrift laten omlopen of niet"
+  },
+  "SC_ACTION_CAPTION_CYCLE": {
+    "message": "Wijzigen wat het onderschrift toont"
+  },
+  "SC_ACTION_GENERAL_HISTORY": {
+    "message": "Aan of uit geschiedenis toevoegen"
+  },
+  "SC_ACTION_GENERAL_AUTO_HISTORY": {
+    "message": "Automatische geschiedenis in- of uitschakelen tot de pagina opnieuw wordt geladen"
+  },
+  "SC_ACTION_OPEN_SEND_TO": {
+    "message": "Afbeelding naar gemarkeerde sites verzenden"
+  },
+  "SC_ACTION_OPEN_SEND_TO_BACKGROUND": {
+    "message": "Afbeelding naar gemarkeerde sites verzenden in achtergrondtabbladen"
+  },
+  "SC_ACTION_OPEN_TAB": {
+    "message": "In nieuw tabblad openen"
+  },
+  "SC_ACTION_OPEN_BACKGROUND_TAB": {
+    "message": "In achtergrondtabblad openen"
+  },
+  "SC_ACTION_OPEN_WINDOW": {
+    "message": "In pop-upvenster openen"
+  },
+  "SC_ACTION_MEDIA_MUTE": {
+    "message": "Dempen of dempen opheffen"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_START": {
+    "message": "Naar het begin springen"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_PERCENT": {
+    "message": "Naar $1% springen"
+  },
+  "SC_GROUP_POPUP": {
+    "message": "Pop-up"
+  },
+  "SC_GROUP_VIEW": {
+    "message": "Weergave en volledige zoom"
+  },
+  "SC_GROUP_ALBUM": {
+    "message": "Album"
+  },
+  "SC_GROUP_MEDIA": {
+    "message": "Video en audio"
+  },
+  "SC_GROUP_CAPTION": {
+    "message": "Onderschrift"
+  },
+  "SC_GROUP_SAVE": {
+    "message": "Opslaan en kopiëren"
+  },
+  "SC_GROUP_OPEN": {
+    "message": "Openen en verzenden"
+  },
+  "SC_GROUP_GENERAL": {
+    "message": "Algemeen"
+  },
+  "SC_NOTE_SEEK_IN_ALBUMS": {
+    "message": "in albums, alleen wanneer „Enkele toets Rechts/Links gebruiken om in albumvideo’s te zoeken” aan staat"
+  },
+  "SC_KEY_MIDDLE_BUTTON": {
+    "message": "Middelste klik"
+  },
+  "SC_KEY_BACK_BUTTON": {
+    "message": "Knop Terug"
+  },
+  "SC_KEY_FORWARD_BUTTON": {
+    "message": "Knop Vooruit"
+  },
+  "SC_KEY_BACKSPACE": {
+    "message": "Backspace"
+  },
+  "SC_KEY_TAB": {
+    "message": "Tab"
+  },
+  "SC_KEY_ESC": {
+    "message": "Esc"
+  },
+  "SC_KEY_SPACE": {
+    "message": "Spatie"
+  },
+  "SC_KEY_ENTER": {
+    "message": "Enter"
+  },
+  "SC_KEY_INSERT": {
+    "message": "Insert"
+  },
+  "SC_KEY_DELETE": {
+    "message": "Delete"
+  },
+  "SC_KEY_HOME": {
+    "message": "Home"
+  },
+  "SC_KEY_END": {
+    "message": "End"
+  },
+  "SC_KEY_PAGE_UP": {
+    "message": "Page Up"
+  },
+  "SC_KEY_PAGE_DOWN": {
+    "message": "Page Down"
+  },
+  "SC_KEY_LEFT": {
+    "message": "Links"
+  },
+  "SC_KEY_UP": {
+    "message": "Omhoog"
+  },
+  "SC_KEY_RIGHT": {
+    "message": "Rechts"
+  },
+  "SC_KEY_DOWN": {
+    "message": "Omlaag"
+  },
+  "SC_KEY_CTRL": {
+    "message": "Ctrl"
+  },
+  "SC_KEY_SHIFT": {
+    "message": "Shift"
+  },
+  "SC_KEY_ALT": {
+    "message": "Alt"
+  },
+  "SC_KEY_META": {
+    "message": "Meta"
+  },
+  "SC_KEY_OPTION": {
+    "message": "Option"
+  },
+  "SC_KEY_COMMAND": {
+    "message": "Cmd"
+  },
+  "SC_KEY_TAP": {
+    "message": "$1 (tik)"
+  },
+  "SC_CONTEXT_PENDING": {
+    "message": "Wachtende pop-up"
+  },
+  "SC_CONTEXT_POPUP": {
+    "message": "Pop-up"
+  },
+  "SC_CONTEXT_VISIBLE": {
+    "message": "Zichtbare pop-up"
+  },
+  "SC_CONTEXT_FULL_ZOOM": {
+    "message": "Volledige zoom"
+  },
+  "SC_CONTEXT_ALBUM": {
+    "message": "Album"
+  },
+  "SC_CONTEXT_VIDEO": {
+    "message": "Video/audio"
+  },
+  "SC_CONTEXT_IMAGE": {
+    "message": "Afbeelding"
+  },
+  "SC_CONTEXT_SINGLE_ARROW_SEEK": {
+    "message": "Zoeken met één pijltoets"
+  },
+  "SC_CONTEXT_NOT": {
+    "message": "niet $1"
+  },
+  "SC_CONTEXT_OR": {
+    "message": "of"
+  },
+  "SC_NOTE_ONLY_WHEN": {
+    "message": "alleen wanneer: $1"
+  },
+  "SC_EDITOR_STOP_LISTENING": {
+    "message": "Stoppen met luisteren"
+  },
+  "SC_EDITOR_LISTENING_PROMPT": {
+    "message": "Druk op een toets of muisknop…"
+  },
+  "SC_EDITOR_SEARCH_PLACEHOLDER": {
+    "message": "Acties of toetsen zoeken"
+  },
+  "SC_EDITOR_CLEAR_SEARCH": {
+    "message": "Zoekopdracht wissen"
+  },
+  "SC_EDITOR_KEY_SEARCH_TITLE": {
+    "message": "Klik en druk op een toets of muisknop om de daaraan gekoppelde acties te vinden"
+  },
+  "SC_EDITOR_ACTION_FILTER_TITLE": {
+    "message": "Acties tonen op basis van gewijzigde sneltoetsen"
+  },
+  "SC_EDITOR_STATUS_FILTER_TITLE": {
+    "message": "Acties tonen op basis van de status van hun sneltoetsen"
+  },
+  "SC_EDITOR_CLEAR_FILTERS": {
+    "message": "Filters wissen"
+  },
+  "SC_EDITOR_CLEAR_FILTERS_TITLE": {
+    "message": "Alle acties tonen: beide menu’s herstellen en zoekopdracht wissen"
+  },
+  "SC_EDITOR_RESET_HEADING": {
+    "message": "Sneltoetsen herstellen"
+  },
+  "SC_EDITOR_RESET_DESCRIPTION": {
+    "message": "Alle acties herstellen naar hun standaardsneltoetsen en alle wijzigingen verwijderen."
+  },
+  "SC_EDITOR_RESET_ALL": {
+    "message": "↺ Alle sneltoetsen herstellen…"
+  },
+  "SC_EDITOR_RESET_ALL_CONFIRM": {
+    "message": "Weet u zeker dat u alle acties naar hun standaardsneltoetsen wilt herstellen?"
+  },
+  "SC_EDITOR_FILTER_ALL": {
+    "message": "Alle"
+  },
+  "SC_EDITOR_FILTER_MODIFIED": {
+    "message": "Gewijzigd"
+  },
+  "SC_EDITOR_FILTER_DEFAULT": {
+    "message": "Standaard"
+  },
+  "SC_EDITOR_FILTER_ANY_STATUS": {
+    "message": "Elke status"
+  },
+  "SC_EDITOR_FILTER_NOT_SET": {
+    "message": "Niet ingesteld"
+  },
+  "SC_EDITOR_FILTER_SET": {
+    "message": "Ingesteld"
+  },
+  "SC_EDITOR_FILTER_UNIQUE": {
+    "message": "Uniek"
+  },
+  "SC_EDITOR_FILTER_CONFLICTING": {
+    "message": "Conflicterend"
+  },
+  "SC_EDITOR_FILTER_SHARED": {
+    "message": "Gedeeld"
+  },
+  "SC_EDITOR_FILTER_REUSED": {
+    "message": "Conflicterend / Gedeeld"
+  },
+  "SC_EDITOR_SHOW_CONFLICTING": {
+    "message": "Acties met conflicterende sneltoetsen tonen"
+  },
+  "SC_EDITOR_SHOW_SHARED": {
+    "message": "Acties met gedeelde sneltoetsen tonen"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUT": {
+    "message": "⚠ $1 conflicterende sneltoets"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUTS": {
+    "message": "⚠ $1 conflicterende sneltoetsen"
+  },
+  "SC_EDITOR_SHARED_SHORTCUT": {
+    "message": "$1 gedeelde sneltoets"
+  },
+  "SC_EDITOR_SHARED_SHORTCUTS": {
+    "message": "$1 gedeelde sneltoetsen"
+  },
+  "SC_EDITOR_KEY_SEARCH_LABEL": {
+    "message": "Acties vinden die aan een toets zijn gekoppeld"
+  },
+  "SC_EDITOR_NO_MATCHES": {
+    "message": "Geen acties gevonden."
+  },
+  "SC_EDITOR_RESET_ACTION": {
+    "message": "Gewijzigd: klik om de standaardsneltoetsen van deze actie te herstellen"
+  },
+  "SC_EDITOR_BINDING_NOTE": {
+    "message": "$1: $2."
+  },
+  "SC_EDITOR_ADD": {
+    "message": "Toevoegen"
+  },
+  "SC_EDITOR_ADD_TITLE": {
+    "message": "Sneltoets toevoegen: klik en druk erop"
+  },
+  "SC_EDITOR_NEW_SHORTCUT_FOR": {
+    "message": "Nieuwe sneltoets voor $1: druk op een toets of muisknop"
+  },
+  "SC_EDITOR_QUOTED": {
+    "message": "„$1”"
+  },
+  "SC_EDITOR_LIST_AND": {
+    "message": "$1 en $2"
+  },
+  "SC_EDITOR_ACTIVATION_KEY_CONFLICT": {
+    "message": "$1 voert deze actie nooit uit: door deze toets ingedrukt te houden worden pop-ups geactiveerd, dus tikken erop kan geen sneltoets zijn."
+  },
+  "SC_EDITOR_CONFLICT_ONE": {
+    "message": "$1 voert deze actie nooit uit: $2 heeft voorrang waar deze geldt."
+  },
+  "SC_EDITOR_CONFLICT_MANY": {
+    "message": "$1 voert deze actie nooit uit: $2 hebben voorrang waar ze gelden."
+  },
+  "SC_EDITOR_SHARED_ONE": {
+    "message": "$1 wordt gedeeld met $2, dat voorrang heeft waar het ook geldt."
+  },
+  "SC_EDITOR_SHARED_MANY": {
+    "message": "$1 wordt gedeeld met $2, die voorrang hebben waar ze ook gelden."
+  },
+  "SC_EDITOR_REMOVE_HERE": {
+    "message": "$1 hier verwijderen"
+  },
+  "SC_EDITOR_REMOVE_FROM": {
+    "message": "Uit $1 verwijderen"
+  },
+  "SC_EDITOR_TAKES_PRIORITY": {
+    "message": "Heeft voorrang op $1"
+  },
+  "SC_EDITOR_REMOVE": {
+    "message": "Verwijderen"
+  },
+  "SC_SINGLE_ARROW_SEEK": {
+    "message": "Enkele <b>Rechts/Links</b>-toetsen gebruiken om in albumvideo’s te zoeken"
+  },
+  "SC_EDITOR_HEADING": {
+    "message": "Sneltoetsen voor toetsenbord en muis"
+  },
+  "SC_EDITOR_ISSUES": {
+    "message": "Problemen: $1"
+  },
+  "SC_EDITOR_ISSUES_CONFLICTS": {
+    "message": "⚠ Conflicten ($1)"
+  },
+  "SC_EDITOR_ISSUES_SHARED": {
+    "message": "Gedeeld ($1)"
   }
 }

@@ -1149,18 +1149,20 @@ section.warning {
     border: 1px solid #999;
     border-radius: 3px;
     padding: 2px 0px 0 0;
-    color: #666;
+    color: #1155ef;
     font-size: 12px;
     font-weight: 600;
     line-height: 1;
     cursor: help;
     position: relative;
     z-index: 1;
+    opacity: 0.7;
 }
 .shortcut-binding-note:hover {
     border-color: #555;
-    color: #222;
+    color: #1155ef;
     background: #fff;
+    opacity: 1;
 }
 /* a binding the user just recorded again, which the action already has */
 .shortcut-chip.flash {
@@ -1174,7 +1176,6 @@ section.warning {
 }
 .shortcut-row .shortcut-remove {
   border: 0;
-  background: #ffffff;
   color: #c00;
   padding: 0;
   font-size: 24px;

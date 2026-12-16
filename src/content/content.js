@@ -385,13 +385,25 @@
     var isUrlIgnored = function(url) {
         if (!cfg.hz.grantUrlsEnabled || !cfg.grantUrls?.length || !url) return false;
 
-        for (const g of cfg.grantUrls) {
-            if (g.op[1] && typeof g.url === "string") {
-                g.url = new RegExp(g.url, "i");
-            }
-            if (g.op[0] === "!" && (typeof g.url.test === "function" ? g.url.test(url) : url.includes(g.url))) {
-                console.log(`Imagus ignore element with url: ${url}`);
-                return true;
+        if (Array.isArray(url)) {
+            return url.some(checkUrl);
+        } else if (typeof url === "string") {
+            return checkUrl(url);
+        }
+
+        function checkUrl(url) {
+            for (const g of cfg.grantUrls) {
+                try {
+                    if (g.op[1] && typeof g.url === "string") {
+                        g.url = new RegExp(g.url, "i");
+                    }
+                    if (g.op[0] === "!" && (typeof g.url.test === "function" ? g.url.test(url) : url.includes(g.url))) {
+                        console.log(`Imagus ignore element with url: ${url}`);
+                        return true;
+                    }
+                } catch (error) {
+                    console.error("Error processing grants:", error);
+                }
             }
         }
     }
@@ -658,7 +670,7 @@
         return PVI.ROOT?.shadowRoot?.elementFromPoint(x, y) || doc.elementFromPoint(x, y);
     }
 
-    function getElementsFromPoint(x, y) {
+    function getElementsFromPoint(x, y, importantFirst = true) {
         let limit = 20;
         let elements = doc.elementsFromPoint(x, y);
         while (elements?.[0]?.shadowRoot && limit-- > 0) {
@@ -667,6 +679,18 @@
             if (!newElems.length) break;
             elements.unshift(...newElems);
         }
+
+        if (importantFirst) {
+            const importantTags = ['VIDEO', 'IMG', 'A'];
+            elements.sort((a, b) => {
+                const A = a?.nodeName?.toUpperCase() || '';
+                const B = b?.nodeName?.toUpperCase() || '';
+                const aImportant = importantTags.includes(A) || A.includes('PLAYER');
+                const bImportant = importantTags.includes(B) || B.includes('PLAYER');
+                return bImportant - aImportant;
+            });
+        }
+
         // TODO: perhaps we should also get elements with "pointer-events: none"
         return elements;
     }
@@ -1845,26 +1869,31 @@
                 tmp_el,
                 attrModNode;
             do {
-                if (n.nodeType !== undefined)
+                if (n.nodeType !== undefined) {
                     if (n.nodeType !== 1 || n === doc.body) break;
-                    else if (n.localName !== "a" && i < 4) continue;
+                    else if (n.localName !== "a") {
+                        if (i < 4) continue;
+                        else n = trg;
+                    }
+                }
                 if (!n.href && n.localName === "a") {
                     if (n.href === "") PVI.listen_attr_changes(n);
                     break;
                 }
                 n.href ||= "";
                 if (n instanceof win.HTMLElement) {
-                    if (n.childElementCount && n.querySelector("iframe, object, embed")) break;
                     if (typeof x === "number" && typeof y === "number") {
                         tmp_el = getElementsFromPoint(x, y);
                         for (i = 0; i < 5; ++i) {
-                            if (!tmp_el[i] || tmp_el[i] === doc.body) break;
+                            if (!tmp_el[i] || tmp_el[i] === doc.body || /^(iframe|object|embed)$/i.test(tmp_el[i].localName)) break;
 
                             const src =
+                                tmp_el[i].href ||
                                 tmp_el[i].currentSrc ||
                                 tmp_el[i].src ||
                                 tmp_el[i].attributes?.src?.value ||
-                                tmp_el[i].style.backgroundImage.slice(4, -1).replace(/["']/g, "");
+                                tmp_el[i].style.backgroundImage.startsWith("url(") &&
+                                    tmp_el[i].style.backgroundImage.slice(4, -1).replace(/["']/g, "");
                             if (!src) continue;
                             n.href ||= src;
 
@@ -2133,7 +2162,7 @@
                 if (use_img === 2) trg.IMGS_thumb_ok = true;
                 trg.IMGS_thumb = imgs;
             } else if (use_img === 3) trg.IMGS_thumb = true;
-            tmp_el = n && n.href ? (n.textContent || "").trim() : null;
+            tmp_el = n && n.href && n.localName === 'a' ? (n.textContent || "").trim() : null;
             if (tmp_el === n.href) tmp_el = null;
             i = 0;
             n = trg;
@@ -2208,7 +2237,7 @@
                 if (cfg.hz.fzDefault && PVI.state === 4) {
                     win.requestAnimationFrame(PVI.fzEnable);
                 }
-                PVI.DIV.classList.toggle("album", !!PVI.TRG.IMGS_album);
+                PVI.DIV.classList.toggle("album", !!PVI.TRG?.IMGS_album);
             }
             var x = PVI.x;
             var y = PVI.y;
@@ -4137,7 +4166,6 @@
                 var rule = cfg.sieve[d.params.rule.id];
                 delete PVI.resolving[d.id];
                 if (!d.return_url) PVI.create();
-                if (PVI.state !== 3) return;
                 if (!d.cache && (d.m === true || d.params.rule.skip_resolve)) {
                     try {
                         if (rule.res === 1 && typeof d.params.rule.req_res === "string") {
@@ -4155,33 +4183,32 @@
                         }
                         PVI.node = trg;
                         d.m = await rule.res.call(PVI, d.params);
-                        if (PVI.state !== 3) return;
 
-                        if (PVI.CNT.filename && PVI.TRG) {
-                            PVI.TRG.IMGS_filename = PVI.CNT.filename;
+                        if (trg !== PVI.TRG) return;
+
+                        if (PVI.CNT.filename && trg) {
+                            trg.IMGS_filename = PVI.CNT.filename;
                         }
 
                     } catch (ex) {
                         if (cfg.hz.debugRules) PVI.showMsg("❌ " + ex.message);
                         console.error(cfg.app?.name + ": [rule " + d.params.rule.id + "] " + ex.message);
-                        if (!d.return_url && trg === PVI.TRG && PVI.state === 3) PVI.show("R_js");
+                        if (!d.return_url && trg === PVI.TRG) PVI.show("R_js");
                         return 1;
                     }
 
-                    if (PVI.TRG?.IMGS_ext_data &&
+                    if (trg?.IMGS_ext_data &&
                         (typeof d.m === "string" && d.m.trim().toLowerCase() === "imagus://extension" ||
                         typeof d.m?.loop === "string" && d.m.loop.trim().toLowerCase() === "imagus://extension"))
                     {
                         // prevent Extension rule from executing on Videojs item
-                        const ext = PVI.parseExtensionItem(PVI.TRG.IMGS_ext_data);
+                        const ext = PVI.parseExtensionItem(trg.IMGS_ext_data);
                         if (ext) {
                             d.m = ext;
                             d.noloop = true;
                         }
                     }
                     if (d.params.url) d.params.url = d.params.url.join("");
-                    if (cfg.tls.sieveCacheRes && !d.params.rule.skip_resolve && d.m)
-                        Port.send({ cmd: "resolve_cache", url: d.params.url, cache: JSON.stringify(d.m), rule_id: d.params.rule.id });
                 }
                 if (d.m && !Array.isArray(d.m) && typeof d.m === "object")
                     if (d.m[""]) {

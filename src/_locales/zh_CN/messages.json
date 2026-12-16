@@ -682,5 +682,437 @@
   },
   "TOOLBAR_EXPANDED": {
     "message": "始终展开"
+  },
+  "SC_ACTION_POPUP_CANCEL": {
+    "message": "取消尚未显示的弹出视图"
+  },
+  "SC_ACTION_MEDIA_PLAY_PAUSE": {
+    "message": "播放或暂停（按住以两倍速播放）"
+  },
+  "SC_ACTION_GENERAL_PRELOAD": {
+    "message": "预加载此页面的图片"
+  },
+  "SC_ACTION_GENERAL_TOGGLE_SITE": {
+    "message": "为此网站开启或关闭 Imagus"
+  },
+  "SC_ACTION_SAVE_SAVE": {
+    "message": "保存"
+  },
+  "SC_ACTION_SAVE_COPY_IMAGE": {
+    "message": "复制图片或视频帧"
+  },
+  "SC_ACTION_SAVE_COPY_URL": {
+    "message": "复制 URL（连按两次复制标题）"
+  },
+  "SC_ACTION_VIEW_ZOOM_IN": {
+    "message": "放大"
+  },
+  "SC_ACTION_VIEW_ZOOM_OUT": {
+    "message": "缩小"
+  },
+  "SC_ACTION_ALBUM_GRID": {
+    "message": "显示或隐藏相册网格"
+  },
+  "SC_ACTION_VIEW_HI_RES": {
+    "message": "在高分辨率和低分辨率之间切换"
+  },
+  "SC_ACTION_VIEW_HI_RES_DEFAULT": {
+    "message": "切换分辨率，并反转默认设置直到页面重新加载"
+  },
+  "SC_ACTION_POPUP_HIDE": {
+    "message": "隐藏弹出视图并停止加载"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM": {
+    "message": "进入或退出完整缩放模式"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM_OTHER_MODE": {
+    "message": "以另一种移动模式进入完整缩放，或切换移动模式"
+  },
+  "SC_ACTION_MEDIA_CONTROLS": {
+    "message": "显示或隐藏播放器控件"
+  },
+  "SC_ACTION_MEDIA_FORWARD": {
+    "message": "快进 5 秒"
+  },
+  "SC_ACTION_MEDIA_BACK": {
+    "message": "快退 5 秒"
+  },
+  "SC_ACTION_MEDIA_FORWARD_LONG": {
+    "message": "快进 15 秒"
+  },
+  "SC_ACTION_MEDIA_BACK_LONG": {
+    "message": "快退 15 秒"
+  },
+  "SC_ACTION_MEDIA_VOLUME_UP": {
+    "message": "增大音量"
+  },
+  "SC_ACTION_MEDIA_VOLUME_DOWN": {
+    "message": "减小音量"
+  },
+  "SC_ACTION_MEDIA_FASTER": {
+    "message": "加速"
+  },
+  "SC_ACTION_MEDIA_SLOWER": {
+    "message": "减速"
+  },
+  "SC_ACTION_ALBUM_NEXT": {
+    "message": "下一项"
+  },
+  "SC_ACTION_ALBUM_PREVIOUS": {
+    "message": "上一项"
+  },
+  "SC_ACTION_ALBUM_FORWARD5": {
+    "message": "前进 5 项"
+  },
+  "SC_ACTION_ALBUM_BACK5": {
+    "message": "后退 5 项"
+  },
+  "SC_ACTION_ALBUM_FIRST": {
+    "message": "第一项"
+  },
+  "SC_ACTION_ALBUM_LAST": {
+    "message": "最后一项"
+  },
+  "SC_ACTION_ALBUM_JUMP": {
+    "message": "跳转到指定编号，或搜索标题"
+  },
+  "SC_ACTION_MEDIA_NEXT_FRAME": {
+    "message": "下一帧（音频：快进 4 秒）"
+  },
+  "SC_ACTION_MEDIA_PREVIOUS_FRAME": {
+    "message": "上一帧（音频：快退 4 秒）"
+  },
+  "SC_ACTION_VIEW_SCALE_UP": {
+    "message": "开启或关闭放大小图片"
+  },
+  "SC_ACTION_VIEW_FULL_SPACE": {
+    "message": "开启或关闭使用所有可用空间"
+  },
+  "SC_ACTION_CAPTION_WRAP": {
+    "message": "开启或关闭标题自动换行"
+  },
+  "SC_ACTION_CAPTION_CYCLE": {
+    "message": "切换标题显示的内容"
+  },
+  "SC_ACTION_GENERAL_HISTORY": {
+    "message": "添加到历史记录或从中移除"
+  },
+  "SC_ACTION_GENERAL_AUTO_HISTORY": {
+    "message": "开启或关闭自动历史记录，直到页面重新加载"
+  },
+  "SC_ACTION_OPEN_SEND_TO": {
+    "message": "将图片发送到已标记的网站"
+  },
+  "SC_ACTION_OPEN_SEND_TO_BACKGROUND": {
+    "message": "在后台标签页中将图片发送到已标记的网站"
+  },
+  "SC_ACTION_OPEN_TAB": {
+    "message": "在新标签页中打开"
+  },
+  "SC_ACTION_OPEN_BACKGROUND_TAB": {
+    "message": "在后台标签页中打开"
+  },
+  "SC_ACTION_OPEN_WINDOW": {
+    "message": "在弹出窗口中打开"
+  },
+  "SC_ACTION_MEDIA_MUTE": {
+    "message": "静音或取消静音"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_START": {
+    "message": "跳转到开头"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_PERCENT": {
+    "message": "跳转到 $1%"
+  },
+  "SC_GROUP_POPUP": {
+    "message": "弹出视图"
+  },
+  "SC_GROUP_VIEW": {
+    "message": "视图与完整缩放"
+  },
+  "SC_GROUP_ALBUM": {
+    "message": "相册"
+  },
+  "SC_GROUP_MEDIA": {
+    "message": "视频与音频"
+  },
+  "SC_GROUP_CAPTION": {
+    "message": "标题"
+  },
+  "SC_GROUP_SAVE": {
+    "message": "保存与复制"
+  },
+  "SC_GROUP_OPEN": {
+    "message": "打开与发送"
+  },
+  "SC_GROUP_GENERAL": {
+    "message": "常规"
+  },
+  "SC_NOTE_SEEK_IN_ALBUMS": {
+    "message": "在相册中，仅当开启“在相册中使用单个 右/\u2060左 方向键快进/快退视频”时"
+  },
+  "SC_KEY_MIDDLE_BUTTON": {
+    "message": "中键点击"
+  },
+  "SC_KEY_BACK_BUTTON": {
+    "message": "后退按钮"
+  },
+  "SC_KEY_FORWARD_BUTTON": {
+    "message": "前进按钮"
+  },
+  "SC_KEY_BACKSPACE": {
+    "message": "Backspace"
+  },
+  "SC_KEY_TAB": {
+    "message": "Tab"
+  },
+  "SC_KEY_ESC": {
+    "message": "Esc"
+  },
+  "SC_KEY_SPACE": {
+    "message": "空格"
+  },
+  "SC_KEY_ENTER": {
+    "message": "Enter"
+  },
+  "SC_KEY_INSERT": {
+    "message": "Insert"
+  },
+  "SC_KEY_DELETE": {
+    "message": "Delete"
+  },
+  "SC_KEY_HOME": {
+    "message": "Home"
+  },
+  "SC_KEY_END": {
+    "message": "End"
+  },
+  "SC_KEY_PAGE_UP": {
+    "message": "Page Up"
+  },
+  "SC_KEY_PAGE_DOWN": {
+    "message": "Page Down"
+  },
+  "SC_KEY_LEFT": {
+    "message": "左"
+  },
+  "SC_KEY_UP": {
+    "message": "上"
+  },
+  "SC_KEY_RIGHT": {
+    "message": "右"
+  },
+  "SC_KEY_DOWN": {
+    "message": "下"
+  },
+  "SC_KEY_CTRL": {
+    "message": "Ctrl"
+  },
+  "SC_KEY_SHIFT": {
+    "message": "Shift"
+  },
+  "SC_KEY_ALT": {
+    "message": "Alt"
+  },
+  "SC_KEY_META": {
+    "message": "Meta"
+  },
+  "SC_KEY_OPTION": {
+    "message": "Option"
+  },
+  "SC_KEY_COMMAND": {
+    "message": "Cmd"
+  },
+  "SC_KEY_TAP": {
+    "message": "$1（轻按）"
+  },
+  "SC_CONTEXT_PENDING": {
+    "message": "等待显示的弹出视图"
+  },
+  "SC_CONTEXT_POPUP": {
+    "message": "弹出视图"
+  },
+  "SC_CONTEXT_VISIBLE": {
+    "message": "已显示的弹出视图"
+  },
+  "SC_CONTEXT_FULL_ZOOM": {
+    "message": "完整缩放"
+  },
+  "SC_CONTEXT_ALBUM": {
+    "message": "相册"
+  },
+  "SC_CONTEXT_VIDEO": {
+    "message": "视频/音频"
+  },
+  "SC_CONTEXT_IMAGE": {
+    "message": "图片"
+  },
+  "SC_CONTEXT_SINGLE_ARROW_SEEK": {
+    "message": "单方向键快进/快退"
+  },
+  "SC_CONTEXT_NOT": {
+    "message": "非$1"
+  },
+  "SC_CONTEXT_OR": {
+    "message": "或"
+  },
+  "SC_NOTE_ONLY_WHEN": {
+    "message": "仅在以下情况：$1"
+  },
+  "SC_EDITOR_STOP_LISTENING": {
+    "message": "停止录制"
+  },
+  "SC_EDITOR_LISTENING_PROMPT": {
+    "message": "请按下按键或鼠标按钮…"
+  },
+  "SC_EDITOR_SEARCH_PLACEHOLDER": {
+    "message": "搜索操作或按键"
+  },
+  "SC_EDITOR_CLEAR_SEARCH": {
+    "message": "清除搜索"
+  },
+  "SC_EDITOR_KEY_SEARCH_TITLE": {
+    "message": "点击此处，然后按下按键或鼠标按钮以查找绑定到它的操作"
+  },
+  "SC_EDITOR_ACTION_FILTER_TITLE": {
+    "message": "按快捷键是否已修改筛选操作"
+  },
+  "SC_EDITOR_STATUS_FILTER_TITLE": {
+    "message": "按快捷键状态筛选操作"
+  },
+  "SC_EDITOR_CLEAR_FILTERS": {
+    "message": "清除筛选"
+  },
+  "SC_EDITOR_CLEAR_FILTERS_TITLE": {
+    "message": "显示所有操作：重置两个菜单并清除搜索"
+  },
+  "SC_EDITOR_RESET_HEADING": {
+    "message": "重置快捷键"
+  },
+  "SC_EDITOR_RESET_DESCRIPTION": {
+    "message": "将所有操作恢复为默认快捷键，移除您的所有修改。"
+  },
+  "SC_EDITOR_RESET_ALL": {
+    "message": "↺ 重置所有快捷键…"
+  },
+  "SC_EDITOR_RESET_ALL_CONFIRM": {
+    "message": "确定要将所有操作恢复为默认快捷键吗？"
+  },
+  "SC_EDITOR_FILTER_ALL": {
+    "message": "全部"
+  },
+  "SC_EDITOR_FILTER_MODIFIED": {
+    "message": "已修改"
+  },
+  "SC_EDITOR_FILTER_DEFAULT": {
+    "message": "默认"
+  },
+  "SC_EDITOR_FILTER_ANY_STATUS": {
+    "message": "任意状态"
+  },
+  "SC_EDITOR_FILTER_NOT_SET": {
+    "message": "未设置"
+  },
+  "SC_EDITOR_FILTER_SET": {
+    "message": "已设置"
+  },
+  "SC_EDITOR_FILTER_UNIQUE": {
+    "message": "唯一"
+  },
+  "SC_EDITOR_FILTER_CONFLICTING": {
+    "message": "冲突"
+  },
+  "SC_EDITOR_FILTER_SHARED": {
+    "message": "共用"
+  },
+  "SC_EDITOR_FILTER_REUSED": {
+    "message": "冲突 / 共用"
+  },
+  "SC_EDITOR_SHOW_CONFLICTING": {
+    "message": "显示存在冲突快捷键的操作"
+  },
+  "SC_EDITOR_SHOW_SHARED": {
+    "message": "显示存在共用快捷键的操作"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUT": {
+    "message": "⚠ $1 个冲突快捷键"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUTS": {
+    "message": "⚠ $1 个冲突快捷键"
+  },
+  "SC_EDITOR_SHARED_SHORTCUT": {
+    "message": "$1 个共用快捷键"
+  },
+  "SC_EDITOR_SHARED_SHORTCUTS": {
+    "message": "$1 个共用快捷键"
+  },
+  "SC_EDITOR_KEY_SEARCH_LABEL": {
+    "message": "查找绑定到某个按键的操作"
+  },
+  "SC_EDITOR_NO_MATCHES": {
+    "message": "没有匹配的操作。"
+  },
+  "SC_EDITOR_RESET_ACTION": {
+    "message": "已修改：点击恢复此操作的默认快捷键"
+  },
+  "SC_EDITOR_BINDING_NOTE": {
+    "message": "$1：$2。"
+  },
+  "SC_EDITOR_ADD": {
+    "message": "添加"
+  },
+  "SC_EDITOR_ADD_TITLE": {
+    "message": "添加快捷键：点击此处，然后按下快捷键"
+  },
+  "SC_EDITOR_NEW_SHORTCUT_FOR": {
+    "message": "$1 的新快捷键：请按下按键或鼠标按钮"
+  },
+  "SC_EDITOR_QUOTED": {
+    "message": "“$1”"
+  },
+  "SC_EDITOR_LIST_AND": {
+    "message": "$1和$2"
+  },
+  "SC_EDITOR_ACTIVATION_KEY_CONFLICT": {
+    "message": "$1 永远不会触发此操作：按住该键用于激活弹出视图，因此轻按它不能作为快捷键。"
+  },
+  "SC_EDITOR_CONFLICT_ONE": {
+    "message": "$1 永远不会触发此操作：$2 在其适用的所有场景下均具有更高优先级。"
+  },
+  "SC_EDITOR_CONFLICT_MANY": {
+    "message": "$1 永远不会触发此操作：$2 在其适用的所有场景下均具有更高优先级。"
+  },
+  "SC_EDITOR_SHARED_ONE": {
+    "message": "$1 与 $2 共用，后者在同时适用时优先。"
+  },
+  "SC_EDITOR_SHARED_MANY": {
+    "message": "$1 与 $2 共用，后者在同时适用时优先。"
+  },
+  "SC_EDITOR_REMOVE_HERE": {
+    "message": "在此处移除 $1"
+  },
+  "SC_EDITOR_REMOVE_FROM": {
+    "message": "从$1中移除"
+  },
+  "SC_EDITOR_TAKES_PRIORITY": {
+    "message": "优先于$1"
+  },
+  "SC_EDITOR_REMOVE": {
+    "message": "移除"
+  },
+  "SC_SINGLE_ARROW_SEEK": {
+    "message": "在相册中使用单个 <b>右/左</b> 方向键快进/快退视频"
+  },
+  "SC_EDITOR_HEADING": {
+    "message": "键盘和鼠标快捷键"
+  },
+  "SC_EDITOR_ISSUES": {
+    "message": "问题：$1"
+  },
+  "SC_EDITOR_ISSUES_CONFLICTS": {
+    "message": "⚠ 冲突 ($1)"
+  },
+  "SC_EDITOR_ISSUES_SHARED": {
+    "message": "共用 ($1)"
   }
 }

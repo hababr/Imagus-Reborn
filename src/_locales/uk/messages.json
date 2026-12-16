@@ -682,5 +682,437 @@
   },
   "TOOLBAR_EXPANDED": {
     "message": "завжди розгорнутою"
+  },
+  "SC_ACTION_POPUP_CANCEL": {
+    "message": "Скасувати спливаюче вікно, яке ще не з'явилося"
+  },
+  "SC_ACTION_MEDIA_PLAY_PAUSE": {
+    "message": "Відтворення або пауза (утримуйте для подвійної швидкості)"
+  },
+  "SC_ACTION_GENERAL_PRELOAD": {
+    "message": "Попередньо завантажити зображення на цій сторінці"
+  },
+  "SC_ACTION_GENERAL_TOGGLE_SITE": {
+    "message": "Увімкнути або вимкнути Imagus для цього сайту"
+  },
+  "SC_ACTION_SAVE_SAVE": {
+    "message": "Зберегти"
+  },
+  "SC_ACTION_SAVE_COPY_IMAGE": {
+    "message": "Скопіювати зображення або кадр відео"
+  },
+  "SC_ACTION_SAVE_COPY_URL": {
+    "message": "Скопіювати URL (натисніть двічі для підпису)"
+  },
+  "SC_ACTION_VIEW_ZOOM_IN": {
+    "message": "Збільшити"
+  },
+  "SC_ACTION_VIEW_ZOOM_OUT": {
+    "message": "Зменшити"
+  },
+  "SC_ACTION_ALBUM_GRID": {
+    "message": "Показати або приховати сітку альбому"
+  },
+  "SC_ACTION_VIEW_HI_RES": {
+    "message": "Перемкнути між високою та низькою роздільною здатністю"
+  },
+  "SC_ACTION_VIEW_HI_RES_DEFAULT": {
+    "message": "Перемкнути роздільну здатність і змінити вибір за замовчуванням до перезавантаження сторінки"
+  },
+  "SC_ACTION_POPUP_HIDE": {
+    "message": "Приховати спливаюче вікно та зупинити завантаження"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM": {
+    "message": "Увійти в режим повного збільшення або вийти з нього"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM_OTHER_MODE": {
+    "message": "Увійти в повне збільшення в іншому режимі переміщення або перемкнути режим"
+  },
+  "SC_ACTION_MEDIA_CONTROLS": {
+    "message": "Показати або приховати елементи керування плеєром"
+  },
+  "SC_ACTION_MEDIA_FORWARD": {
+    "message": "Вперед на 5 секунд"
+  },
+  "SC_ACTION_MEDIA_BACK": {
+    "message": "Назад на 5 секунд"
+  },
+  "SC_ACTION_MEDIA_FORWARD_LONG": {
+    "message": "Вперед на 15 секунд"
+  },
+  "SC_ACTION_MEDIA_BACK_LONG": {
+    "message": "Назад на 15 секунд"
+  },
+  "SC_ACTION_MEDIA_VOLUME_UP": {
+    "message": "Гучніше"
+  },
+  "SC_ACTION_MEDIA_VOLUME_DOWN": {
+    "message": "Тихіше"
+  },
+  "SC_ACTION_MEDIA_FASTER": {
+    "message": "Швидше"
+  },
+  "SC_ACTION_MEDIA_SLOWER": {
+    "message": "Повільніше"
+  },
+  "SC_ACTION_ALBUM_NEXT": {
+    "message": "Наступний елемент"
+  },
+  "SC_ACTION_ALBUM_PREVIOUS": {
+    "message": "Попередній елемент"
+  },
+  "SC_ACTION_ALBUM_FORWARD5": {
+    "message": "Вперед на 5 елементів"
+  },
+  "SC_ACTION_ALBUM_BACK5": {
+    "message": "Назад на 5 елементів"
+  },
+  "SC_ACTION_ALBUM_FIRST": {
+    "message": "Перший елемент"
+  },
+  "SC_ACTION_ALBUM_LAST": {
+    "message": "Останній елемент"
+  },
+  "SC_ACTION_ALBUM_JUMP": {
+    "message": "Перейти до елемента за номером або пошук за підписами"
+  },
+  "SC_ACTION_MEDIA_NEXT_FRAME": {
+    "message": "Наступний кадр (аудіо: вперед на 4 секунди)"
+  },
+  "SC_ACTION_MEDIA_PREVIOUS_FRAME": {
+    "message": "Попередній кадр (аудіо: назад на 4 секунди)"
+  },
+  "SC_ACTION_VIEW_SCALE_UP": {
+    "message": "Увімкнути або вимкнути масштабування малих зображень"
+  },
+  "SC_ACTION_VIEW_FULL_SPACE": {
+    "message": "Увімкнути або вимкнути використання всього доступного простору"
+  },
+  "SC_ACTION_CAPTION_WRAP": {
+    "message": "Переносити або не переносити текст підпису"
+  },
+  "SC_ACTION_CAPTION_CYCLE": {
+    "message": "Перемкнути інформацію, що відображається в підписі"
+  },
+  "SC_ACTION_GENERAL_HISTORY": {
+    "message": "Додати в історію або видалити з неї"
+  },
+  "SC_ACTION_GENERAL_AUTO_HISTORY": {
+    "message": "Увімкнути або вимкнути автододавання в історію до перезавантаження сторінки"
+  },
+  "SC_ACTION_OPEN_SEND_TO": {
+    "message": "Надіслати зображення на позначені сайти"
+  },
+  "SC_ACTION_OPEN_SEND_TO_BACKGROUND": {
+    "message": "Надіслати зображення на позначені сайти у фонових вкладках"
+  },
+  "SC_ACTION_OPEN_TAB": {
+    "message": "Відкрити в новій вкладці"
+  },
+  "SC_ACTION_OPEN_BACKGROUND_TAB": {
+    "message": "Відкрити у фоновій вкладці"
+  },
+  "SC_ACTION_OPEN_WINDOW": {
+    "message": "Відкрити у спливаючому вікні"
+  },
+  "SC_ACTION_MEDIA_MUTE": {
+    "message": "Вимкнути або увімкнути звук"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_START": {
+    "message": "Перейти на початок"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_PERCENT": {
+    "message": "Перейти до $1%"
+  },
+  "SC_GROUP_POPUP": {
+    "message": "Спливаюче вікно"
+  },
+  "SC_GROUP_VIEW": {
+    "message": "Перегляд і повне збільшення"
+  },
+  "SC_GROUP_ALBUM": {
+    "message": "Альбом"
+  },
+  "SC_GROUP_MEDIA": {
+    "message": "Відео та аудіо"
+  },
+  "SC_GROUP_CAPTION": {
+    "message": "Підпис"
+  },
+  "SC_GROUP_SAVE": {
+    "message": "Збереження та копіювання"
+  },
+  "SC_GROUP_OPEN": {
+    "message": "Відкриття та надсилання"
+  },
+  "SC_GROUP_GENERAL": {
+    "message": "Загальні"
+  },
+  "SC_NOTE_SEEK_IN_ALBUMS": {
+    "message": "в альбомах, лише коли увімкнено параметр «Використовувати поодинокі клавіші Праворуч/\u2060Ліворуч для перемотування відео в альбомах»"
+  },
+  "SC_KEY_MIDDLE_BUTTON": {
+    "message": "Середня кнопка"
+  },
+  "SC_KEY_BACK_BUTTON": {
+    "message": "Кнопка «Назад»"
+  },
+  "SC_KEY_FORWARD_BUTTON": {
+    "message": "Кнопка «Вперед»"
+  },
+  "SC_KEY_BACKSPACE": {
+    "message": "Backspace"
+  },
+  "SC_KEY_TAB": {
+    "message": "Tab"
+  },
+  "SC_KEY_ESC": {
+    "message": "Esc"
+  },
+  "SC_KEY_SPACE": {
+    "message": "Пробіл"
+  },
+  "SC_KEY_ENTER": {
+    "message": "Enter"
+  },
+  "SC_KEY_INSERT": {
+    "message": "Insert"
+  },
+  "SC_KEY_DELETE": {
+    "message": "Delete"
+  },
+  "SC_KEY_HOME": {
+    "message": "Home"
+  },
+  "SC_KEY_END": {
+    "message": "End"
+  },
+  "SC_KEY_PAGE_UP": {
+    "message": "Page Up"
+  },
+  "SC_KEY_PAGE_DOWN": {
+    "message": "Page Down"
+  },
+  "SC_KEY_LEFT": {
+    "message": "Ліворуч"
+  },
+  "SC_KEY_UP": {
+    "message": "Вгору"
+  },
+  "SC_KEY_RIGHT": {
+    "message": "Праворуч"
+  },
+  "SC_KEY_DOWN": {
+    "message": "Вниз"
+  },
+  "SC_KEY_CTRL": {
+    "message": "Ctrl"
+  },
+  "SC_KEY_SHIFT": {
+    "message": "Shift"
+  },
+  "SC_KEY_ALT": {
+    "message": "Alt"
+  },
+  "SC_KEY_META": {
+    "message": "Meta"
+  },
+  "SC_KEY_OPTION": {
+    "message": "Option"
+  },
+  "SC_KEY_COMMAND": {
+    "message": "Cmd"
+  },
+  "SC_KEY_TAP": {
+    "message": "$1 (натискання)"
+  },
+  "SC_CONTEXT_PENDING": {
+    "message": "Очікуване спливаюче вікно"
+  },
+  "SC_CONTEXT_POPUP": {
+    "message": "Спливаюче вікно"
+  },
+  "SC_CONTEXT_VISIBLE": {
+    "message": "Відкрите спливаюче вікно"
+  },
+  "SC_CONTEXT_FULL_ZOOM": {
+    "message": "Повне збільшення"
+  },
+  "SC_CONTEXT_ALBUM": {
+    "message": "Альбом"
+  },
+  "SC_CONTEXT_VIDEO": {
+    "message": "Відео/аудіо"
+  },
+  "SC_CONTEXT_IMAGE": {
+    "message": "Зображення"
+  },
+  "SC_CONTEXT_SINGLE_ARROW_SEEK": {
+    "message": "Перемотування поодинокою стрілкою"
+  },
+  "SC_CONTEXT_NOT": {
+    "message": "не $1"
+  },
+  "SC_CONTEXT_OR": {
+    "message": "або"
+  },
+  "SC_NOTE_ONLY_WHEN": {
+    "message": "лише коли: $1"
+  },
+  "SC_EDITOR_STOP_LISTENING": {
+    "message": "Зупинити запис"
+  },
+  "SC_EDITOR_LISTENING_PROMPT": {
+    "message": "Натисніть клавішу або кнопку миші…"
+  },
+  "SC_EDITOR_SEARCH_PLACEHOLDER": {
+    "message": "Пошук дій або клавіш"
+  },
+  "SC_EDITOR_CLEAR_SEARCH": {
+    "message": "Очистити пошук"
+  },
+  "SC_EDITOR_KEY_SEARCH_TITLE": {
+    "message": "Натисніть тут, а потім натисніть клавішу або кнопку миші, щоб знайти призначені на неї дії"
+  },
+  "SC_EDITOR_ACTION_FILTER_TITLE": {
+    "message": "Фільтрувати дії за наявністю змін у поєднаннях"
+  },
+  "SC_EDITOR_STATUS_FILTER_TITLE": {
+    "message": "Фільтрувати дії за статусом їхніх поєднань"
+  },
+  "SC_EDITOR_CLEAR_FILTERS": {
+    "message": "Скинути фільтри"
+  },
+  "SC_EDITOR_CLEAR_FILTERS_TITLE": {
+    "message": "Показати всі дії: скинути обидва меню та очистити пошук"
+  },
+  "SC_EDITOR_RESET_HEADING": {
+    "message": "Скидання поєднань"
+  },
+  "SC_EDITOR_RESET_DESCRIPTION": {
+    "message": "Відновити поєднання за замовчуванням для всіх дій, видаливши всі ваші зміни."
+  },
+  "SC_EDITOR_RESET_ALL": {
+    "message": "↺ Скинути всі поєднання…"
+  },
+  "SC_EDITOR_RESET_ALL_CONFIRM": {
+    "message": "Ви впевнені, що хочете відновити поєднання за замовчуванням для всіх дій?"
+  },
+  "SC_EDITOR_FILTER_ALL": {
+    "message": "Усі"
+  },
+  "SC_EDITOR_FILTER_MODIFIED": {
+    "message": "Змінені"
+  },
+  "SC_EDITOR_FILTER_DEFAULT": {
+    "message": "За замовчуванням"
+  },
+  "SC_EDITOR_FILTER_ANY_STATUS": {
+    "message": "Будь-який статус"
+  },
+  "SC_EDITOR_FILTER_NOT_SET": {
+    "message": "Не задано"
+  },
+  "SC_EDITOR_FILTER_SET": {
+    "message": "Задано"
+  },
+  "SC_EDITOR_FILTER_UNIQUE": {
+    "message": "Унікальні"
+  },
+  "SC_EDITOR_FILTER_CONFLICTING": {
+    "message": "Конфліктні"
+  },
+  "SC_EDITOR_FILTER_SHARED": {
+    "message": "Спільні"
+  },
+  "SC_EDITOR_FILTER_REUSED": {
+    "message": "Конфліктні / Спільні"
+  },
+  "SC_EDITOR_SHOW_CONFLICTING": {
+    "message": "Показати дії з конфліктними поєднаннями"
+  },
+  "SC_EDITOR_SHOW_SHARED": {
+    "message": "Показати дії зі спільними поєднаннями"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUT": {
+    "message": "⚠ $1 конфліктне поєднання"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUTS": {
+    "message": "⚠ Конфліктних поєднань: $1"
+  },
+  "SC_EDITOR_SHARED_SHORTCUT": {
+    "message": "$1 спільне поєднання"
+  },
+  "SC_EDITOR_SHARED_SHORTCUTS": {
+    "message": "Спільних поєднань: $1"
+  },
+  "SC_EDITOR_KEY_SEARCH_LABEL": {
+    "message": "Знайти дії, призначені на клавішу"
+  },
+  "SC_EDITOR_NO_MATCHES": {
+    "message": "Немає відповідних дій."
+  },
+  "SC_EDITOR_RESET_ACTION": {
+    "message": "Змінено: натисніть, щоб відновити поєднання за замовчуванням для цієї дії"
+  },
+  "SC_EDITOR_BINDING_NOTE": {
+    "message": "$1: $2."
+  },
+  "SC_EDITOR_ADD": {
+    "message": "Додати"
+  },
+  "SC_EDITOR_ADD_TITLE": {
+    "message": "Додати поєднання: натисніть тут, потім натисніть клавішу або кнопку"
+  },
+  "SC_EDITOR_NEW_SHORTCUT_FOR": {
+    "message": "Нове поєднання для $1: натисніть клавішу або кнопку миші"
+  },
+  "SC_EDITOR_QUOTED": {
+    "message": "«$1»"
+  },
+  "SC_EDITOR_LIST_AND": {
+    "message": "$1 і $2"
+  },
+  "SC_EDITOR_ACTIVATION_KEY_CONFLICT": {
+    "message": "$1 ніколи не запускає цю дію: утримання цієї клавіші активує спливаючі вікна, тому її коротке натискання не можна використовувати як поєднання."
+  },
+  "SC_EDITOR_CONFLICT_ONE": {
+    "message": "$1 ніколи не запускає цю дію: $2 має пріоритет усюди, де застосовується."
+  },
+  "SC_EDITOR_CONFLICT_MANY": {
+    "message": "$1 ніколи не запускає цю дію: $2 мають пріоритет усюди, де застосовуються."
+  },
+  "SC_EDITOR_SHARED_ONE": {
+    "message": "$1 також призначено на $2, яке має пріоритет там, де застосовується."
+  },
+  "SC_EDITOR_SHARED_MANY": {
+    "message": "$1 також призначено на $2, які мають пріоритет там, де застосовуються."
+  },
+  "SC_EDITOR_REMOVE_HERE": {
+    "message": "Видалити $1 тут"
+  },
+  "SC_EDITOR_REMOVE_FROM": {
+    "message": "Видалити з $1"
+  },
+  "SC_EDITOR_TAKES_PRIORITY": {
+    "message": "Має пріоритет над $1"
+  },
+  "SC_EDITOR_REMOVE": {
+    "message": "Видалити"
+  },
+  "SC_SINGLE_ARROW_SEEK": {
+    "message": "Використовувати поодинокі клавіші <b>Праворуч/Ліворуч</b> для перемотування відео в альбомах"
+  },
+  "SC_EDITOR_HEADING": {
+    "message": "Поєднання клавіш і кнопок миші"
+  },
+  "SC_EDITOR_ISSUES": {
+    "message": "Проблеми: $1"
+  },
+  "SC_EDITOR_ISSUES_CONFLICTS": {
+    "message": "⚠ Конфлікти ($1)"
+  },
+  "SC_EDITOR_ISSUES_SHARED": {
+    "message": "Спільні ($1)"
   }
 }

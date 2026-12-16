@@ -682,5 +682,437 @@
   },
   "TOOLBAR_EXPANDED": {
     "message": "siempre expandida"
+  },
+  "SC_ACTION_POPUP_CANCEL": {
+    "message": "Cancelar una ventana emergente que aún no ha aparecido"
+  },
+  "SC_ACTION_MEDIA_PLAY_PAUSE": {
+    "message": "Reproducir o pausar (mantener para el doble de velocidad)"
+  },
+  "SC_ACTION_GENERAL_PRELOAD": {
+    "message": "Precargar las imágenes de esta página"
+  },
+  "SC_ACTION_GENERAL_TOGGLE_SITE": {
+    "message": "Activar o desactivar Imagus para este sitio"
+  },
+  "SC_ACTION_SAVE_SAVE": {
+    "message": "Guardar"
+  },
+  "SC_ACTION_SAVE_COPY_IMAGE": {
+    "message": "Copiar la imagen o el fotograma de vídeo"
+  },
+  "SC_ACTION_SAVE_COPY_URL": {
+    "message": "Copiar la URL (presionar dos veces para copiar el pie)"
+  },
+  "SC_ACTION_VIEW_ZOOM_IN": {
+    "message": "Ampliar"
+  },
+  "SC_ACTION_VIEW_ZOOM_OUT": {
+    "message": "Reducir"
+  },
+  "SC_ACTION_ALBUM_GRID": {
+    "message": "Mostrar u ocultar la cuadrícula del álbum"
+  },
+  "SC_ACTION_VIEW_HI_RES": {
+    "message": "Cambiar entre alta y baja resolución"
+  },
+  "SC_ACTION_VIEW_HI_RES_DEFAULT": {
+    "message": "Cambiar la resolución y invertir el valor predeterminado hasta que se vuelva a cargar la página"
+  },
+  "SC_ACTION_POPUP_HIDE": {
+    "message": "Ocultar la ventana emergente y detener la carga"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM": {
+    "message": "Entrar o salir del zoom completo"
+  },
+  "SC_ACTION_VIEW_FULL_ZOOM_OTHER_MODE": {
+    "message": "Entrar en el zoom completo con el otro modo de movimiento o cambiar de modo"
+  },
+  "SC_ACTION_MEDIA_CONTROLS": {
+    "message": "Mostrar u ocultar los controles del reproductor"
+  },
+  "SC_ACTION_MEDIA_FORWARD": {
+    "message": "Avanzar 5 segundos"
+  },
+  "SC_ACTION_MEDIA_BACK": {
+    "message": "Retroceder 5 segundos"
+  },
+  "SC_ACTION_MEDIA_FORWARD_LONG": {
+    "message": "Avanzar 15 segundos"
+  },
+  "SC_ACTION_MEDIA_BACK_LONG": {
+    "message": "Retroceder 15 segundos"
+  },
+  "SC_ACTION_MEDIA_VOLUME_UP": {
+    "message": "Subir el volumen"
+  },
+  "SC_ACTION_MEDIA_VOLUME_DOWN": {
+    "message": "Bajar el volumen"
+  },
+  "SC_ACTION_MEDIA_FASTER": {
+    "message": "Más rápido"
+  },
+  "SC_ACTION_MEDIA_SLOWER": {
+    "message": "Más lento"
+  },
+  "SC_ACTION_ALBUM_NEXT": {
+    "message": "Elemento siguiente"
+  },
+  "SC_ACTION_ALBUM_PREVIOUS": {
+    "message": "Elemento anterior"
+  },
+  "SC_ACTION_ALBUM_FORWARD5": {
+    "message": "Avanzar 5 elementos"
+  },
+  "SC_ACTION_ALBUM_BACK5": {
+    "message": "Retroceder 5 elementos"
+  },
+  "SC_ACTION_ALBUM_FIRST": {
+    "message": "Primer elemento"
+  },
+  "SC_ACTION_ALBUM_LAST": {
+    "message": "Último elemento"
+  },
+  "SC_ACTION_ALBUM_JUMP": {
+    "message": "Ir al número de elemento o buscar en los pies"
+  },
+  "SC_ACTION_MEDIA_NEXT_FRAME": {
+    "message": "Fotograma siguiente (audio: avanzar 4 segundos)"
+  },
+  "SC_ACTION_MEDIA_PREVIOUS_FRAME": {
+    "message": "Fotograma anterior (audio: retroceder 4 segundos)"
+  },
+  "SC_ACTION_VIEW_SCALE_UP": {
+    "message": "Activar o desactivar el escalado de imágenes pequeñas"
+  },
+  "SC_ACTION_VIEW_FULL_SPACE": {
+    "message": "Activar o desactivar el uso de todo el espacio disponible"
+  },
+  "SC_ACTION_CAPTION_WRAP": {
+    "message": "Ajustar o desajustar el pie"
+  },
+  "SC_ACTION_CAPTION_CYCLE": {
+    "message": "Cambiar el contenido mostrado en el pie"
+  },
+  "SC_ACTION_GENERAL_HISTORY": {
+    "message": "Añadir o quitar del historial"
+  },
+  "SC_ACTION_GENERAL_AUTO_HISTORY": {
+    "message": "Activar o desactivar el historial automático hasta que se vuelva a cargar la página"
+  },
+  "SC_ACTION_OPEN_SEND_TO": {
+    "message": "Enviar la imagen a los sitios marcados"
+  },
+  "SC_ACTION_OPEN_SEND_TO_BACKGROUND": {
+    "message": "Enviar la imagen a los sitios marcados, en pestañas en segundo plano"
+  },
+  "SC_ACTION_OPEN_TAB": {
+    "message": "Abrir en una pestaña nueva"
+  },
+  "SC_ACTION_OPEN_BACKGROUND_TAB": {
+    "message": "Abrir en una pestaña en segundo plano"
+  },
+  "SC_ACTION_OPEN_WINDOW": {
+    "message": "Abrir en una ventana emergente"
+  },
+  "SC_ACTION_MEDIA_MUTE": {
+    "message": "Silenciar o activar el sonido"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_START": {
+    "message": "Ir al inicio"
+  },
+  "SC_ACTION_MEDIA_JUMP_TO_PERCENT": {
+    "message": "Ir al $1%"
+  },
+  "SC_GROUP_POPUP": {
+    "message": "Ventana emergente"
+  },
+  "SC_GROUP_VIEW": {
+    "message": "Vista y zoom completo"
+  },
+  "SC_GROUP_ALBUM": {
+    "message": "Álbum"
+  },
+  "SC_GROUP_MEDIA": {
+    "message": "Vídeo y audio"
+  },
+  "SC_GROUP_CAPTION": {
+    "message": "Pie"
+  },
+  "SC_GROUP_SAVE": {
+    "message": "Guardar y copiar"
+  },
+  "SC_GROUP_OPEN": {
+    "message": "Abrir y enviar"
+  },
+  "SC_GROUP_GENERAL": {
+    "message": "General"
+  },
+  "SC_NOTE_SEEK_IN_ALBUMS": {
+    "message": "en álbumes, solo cuando «Usar una sola tecla Derecha/Izquierda para desplazarse por los vídeos de los álbumes» esté activado"
+  },
+  "SC_KEY_MIDDLE_BUTTON": {
+    "message": "Clic central"
+  },
+  "SC_KEY_BACK_BUTTON": {
+    "message": "Botón Atrás"
+  },
+  "SC_KEY_FORWARD_BUTTON": {
+    "message": "Botón Adelante"
+  },
+  "SC_KEY_BACKSPACE": {
+    "message": "Retroceso"
+  },
+  "SC_KEY_TAB": {
+    "message": "Tab"
+  },
+  "SC_KEY_ESC": {
+    "message": "Esc"
+  },
+  "SC_KEY_SPACE": {
+    "message": "Espacio"
+  },
+  "SC_KEY_ENTER": {
+    "message": "Intro"
+  },
+  "SC_KEY_INSERT": {
+    "message": "Insertar"
+  },
+  "SC_KEY_DELETE": {
+    "message": "Suprimir"
+  },
+  "SC_KEY_HOME": {
+    "message": "Inicio"
+  },
+  "SC_KEY_END": {
+    "message": "Fin"
+  },
+  "SC_KEY_PAGE_UP": {
+    "message": "Re Pág"
+  },
+  "SC_KEY_PAGE_DOWN": {
+    "message": "Av Pág"
+  },
+  "SC_KEY_LEFT": {
+    "message": "Izquierda"
+  },
+  "SC_KEY_UP": {
+    "message": "Arriba"
+  },
+  "SC_KEY_RIGHT": {
+    "message": "Derecha"
+  },
+  "SC_KEY_DOWN": {
+    "message": "Abajo"
+  },
+  "SC_KEY_CTRL": {
+    "message": "Ctrl"
+  },
+  "SC_KEY_SHIFT": {
+    "message": "Mayús"
+  },
+  "SC_KEY_ALT": {
+    "message": "Alt"
+  },
+  "SC_KEY_META": {
+    "message": "Meta"
+  },
+  "SC_KEY_OPTION": {
+    "message": "Opción"
+  },
+  "SC_KEY_COMMAND": {
+    "message": "Cmd"
+  },
+  "SC_KEY_TAP": {
+    "message": "$1 (pulsación)"
+  },
+  "SC_CONTEXT_PENDING": {
+    "message": "Ventana emergente pendiente"
+  },
+  "SC_CONTEXT_POPUP": {
+    "message": "Ventana emergente"
+  },
+  "SC_CONTEXT_VISIBLE": {
+    "message": "Ventana emergente visible"
+  },
+  "SC_CONTEXT_FULL_ZOOM": {
+    "message": "Zoom completo"
+  },
+  "SC_CONTEXT_ALBUM": {
+    "message": "Álbum"
+  },
+  "SC_CONTEXT_VIDEO": {
+    "message": "Vídeo/audio"
+  },
+  "SC_CONTEXT_IMAGE": {
+    "message": "Imagen"
+  },
+  "SC_CONTEXT_SINGLE_ARROW_SEEK": {
+    "message": "Desplazamiento con una sola flecha"
+  },
+  "SC_CONTEXT_NOT": {
+    "message": "no $1"
+  },
+  "SC_CONTEXT_OR": {
+    "message": "o"
+  },
+  "SC_NOTE_ONLY_WHEN": {
+    "message": "solo cuando: $1"
+  },
+  "SC_EDITOR_STOP_LISTENING": {
+    "message": "Dejar de escuchar"
+  },
+  "SC_EDITOR_LISTENING_PROMPT": {
+    "message": "Pulse una tecla o un botón del ratón…"
+  },
+  "SC_EDITOR_SEARCH_PLACEHOLDER": {
+    "message": "Buscar acciones o teclas"
+  },
+  "SC_EDITOR_CLEAR_SEARCH": {
+    "message": "Borrar la búsqueda"
+  },
+  "SC_EDITOR_KEY_SEARCH_TITLE": {
+    "message": "Haga clic y pulse una tecla o un botón del ratón para encontrar las acciones asignadas"
+  },
+  "SC_EDITOR_ACTION_FILTER_TITLE": {
+    "message": "Mostrar acciones según si sus atajos están modificados"
+  },
+  "SC_EDITOR_STATUS_FILTER_TITLE": {
+    "message": "Mostrar acciones según el estado de sus atajos"
+  },
+  "SC_EDITOR_CLEAR_FILTERS": {
+    "message": "Borrar filtros"
+  },
+  "SC_EDITOR_CLEAR_FILTERS_TITLE": {
+    "message": "Mostrar todas las acciones: restablecer ambos menús y borrar la búsqueda"
+  },
+  "SC_EDITOR_RESET_HEADING": {
+    "message": "Restablecer atajos"
+  },
+  "SC_EDITOR_RESET_DESCRIPTION": {
+    "message": "Restaurar todas las acciones a sus atajos predeterminados y eliminar todas las modificaciones."
+  },
+  "SC_EDITOR_RESET_ALL": {
+    "message": "↺ Restablecer todos los atajos…"
+  },
+  "SC_EDITOR_RESET_ALL_CONFIRM": {
+    "message": "¿Seguro que quiere restaurar todas las acciones a sus atajos predeterminados?"
+  },
+  "SC_EDITOR_FILTER_ALL": {
+    "message": "Todos"
+  },
+  "SC_EDITOR_FILTER_MODIFIED": {
+    "message": "Modificados"
+  },
+  "SC_EDITOR_FILTER_DEFAULT": {
+    "message": "Predeterminados"
+  },
+  "SC_EDITOR_FILTER_ANY_STATUS": {
+    "message": "Cualquier estado"
+  },
+  "SC_EDITOR_FILTER_NOT_SET": {
+    "message": "Sin asignar"
+  },
+  "SC_EDITOR_FILTER_SET": {
+    "message": "Asignados"
+  },
+  "SC_EDITOR_FILTER_UNIQUE": {
+    "message": "Únicos"
+  },
+  "SC_EDITOR_FILTER_CONFLICTING": {
+    "message": "En conflicto"
+  },
+  "SC_EDITOR_FILTER_SHARED": {
+    "message": "Compartidos"
+  },
+  "SC_EDITOR_FILTER_REUSED": {
+    "message": "En conflicto / Compartidos"
+  },
+  "SC_EDITOR_SHOW_CONFLICTING": {
+    "message": "Mostrar acciones con atajos en conflicto"
+  },
+  "SC_EDITOR_SHOW_SHARED": {
+    "message": "Mostrar acciones con atajos compartidos"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUT": {
+    "message": "⚠ $1 atajo en conflicto"
+  },
+  "SC_EDITOR_CONFLICTING_SHORTCUTS": {
+    "message": "⚠ $1 atajos en conflicto"
+  },
+  "SC_EDITOR_SHARED_SHORTCUT": {
+    "message": "$1 atajo compartido"
+  },
+  "SC_EDITOR_SHARED_SHORTCUTS": {
+    "message": "$1 atajos compartidos"
+  },
+  "SC_EDITOR_KEY_SEARCH_LABEL": {
+    "message": "Encontrar las acciones asignadas a una tecla"
+  },
+  "SC_EDITOR_NO_MATCHES": {
+    "message": "Ninguna acción coincide."
+  },
+  "SC_EDITOR_RESET_ACTION": {
+    "message": "Modificada: haga clic para restaurar los atajos predeterminados de esta acción"
+  },
+  "SC_EDITOR_BINDING_NOTE": {
+    "message": "$1: $2."
+  },
+  "SC_EDITOR_ADD": {
+    "message": "Añadir"
+  },
+  "SC_EDITOR_ADD_TITLE": {
+    "message": "Añadir un atajo: haga clic y púlselo"
+  },
+  "SC_EDITOR_NEW_SHORTCUT_FOR": {
+    "message": "Nuevo atajo para $1: pulse una tecla o un botón del ratón"
+  },
+  "SC_EDITOR_QUOTED": {
+    "message": "«$1»"
+  },
+  "SC_EDITOR_LIST_AND": {
+    "message": "$1 y $2"
+  },
+  "SC_EDITOR_ACTIVATION_KEY_CONFLICT": {
+    "message": "$1 nunca ejecuta esta acción: mantener esa tecla activa las ventanas emergentes, por lo que pulsarla no puede ser un atajo."
+  },
+  "SC_EDITOR_CONFLICT_ONE": {
+    "message": "$1 nunca ejecuta esta acción: $2 tiene prioridad siempre que se aplica."
+  },
+  "SC_EDITOR_CONFLICT_MANY": {
+    "message": "$1 nunca ejecuta esta acción: $2 tienen prioridad siempre que se aplican."
+  },
+  "SC_EDITOR_SHARED_ONE": {
+    "message": "$1 se comparte con $2, que tiene prioridad donde también se aplica."
+  },
+  "SC_EDITOR_SHARED_MANY": {
+    "message": "$1 se comparte con $2, que tienen prioridad donde también se aplican."
+  },
+  "SC_EDITOR_REMOVE_HERE": {
+    "message": "Eliminar $1 aquí"
+  },
+  "SC_EDITOR_REMOVE_FROM": {
+    "message": "Eliminarlo de $1"
+  },
+  "SC_EDITOR_TAKES_PRIORITY": {
+    "message": "Tiene prioridad sobre $1"
+  },
+  "SC_EDITOR_REMOVE": {
+    "message": "Eliminar"
+  },
+  "SC_SINGLE_ARROW_SEEK": {
+    "message": "Usar una sola tecla <b>Derecha/Izquierda</b> para desplazarse por los vídeos de los álbumes"
+  },
+  "SC_EDITOR_HEADING": {
+    "message": "Atajos de teclado y ratón"
+  },
+  "SC_EDITOR_ISSUES": {
+    "message": "Problemas: $1"
+  },
+  "SC_EDITOR_ISSUES_CONFLICTS": {
+    "message": "⚠ Conflictos ($1)"
+  },
+  "SC_EDITOR_ISSUES_SHARED": {
+    "message": "Compartidos ($1)"
   }
 }
