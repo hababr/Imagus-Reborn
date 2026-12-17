@@ -69,7 +69,7 @@ var Keybindings = (() => {
     //   Only defaults can narrow a binding this way; the editor adds plain bindings.
     // - `inTextInput: true`: runs even while typing, when shortcuts are otherwise off there.
     const ACTIONS = [
-        { id: "popup.reset", group: "popup", labelMessage: "SC_ACTION_POPUP_HIDE", when: "", defaults: ["Esc"], inTextInput: true },
+        { id: "popup.reset", group: "popup", labelMessage: "SC_ACTION_POPUP_HIDE", when: "pending || popup", defaults: ["Esc"], inTextInput: true },
         { id: "media.playPause", group: "media", labelMessage: "SC_ACTION_MEDIA_PLAY_PAUSE", when: "visible && video", defaults: ["Space", "ctrl+Space"] },
         { id: "general.preload", group: "general", labelMessage: "SC_ACTION_GENERAL_PRELOAD", when: "", defaults: ["shift+alt+L"] },
         { id: "general.toggleSite", group: "general", labelMessage: "SC_ACTION_GENERAL_TOGGLE_SITE", when: "", defaults: ["shift+alt+D"] },
