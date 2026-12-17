@@ -312,6 +312,7 @@
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
+    transition-behavior: allow-discrete;
 }
 
 #imagus-preview.show {
@@ -325,12 +326,13 @@
 
 #imagus-postview {
     filter: brightness(1);
+    transition: filter 0s 1s, visibility 0s 1s;
 }
 
 #imagus-postview.show {
     visibility: visible;
     filter: brightness(0.5);
-    transition: filter 0.1s;
+    transition: filter 0.1s 0s, visibility 0s 0s;
 }
 
 #imagus-toolbar {
