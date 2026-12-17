@@ -1,23 +1,92 @@
+:root {
+    color-scheme: light dark;
+    --surface: #ffffff;
+    --surface-muted: #f5f5f5;
+    --hover-surface: #f0f8ff;
+    --conflict-surface: #fff0f0;
+    --overlap-surface: #fff8e8;
+    --flash-surface: #fff3b0;
+    --text-primary: #000000;
+    --text-muted: #666666;
+    --text-faint: #999999;
+    --link: #1155ef;
+    --border: #dddddd;
+    --border-soft: #eeeeee;
+    --border-control: #cccccc;
+    --border-interactive: #888888;
+    --border-medium: #bbbbbb;
+    --shadow-glow: #dedede;
+    --shadow-half: #00000080;
+    --selection: #aaddff;
+    --tip-accent: #b97070;
+    --danger: #ff0000;
+    --danger-dark: #cc2000;
+    --shared-text: #8a5a00;
+    --overlap-border: #e0a030;
+    --flash-border: #d9a400;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --surface: #202124;
+        --surface-muted: #292a2d;
+        --hover-surface: #273444;
+        --conflict-surface: #3d2528;
+        --overlap-surface: #3b321f;
+        --flash-surface: #51491f;
+        --text-primary: #e8eaed;
+        --text-muted: #aeb4bb;
+        --text-faint: #9aa0a6;
+        --link: #8ab4f8;
+        --border: #45484d;
+        --border-soft: #383b40;
+        --border-control: #5f6368;
+        --border-interactive: #858b91;
+        --border-medium: #666a70;
+        --shadow-glow: #000000;
+        --shadow-half: #000000a6;
+        --selection: #385879;
+        --tip-accent: #c77f7f;
+        --danger: #f28b82;
+        --danger-dark: #ca5a4f;
+        --shared-text: #e8b85a;
+        --overlap-border: #d9ab57;
+        --flash-border: #d9ab57;
+        --editor-gutter: #252629;
+        --editor-gutter-active: #303236;
+        --editor-selection: #264f78;
+        --editor-word-selection: #3b4b61;
+        --editor-comment: #7dbb78;
+        --editor-keyword: #c586c0;
+        --editor-string: #ce9178;
+        --editor-number: #b5cea8;
+        --editor-function: #dcdcaa;
+        --editor-variable: #9cdcfe;
+        --editor-type: #4ec9b0;
+    }
+}
+
 ::-moz-range-thumb {
     border-radius: 2px;
     height: 15px;
     width: 8px;
 }
 ::-moz-selection {
-    background: #adf;
+    background: var(--selection);
 }
 ::selection {
-    background: #adf;
+    background: var(--selection);
 }
 html {
-    background-color: #f3f3f5;
+    background-color: var(--surface-muted);
     cursor: default;
     min-height: 100%;
 }
 body {
-    background-color: #fff;
+    background-color: var(--surface);
     border-top: 0;
-    box-shadow: 0 0 4px #333;
+    box-shadow: 0 0 4px 1px var(--border-interactive);
+    color: var(--text-primary);
     display: flex;
     flex-direction: column;
     overflow-y: scroll !important;
@@ -44,12 +113,12 @@ section > h4:first-child {
     margin-top: 0;
 }
 a {
-    color: #1155ef;
+    color: var(--link);
     text-decoration: none;
     cursor: pointer;
 }
 a:hover {
-    color: #000;
+    color: var(--text-primary);
 }
 .bold {
     font-weight: 700 !important;
@@ -59,7 +128,7 @@ a:hover {
 }
 .cur_zmin {
     cursor: zoom-in;
-    text-decoration: underline 1px dotted black;
+    text-decoration: underline 1px dotted var(--text-primary);
 }
 .cf:after {
     clear: both;
@@ -71,8 +140,8 @@ a:hover {
     padding-top: 5px;
 }
 #importer {
-    background-image: linear-gradient(180deg, #fff, rgba(245, 245, 255));
-    box-shadow: 0 0 5px #666;
+    background-image: linear-gradient(180deg, var(--surface), var(--surface-muted));
+    box-shadow: 0 0 5px var(--text-muted);
     box-sizing: border-box;
     display: none;
     left: 0;
@@ -93,7 +162,7 @@ a:hover {
 }
 #importer > b:hover {
     cursor: pointer;
-    text-shadow: 0 0 10px #000;
+    text-shadow: 0 0 10px var(--text-primary);
 }
 #importer > h3 {
     display: inline-block;
@@ -125,17 +194,17 @@ a:hover {
     margin: 10px 0 7px;
 }
 #importer input:checked + label + label {
-    color: red;
+    color: var(--danger);
 }
 .hint {
-    color: #999;
+    color: var(--text-faint);
 }
 hr {
-    border: 1px solid #eee;
+    border: 1px solid var(--border-soft);
     margin: 10px 0;
 }
 #sieve_sec hr {
-    border-color: #ddd;
+    border-color: var(--border);
     border-bottom: none;
 }
 #right_panel {
@@ -144,8 +213,8 @@ hr {
     top: 0;
 }
 #right_panel > aside {
-    background-color: hsla(0, 0%, 100%, 0.8);
-    box-shadow: 2px 2px 2px #aaa;
+    background-color: var(--surface);
+    box-shadow: 0 0 4px 1px var(--border-interactive);
     padding: 0 5px 12px 8px;
     position: fixed;
     text-align: center;
@@ -172,7 +241,7 @@ section {
     width: 128px;
 }
 .logo:hover {
-    box-shadow: 0 0 10px #bef;
+    box-shadow: 0 0 10px var(--selection);
 }
 body > form > section {
     display: flex;
@@ -205,20 +274,20 @@ nav > :first-child {
 }
 nav > a {
     border-bottom: 3px solid transparent;
-    color: #1155ef;
+    color: var(--link);
     display: inline-block;
     padding: 5px 6px;
     text-decoration: none;
     transition: border-bottom-color 0.5s;
 }
 nav > a:hover {
-    border-bottom: 3px solid #aaf;
-    color: #000;
+    border-bottom: 3px solid var(--selection);
+    color: var(--text-primary);
     transition: border-bottom-color 0s;
 }
 nav > .active {
-    border-bottom: 3px solid #000;
-    color: #000;
+    border-bottom: 3px solid var(--text-primary);
+    color: var(--text-primary);
 }
 .prow,
 .tiptop {
@@ -250,13 +319,13 @@ nav > .active {
     visibility: visible;
 }
 .tip:hover {
-    background-color: rgba(245, 245, 255, 0.9);
-    background-image: linear-gradient(180deg, #fff, #fafafa);
-    border: 1px solid #ddd;
+    background-color: var(--surface-muted);
+    background-image: linear-gradient(180deg, var(--surface), var(--surface-muted));
+    border: 1px solid var(--border);
     border-left: none;
     border-radius: 6px;
-    box-shadow: 0 0 10px #dedede;
-    color: #000;
+    box-shadow: 0 0 10px var(--shadow-glow);
+    color: var(--text-primary);
     height: auto;
     left: -23px;
     overflow: visible;
@@ -264,17 +333,17 @@ nav > .active {
     width: auto;
 }
 .tip:before {
-    border-left: 2px solid #b97070;
+    border-left: 2px solid var(--tip-accent);
     border-radius: 5px 0 0 5px;
     border-right: none;
-    color: #fff;
+    color: var(--surface);
     content: "?";
     display: inline-block;
     font: 700 15px Verdana, sans-serif;
     margin-right: 0px;
     padding: 6px 6px;
     text-align: center;
-    text-shadow: 0 0 3px #000, 0 0 3px #000;
+    text-shadow: 0 0 3px var(--text-primary), 0 0 3px var(--text-primary);
     box-sizing: border-box;
     height: 100%;
 }
@@ -320,7 +389,7 @@ h4 ~ .prow {
     flex-wrap: wrap;
 }
 .prow:hover {
-    background-color: #f0f8ff;
+    background-color: var(--hover-surface);
 }
 .prow > span:not(.clean) {
     float: right;
@@ -357,12 +426,12 @@ pre,
 input,
 select,
 textarea:not(.ace_text-input) {
-    background-color: hsla(0, 0%, 95%, 0);
-    background-image: linear-gradient(180deg, #fff, #f5f5f5);
-    border: 1px solid #ddd;
+    background-color: var(--surface);
+    background-image: linear-gradient(180deg, var(--surface), var(--surface-muted));
+    border: 1px solid var(--border);
     border-radius: 3px;
     box-sizing: border-box;
-    color: #000;
+    color: var(--text-primary);
     font: 13px Verdana, sans-serif;
     margin: 2px;
     padding: 3px;
@@ -375,15 +444,15 @@ textarea:not(.ace_text-input) {
   margin: -4px 2px 6px 0;
 }
 textarea:disabled {
-    color: #999;
+    color: var(--text-faint);
 }
 code {
     font: 13px Consolas, Monaco, monospace;
     transition: all 0s;
 }
 code {
-    background-image: linear-gradient(180deg, #fff, #f5f5f5);
-    border: 1px solid silver;
+    background-image: linear-gradient(180deg, var(--surface), var(--surface-muted));
+    border: 1px solid var(--border);
     display: inline-block;
     padding: 3px 5px;
     width: 100%;
@@ -415,7 +484,7 @@ pre.ace_editor:hover,
 pre.ace_focus,
 textarea:not(.ace_text-input):focus,
 textarea:not(.ace_text-input):hover {
-    border: 1px solid #888;
+    border: 1px solid var(--border-interactive);
 }
 .op_buttons input[type="checkbox"],
 form input[type="checkbox"] {
@@ -443,7 +512,7 @@ label > .checkbox {
     top: 0;
 }
 input[type="checkbox"]:checked + .checkbox {
-    color: #616161;
+    color: var(--text-muted);
 }
 input[type="color"],
 input[type="number"] {
@@ -478,10 +547,10 @@ h3 {
 .action_buttons > span,
 .file_button,
 .op_buttons button {
-    background-image: linear-gradient(180deg, #fff, #f5f5f5);
-    border: 1px solid #ddd;
+    background-image: linear-gradient(180deg, var(--surface), var(--surface-muted));
+    border: 1px solid var(--border);
     border-radius: 3px;
-    color: #000;
+    color: var(--text-primary);
     cursor: pointer;
     font-size: 14px;
     font-weight: 700;
@@ -517,10 +586,10 @@ h3 {
     font-weight: 400;
 }
 #sieve_container .action_buttons > button[data-action="save-rule"] {
-    background: linear-gradient(180deg, #fff, #f5f5f5);
-    border: 1px solid #ddd;
+    background: linear-gradient(180deg, var(--surface), var(--surface-muted));
+    border: 1px solid var(--border);
     border-radius: 3px;
-    color: #000;
+    color: var(--text-primary);
     cursor: pointer;
     font-size: 12px;
     font-weight: 400;
@@ -535,7 +604,7 @@ h3 {
 }
 .file_button,
 .op_buttons button {
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 1px 2px var(--shadow-half);
     font: 700 14px Arial;
     padding: 10px 0;
     transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
@@ -549,18 +618,18 @@ h3 {
     justify-content: center;
 }
 button.alert {
-    color: #e03c00;
-    box-shadow: 0 0 2px 1px #e03c0099;
+    color: var(--danger-dark);
+    box-shadow: 0 0 4px 0px var(--danger-dark);
 }
 .action_buttons > span:active,
 .file_button:active,
 .op_buttons > button:active {
-    box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.5);
+    box-shadow: inset 0 0 3px var(--shadow-half);
 }
 .action_buttons > span:hover,
 .file_button:hover,
 .op_buttons > button:hover {
-    border: 1px solid #999;
+    border: 1px solid var(--text-faint);
 }
 .searchinput {
     float: left;
@@ -609,8 +678,8 @@ button.alert {
 .clear_search {
     position: absolute;
     right: 6px;
-    border: 1px solid #dddddd00;
-    color: #000000;
+    border: 1px solid transparent;
+    color: var(--text-primary);
     border-radius: 3px;
     line-height: 18px;
     padding: 0px 4px;
@@ -620,7 +689,7 @@ button.alert {
 }
 span.clear_options_search:hover,
 span.clear_search:hover {
-    border-color: #888;
+    border-color: var(--border-interactive);
 }
 #sieve_container > div {
     float: left;
@@ -636,7 +705,7 @@ span.clear_search:hover {
     right: 6px;
 }
 #sieve_container > div > span {
-    border: 1px solid #f5f5f5;
+    border: 1px solid var(--surface-muted);
     cursor: pointer;
     display: block;
     height: 17px;
@@ -652,10 +721,10 @@ span.clear_search:hover {
     white-space: normal;
 }
 #sieve_container > div.opened {
-    background-image: linear-gradient(180deg, #fff, #f4f4f4 50px);
-    border-left: 2px solid #b97070;
+    background-image: linear-gradient(180deg, var(--surface), var(--surface-muted) 50px);
+    border-left: 2px solid var(--tip-accent);
     border-radius: 5px;
-    box-shadow: 1px 1px 5px #bbb;
+    box-shadow: 1px 1px 5px var(--border-medium);
     box-sizing: border-box;
     clear: right;
     margin: 3px 0 10px;
@@ -699,8 +768,8 @@ span.clear_search:hover {
 }
 #sieve_container .resize-handle:hover,
 #sieve_container .resize-handle:active {
-    background: rgba(90, 90, 90, 0.35);
-    border-color: rgba(70, 70, 70, 0.5);
+    background: var(--shadow-half);
+    border-color: var(--border-interactive);
 }
 html.sieve-fullscreen,
 html.sieve-fullscreen body {
@@ -721,23 +790,23 @@ html.sieve-fullscreen body {
     border-color: transparent;
 }
 #sieve_container > div:not(.opened) > span:hover {
-    background-image: linear-gradient(180deg, #fff, #f5f5f5 90%);
-    border: 1px solid #bbb;
+    background-image: linear-gradient(180deg, var(--surface), var(--surface-muted) 90%);
+    border: 1px solid var(--border-medium);
     border-radius: 3px;
     cursor: pointer;
     transition: border-color 0s;
 }
 #sieve_container > .disabled > span {
-    color: red;
-    text-shadow: 0 0 5px #888;
+    color: var(--danger);
+    text-shadow: 0 0 5px var(--border-interactive);
 }
 #sieve_container > .selected > span {
-    background-image: linear-gradient(180deg, #fff, #e7e7e7);
-    box-shadow: inset 0 0 6px 2px #bbbbbb;
+    background-image: linear-gradient(180deg, var(--surface), var(--surface-muted));
+    box-shadow: inset 0 0 6px 2px var(--border-medium);
 }
 #sieve_container > .move {
-    background: #fff;
-    border: 1px solid #bbb;
+    background: var(--surface);
+    border: 1px solid var(--border-medium);
     padding: 0 10px;
     position: fixed;
     width: auto;
@@ -752,9 +821,9 @@ html.sieve-fullscreen body {
 }
 #sieve_container span.focus,
 #sieve_container span.focus:hover {
-    background: #fff !important;
-    border: 1px solid #111 !important;
-    color: #000;
+    background: var(--surface) !important;
+    border: 1px solid var(--text-primary) !important;
+    color: var(--text-primary);
     cursor: text;
     position: relative;
     z-index: 1;
@@ -803,7 +872,7 @@ textarea.expanded {
     display: inline-block;
 }
 #sieve_tips {
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     border-radius: 4px;
     padding: 10px;
     margin: 10px 0;
@@ -811,12 +880,12 @@ textarea.expanded {
 }
 #sieve_tips b {
     font-weight: 400;
-    background: #f7f7f7;
+    background: var(--surface-muted);
     padding: 2px 4px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border);
     border-radius: 2px;
-    background-image: linear-gradient(180deg, rgb(255, 255, 255), rgb(245, 245, 245));
-    box-shadow: 1px 1px 0 0 #8080804d;
+    background-image: linear-gradient(180deg, var(--surface), var(--surface-muted));
+    box-shadow: 1px 1px 0px 0px var(--shadow-glow);
     margin-right: 2px;
 }
 .file_button > input[type="file"] {
@@ -862,7 +931,7 @@ textarea.expanded {
 
 section.warning {
     width: calc(100% - 28px);
-    background: antiquewhite;
+    background: var(--surface-muted);
     padding: 20px 30px;
     margin: 0px 14px 20px;
     border-radius: 6px;
@@ -915,7 +984,7 @@ section.warning {
 }
 #menu_button {
     align-items: center;
-    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    box-shadow: 1px 1px 2px var(--shadow-half);
     display: flex;
     justify-content: center;
     width: 26px;
@@ -923,16 +992,16 @@ section.warning {
     border-radius: 0 3px 3px 0;
 }
 #menu_button:hover {
-    border: 1px solid #999;
+    border: 1px solid var(--text-faint);
 }
 #menu_button:active {
-    box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.5);
+    box-shadow: inset 0 0 3px var(--shadow-half);
 }
 .menu_dropdown {
-    background: #fff;
-    border: 1px solid #ddd;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 3px;
-    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+    box-shadow: 2px 2px 6px var(--shadow-half);
     display: none;
     min-width: 140px;
     position: absolute;
@@ -956,17 +1025,17 @@ section.warning {
     width: 100%;
 }
 .menu_dropdown > button:hover {
-    background-color: #e8f0fe;
+    background-color: var(--hover-surface);
 }
 .menu_dropdown > button + button {
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--border-soft);
 }
 .move-target {
   float: left;
   width: 20%;
   display: none;
   height: auto;
-  border: 2px dashed #a9a9a9;
+  border: 2px dashed var(--border);
   box-sizing: border-box;
 }
 #sieve_container.moving .move-target {
@@ -992,19 +1061,19 @@ section.warning {
     width: 260px;
     /* room for the clear and key-search buttons */
     padding: 4px 48px 4px 6px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-control);
     border-radius: 3px;
 }
 .shortcut-recorder > input {
     width: 250px;
     /* room for the stop button */
     padding: 4px 28px 4px 6px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-control);
     border-radius: 3px;
 }
 /* while the search filters the list */
 .shortcut-toolbar input[type="search"].filtering {
-    background: #eef4ff;
+    background: var(--hover-surface);
 }
 /* the browser's own clear button, where there is one, would duplicate ours */
 .shortcut-toolbar input[type="search"]::-webkit-search-cancel-button {
@@ -1026,20 +1095,20 @@ section.warning {
     /* horizontal spacing comes from .shortcut-before-divider, or the record button's own rule */
     padding-top: 0;
     padding-bottom: 2px;
-    color: #666;
+    color: var(--text-muted);
     font-size: 1.3em;
 }
 .shortcut-editor .shortcut-field-accessories button:hover {
     border: 0;
-    color: #000;
+    color: var(--text-primary);
 }
 .shortcut-editor .shortcut-field-accessories button[hidden] {
     display: none;
 }
 /* a field listening for a key */
 .shortcut-field > input.recording {
-    border-color: #1155ef;
-    box-shadow: 0 0 0 2px #1155ef55;
+    border-color: var(--link);
+    box-shadow: 0 0 0 2px var(--link);
 }
 .shortcut-toolbar-spacer {
     flex: 1;
@@ -1051,25 +1120,25 @@ section.warning {
 .shortcut-row button,
 .shortcut-reset-section button {
     cursor: pointer;
-    background: linear-gradient(180deg, #fff, #f5f5f5);
-    border: 1px solid #ddd;
+    background: linear-gradient(180deg, var(--surface), var(--surface-muted));
+    border: 1px solid var(--border);
     border-radius: 3px;
     padding: 4px 6px;
 }
 .shortcut-toolbar button:hover:not(:disabled),
 .shortcut-row button:hover:not(:disabled),
 .shortcut-reset-section button:hover {
-    border-color: #aaa;
+    border-color: var(--border-medium);
 }
 .shortcut-toolbar button:disabled {
     cursor: default;
-    color: #00000040;
+    color: var(--text-faint);
 }
 .shortcut-reset-section > p {
     margin: 0 0 8px;
 }
 .shortcut-reset-all {
-    color: #c00;
+    color: var(--danger-dark);
 }
 /* The record button: its icon is a small shape with an inner shadow, so it looks faintly pressed
    in.  Inside a field it has no bezel, and an engraved divider sits to its left; in an action
@@ -1096,21 +1165,21 @@ section.warning {
     width: 11px;
     height: 11px;
     border-radius: 50%;
-    background-color: hsl(8, 85%, 30%);
+    background-color: var(--danger-dark);
     box-shadow:
-        inset 0  1px 1.5px rgba(  0,   0,   0, 0.60),
-        inset 0 -1px 1.0px rgba(255, 255, 255, 0.75);
+        inset 0  1px 1.5px var(--shadow-half),
+        inset 0 -1px 1.0px var(--surface);
     transition: border-radius 0.15s ease, background-color 0.15s ease;
 }
 .shortcut-record-button:hover .shortcut-record-icon {
-    background-color: hsl(8, 95%, 52%);
+    background-color: var(--danger);
 }
 .shortcut-record-button.listening .shortcut-record-icon {
     border-radius: 1.5px;
-    background-color: #444;
+    background-color: var(--text-primary);
     box-shadow:
-        inset 0  1px 1.5px rgba(  0,   0,   0, 0.75),
-        inset 0 -1px 1.0px rgba(255, 255, 255, 0.5);
+        inset 0  1px 1.5px var(--shadow-half),
+        inset 0 -1px 1.0px var(--surface);
 }
 /* Even horizontal spacing for what sits just before an engraved divider: the search field's
    clear button, and the label of a labeled record button ("Add"). */
@@ -1128,15 +1197,15 @@ section.warning {
     top: -2px;
     bottom: -2px;
     width: 0.5px;
-    background: rgba(0, 0, 0, 0.333);
-    box-shadow: 0.5px 0.5px 0 rgba(255, 255, 255, 0.95);
+    background: var(--shadow-half);
+    box-shadow: 0.5px 0.5px 0 var(--surface);
 }
 /* the editor's headings: each action group's, and the Reset Shortcuts section's */
 .shortcut-heading {
     margin: 12px 0 4px;
     font-size: 13px;
-    color: #555;
-    border-bottom: 1px solid #eee;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-soft);
 }
 .shortcut-row {
     display: grid;
@@ -1148,12 +1217,12 @@ section.warning {
     align-items: center;
 }
 .shortcut-row:hover {
-    background-color: #f0f8ff;
+    background-color: var(--hover-surface);
 }
 .shortcut-context {
     display: block;
     font-size: 11px;
-    color: #888;
+    color: var(--border-interactive);
 }
 .shortcut-bindings {
     display: flex;
@@ -1183,14 +1252,14 @@ section.warning {
     align-items: center;
     gap: 2px;
     padding: 2px 6px 0 6px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-control);
     border-radius: 3px;
-    box-shadow: 1px 1px 0 0 #8080804d;
-    background: #fff;
+    box-shadow: 1px 1px 0px 0px var(--shadow-glow);
+    background: var(--surface);
     white-space: nowrap;
     height: 24px;
     position: relative;
-    background-image: linear-gradient(180deg, #fff, #f5f5f5);
+    background-image: linear-gradient(180deg, var(--surface), var(--surface-muted));
 }
 .shortcut-chip kbd {
     font: inherit;
@@ -1203,10 +1272,10 @@ section.warning {
     width: 18px;
     height: 18px;
     margin: 0px 0 2px 6px;
-    border: 1px solid #999;
+    border: 1px solid var(--text-faint);
     border-radius: 3px;
     padding: 2px 0px 0 0;
-    color: #1155ef;
+    color: var(--link);
     font-size: 12px;
     font-weight: 600;
     line-height: 1;
@@ -1216,9 +1285,9 @@ section.warning {
     opacity: 0.7;
 }
 .shortcut-binding-note:hover {
-    border-color: #555;
-    color: #1155ef;
-    background: #fff;
+    border-color: var(--text-muted);
+    color: var(--link);
+    background: var(--surface);
     opacity: 1;
 }
 /* a binding the user just recorded again, which the action already has */
@@ -1227,13 +1296,13 @@ section.warning {
 }
 @keyframes shortcut-chip-flash {
     0%, 40% {
-        background-color: #fff3b0;
-        border-color: #d9a400;
+        background-color: var(--flash-surface);
+        border-color: var(--flash-border);
     }
 }
 .shortcut-row .shortcut-remove {
   border: 0;
-  color: #c00;
+  color: var(--danger-dark);
   padding: 0;
   font-size: 24px;
   position: absolute;
@@ -1251,26 +1320,26 @@ section.warning {
     border: 0;
     background: none;
     padding: 0;
-    color: #1155ef;
+    color: var(--link);
 }
 .shortcut-row .shortcut-reset:hover:not(:disabled) {
-    color: #000;
+    color: var(--text-primary);
 }
 .shortcut-row .shortcut-reset:disabled {
     visibility: hidden;
 }
 .shortcut-empty {
-    color: #888;
+    color: var(--border-interactive);
 }
 /* a filter menu that's narrowing the list, tinted like the search field when it filters */
 .shortcut-toolbar select.filtering {
     background-image: none;
-    background-color: #eef4ff;
+    background-color: var(--hover-surface);
 }
 /* the counts line under the toolbar, which takes no space while there's nothing to count */
 .shortcut-summary {
     margin: -2px 0 8px;
-    color: #888;
+    color: var(--border-interactive);
 }
 .shortcut-summary:empty {
     display: none;
@@ -1279,24 +1348,24 @@ section.warning {
     border: 0;
     background: none;
     padding: 0;
-    color: #1155ef;
+    color: var(--link);
 }
 .shortcut-editor .shortcut-summary-link:hover {
     text-decoration: underline;
 }
 .shortcut-editor .shortcut-summary-link.conflicting {
-    color: #c00;
+    color: var(--danger-dark);
 }
 .shortcut-editor .shortcut-summary-link.shared {
-    color: #8a5a00;
+    color: var(--shared-text);
 }
 .shortcut-chip.conflict {
-    border-color: #d33;
-    background: #fff0f0;
+    border-color: var(--danger-dark);
+    background: var(--conflict-surface);
 }
 .shortcut-chip.overlap {
-    border-color: #e0a030;
-    background: #fff8e8;
+    border-color: var(--overlap-border);
+    background: var(--overlap-surface);
 }
 /* a binding whose key is shared, on the side that takes priority; the shadowed side is marked
    with its finding's severity (`conflict` or `overlap`, which users see as "shared") */
@@ -1323,7 +1392,7 @@ section.warning {
     contain: inline-size;
 }
 .shortcut-issues > summary {
-    color: #666;
+    color: var(--text-muted);
     cursor: pointer;
     /* the native disclosure triangle gives way to the chevron below */
     list-style: none;
@@ -1348,14 +1417,82 @@ section.warning {
     transform: rotate(-135deg);
 }
 .shortcut-issues-conflicts {
-    color: #c00;
+    color: var(--danger-dark);
 }
 .shortcut-issues-shared {
-    color: #8a5a00;
+    color: var(--shared-text);
 }
 .shortcut-finding.conflict > .shortcut-finding-message {
-    color: #c00;
+    color: var(--danger-dark);
 }
 .shortcut-finding.overlap > .shortcut-finding-message {
-    color: #8a5a00;
+    color: var(--shared-text);
+}
+
+@media (prefers-color-scheme: dark) {
+    body .ace-chrome {
+        background-color: var(--surface);
+        color: var(--text-primary);
+    }
+    body .ace-chrome .ace_cursor {
+        color: var(--text-primary);
+    }
+    body .ace-chrome .ace_gutter {
+        background: var(--editor-gutter);
+        color: var(--text-faint);
+    }
+    body .ace-chrome .ace_gutter-active-line {
+        background-color: var(--editor-gutter-active);
+    }
+    body .ace-chrome .ace_marker-layer .ace_active-line {
+        background: var(--surface);
+    }
+    body .ace-chrome .ace_marker-layer .ace_selection {
+        background: var(--editor-selection);
+    }
+    body .ace-chrome .ace_marker-layer .ace_selected-word {
+        background: var(--editor-word-selection);
+        border-color: var(--link);
+    }
+    body .ace-chrome .ace_marker-layer .ace_bracket {
+        border-color: var(--border-interactive);
+    }
+    body .ace-chrome .ace_print-margin {
+        background: var(--border-soft);
+    }
+    body .ace-chrome .ace_comment,
+    body .ace-chrome .ace_comment.ace_doc,
+    body .ace-chrome .ace_comment.ace_doc.ace_tag {
+        color: var(--editor-comment);
+    }
+    body .ace-chrome .ace_storage,
+    body .ace-chrome .ace_keyword,
+    body .ace-chrome .ace_meta.ace_tag {
+        color: var(--editor-keyword);
+    }
+    body .ace-chrome .ace_string,
+    body .ace-chrome .ace_string.ace_regex {
+        color: var(--editor-string);
+    }
+    body .ace-chrome .ace_constant.ace_numeric,
+    body .ace-chrome .ace_constant.ace_language,
+    body .ace-chrome .ace_constant.ace_library {
+        color: var(--editor-number);
+    }
+    body .ace-chrome .ace_constant.ace_buildin {
+        color: var(--editor-keyword);
+    }
+    body .ace-chrome .ace_entity.ace_name.ace_function,
+    body .ace-chrome .ace_support.ace_function {
+        color: var(--editor-function);
+    }
+    body .ace-chrome .ace_variable,
+    body .ace-chrome .ace_variable.ace_parameter {
+        color: var(--editor-variable);
+    }
+    body .ace-chrome .ace_support.ace_type,
+    body .ace-chrome .ace_support.ace_class,
+    body .ace-chrome .ace_support.ace_other {
+        color: var(--editor-type);
+    }
 }
