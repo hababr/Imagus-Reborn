@@ -3636,15 +3636,19 @@
             }
 
             var src, trg, cache;
+            var isFrozen = PVI.freeze && !cfg.hz.deactivate && !e[cfg._freezeTriggerEventKey];
 
             if (e.target === PVI.ROOT) return;
 
             if (PVI.fireHide) {
-                if (e.target && (e.target.IMGS_ || ((e.relatedTarget || e).IMGS_ && e.target === PVI.TRG))
-                    || e.target === PVI.ROOT || e.relatedTarget === PVI.ROOT
-                ) {
-                    return;
-                }
+                // Coming off the pop-up back onto its element changes nothing, but coming off it onto
+                // another element is a move like any other.
+                const isFromPopup = e.relatedTarget === PVI.ROOT || (e.relatedTarget || e).IMGS_;
+                if (e.target && (e.target.IMGS_ || (isFromPopup && e.target === PVI.TRG))) return;
+                // With the activation key released, a hover can only hide the pop-up, so a change
+                // under a still pointer (the pop-up resizing off it, say, or the page replacing the
+                // element there) leaves the pop-up alone.
+                if (isFrozen && e.type === "mouseover" && e.clientX === PVI.x && e.clientY === PVI.y) return;
                 if (PVI.CAP) {
                     PVI.CAP.style.display = "none";
                     PVI.CAP.children[0].style.display = "none";
@@ -3659,13 +3663,16 @@
                 if (e.relatedTarget) {
                     PVI.showHVR(false, e.relatedTarget);
                     PVI.setCursorHint(false);
+                    // the hover marks are on the pop-up's element, which the pointer may have left by
+                    // way of the pop-up
+                    const markedElement = PVI.TRG ?? e.relatedTarget;
                     const ls = PVI.lastTRGStyle;
                     if (ls.outline !== null) {
-                        e.relatedTarget.style.outline = ls.outline;
+                        markedElement.style.outline = ls.outline;
                         ls.outline = null;
                     }
                     if (ls.cursor !== null) {
-                        e.relatedTarget.style.cursor = ls.cursor;
+                        markedElement.style.cursor = ls.cursor;
                         ls.cursor = null;
                     }
                 }
@@ -3714,7 +3721,6 @@
                 PVI.TRG = trg;
                 PVI.SRC = cache || src;
                 savePointerPos(e);
-                var isFrozen = PVI.freeze && !cfg.hz.deactivate && !e[cfg._freezeTriggerEventKey];
                 if (
                     !isFrozen &&
                     (!cfg.hz.waitHide || cfg.hz.delay < 15) &&
