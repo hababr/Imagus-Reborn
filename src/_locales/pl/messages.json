@@ -672,10 +672,10 @@
     "message": "Pokaż wskazówki akcji kółka myszy"
   },
   "HZ_DISPLAYMESSAGES": {
-    "message": "Wyświetlaj komunikaty"
+    "message": "Wyświetlaj komunikaty informacyjne"
   },
   "HZ_USEANIMATIONS": {
-    "message": "Użyj animacji"
+    "message": "Używaj płynnych przejść"
   },
   "SC_FULLSCREEN": {
     "message": "przełącz pełny ekran"

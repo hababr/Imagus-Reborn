@@ -672,10 +672,10 @@
     "message": "显示鼠标滚轮操作提示"
   },
   "HZ_DISPLAYMESSAGES": {
-    "message": "显示消息"
+    "message": "显示信息消息"
   },
   "HZ_USEANIMATIONS": {
-    "message": "使用动画"
+    "message": "使用流畅的过渡效果"
   },
   "SC_FULLSCREEN": {
     "message": "切换全屏"

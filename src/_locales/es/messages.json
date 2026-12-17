@@ -672,10 +672,10 @@
     "message": "Mostrar sugerencias de acción de la rueda del ratón"
   },
   "HZ_DISPLAYMESSAGES": {
-    "message": "Mostrar mensajes"
+    "message": "Mostrar mensajes informativos"
   },
   "HZ_USEANIMATIONS": {
-    "message": "Usa animaciones"
+    "message": "Usar transiciones suaves"
   },
   "SC_FULLSCREEN": {
     "message": "alternar pantalla completa"

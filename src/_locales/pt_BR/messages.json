@@ -672,10 +672,10 @@
     "message": "Mostrar dicas de ação da roda do mouse"
   },
   "HZ_DISPLAYMESSAGES": {
-    "message": "Exibir mensagens"
+    "message": "Exibir mensagens informativas"
   },
   "HZ_USEANIMATIONS": {
-    "message": "Usar animações"
+    "message": "Usar transições suaves"
   },
   "SC_FULLSCREEN": {
     "message": "alternar tela cheia"

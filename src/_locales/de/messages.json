@@ -672,10 +672,10 @@
     "message": "Mausrad-Aktionshinweise anzeigen"
   },
   "HZ_DISPLAYMESSAGES": {
-    "message": "Nachrichten anzeigen"
+    "message": "Informationsmeldungen anzeigen"
   },
   "HZ_USEANIMATIONS": {
-    "message": "Verwenden Sie Animationen"
+    "message": "Sanfte Übergänge verwenden"
   },
   "SC_FULLSCREEN": {
     "message": "Vollbild umschalten"

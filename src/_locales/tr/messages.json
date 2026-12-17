@@ -672,10 +672,10 @@
     "message": "Fare tekerleği eylem ipuçlarını göster"
   },
   "HZ_DISPLAYMESSAGES": {
-    "message": "Mesajları görüntüle"
+    "message": "Bilgilendirici mesajları görüntüle"
   },
   "HZ_USEANIMATIONS": {
-    "message": "Animasyonları kullanma"
+    "message": "Akıcı geçişleri kullan"
   },
   "SC_FULLSCREEN": {
     "message": "tam ekrana geçiş yap"

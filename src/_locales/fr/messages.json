@@ -672,10 +672,10 @@
     "message": "Afficher les indications d'action de la molette de la souris"
   },
   "HZ_DISPLAYMESSAGES": {
-    "message": "Afficher les messages"
+    "message": "Afficher les messages d’information"
   },
   "HZ_USEANIMATIONS": {
-    "message": "Utiliser des animations"
+    "message": "Utiliser des transitions fluides"
   },
   "SC_FULLSCREEN": {
     "message": "basculer en plein écran"

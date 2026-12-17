@@ -681,10 +681,10 @@
     "message": "Force asynchronous requests"
   },
   "HZ_DISPLAYMESSAGES": {
-    "message": "Display messages"
+    "message": "Display info messages"
   },
   "HZ_USEANIMATIONS": {
-    "message": "Use animations"
+    "message": "Use smooth transitions"
   },
   "HZ_CURSORHINTS": {
     "message": "Show mouse wheel action hints"

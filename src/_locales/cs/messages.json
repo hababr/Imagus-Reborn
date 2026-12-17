@@ -672,10 +672,10 @@
     "message": "Zobrazovat nápovědy akcí kolečka myši"
   },
   "HZ_DISPLAYMESSAGES": {
-    "message": "Zobrazení zpráv"
+    "message": "Zobrazovat informační zprávy"
   },
   "HZ_USEANIMATIONS": {
-    "message": "Používejte animace"
+    "message": "Používat plynulé přechody"
   },
   "SC_FULLSCREEN": {
     "message": "přepnout na celou obrazovku"

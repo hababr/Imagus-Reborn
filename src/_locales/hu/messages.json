@@ -672,10 +672,10 @@
     "message": "Egérgörgő-művelet-tippek megjelenítése"
   },
   "HZ_DISPLAYMESSAGES": {
-    "message": "Üzenetek megjelenítése"
+    "message": "Információs üzenetek megjelenítése"
   },
   "HZ_USEANIMATIONS": {
-    "message": "Használj animációkat"
+    "message": "Sima átmenetek használata"
   },
   "SC_FULLSCREEN": {
     "message": "teljes képernyő váltás"
