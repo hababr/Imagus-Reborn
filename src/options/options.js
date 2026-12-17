@@ -409,6 +409,7 @@ var save = async function () {
     ShortcutEditor.load(cfg.keybindings);
     applyCustomCssOptions();
     updateSavedValues();
+    if ($("options_search").value.trim()) optionsPageSearch();
 };
 
 var download = function (data, filename, exportAsText) {
@@ -546,7 +547,7 @@ function clearOptionsSearch() {
     if (!wasSearching) return;
 
     hiddenRows.forEach(row => row.classList.remove("hidden"));
-    var hash = (location.hash.slice(1) || "settings").split("/")[0];
+    var hash = (location.hash.slice(1) || "settings").split("?")[0].split("/")[0];
 
     ["settings", "tools", "sieve", "grants", "info"]
         .forEach(sec => $(sec + "_sec").style.display = sec === hash ? "" : "none");
@@ -561,7 +562,10 @@ window.onhashchange = function () {
         args = [],
         menu = $("nav_menu"),
         old = (menu && menu.active && menu.active.hash.slice(1)) || "settings",
-        hash = location.hash.slice(1) || "settings";
+        hashLocation = location.hash.slice(1) || "settings",
+        hashParts = hashLocation.split("?"),
+        hashParams = new URLSearchParams(hashParts[1] || ""),
+        hash = hashParts[0];
     if (hash.indexOf("/") > -1) {
         args = hash.split("/");
         hash = args.shift();
@@ -575,6 +579,8 @@ window.onhashchange = function () {
                 cfg.sieve = d.cfg.sieve;
                 SieveUI.load();
                 $("sieve_search").focus();
+                const filter = hashParams.get("filter");
+                if (filter) SieveUI.openSiteRule(filter, hashParams.get("expand") === "1");
             });
         } else if (hash === "grants")
             section.querySelector(".action_buttons").onclick = function (e) {

@@ -1043,6 +1043,10 @@
             Port.send({ cmd: "options" });
             if (!PVI.fullZm) PVI.reset();
         },
+        "general.editSiteRule": function () {
+            Port.send({ cmd: "edit_site_rule" });
+            if (!PVI.fullZm) PVI.reset();
+        },
         "media.mute": function () {
             if (PVI.CNT !== PVI.VIDEOJS) return false;
             PVI.PLAYER.muted(!PVI.PLAYER.muted());

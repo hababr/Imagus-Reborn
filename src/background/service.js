@@ -234,6 +234,20 @@ async function toggleIgnoreElementMenu(enabled) {
     }
 }
 
+function openEditSiteRule(tabUrl) {
+    let domain = "";
+    try {
+        const hostname = new URL(tabUrl).hostname.toLowerCase().replace(/\.+$/, "");
+        domain = hostname.replace(/^www\./, "").split(".")[0];
+    } catch {}
+
+    let url = `${chrome.runtime.getURL("options/options.html")}#sieve`;
+    if (domain) {
+        url += `?filter=${encodeURIComponent(domain)}&expand=1`;
+    }
+    chrome.windows.create({ type: "popup", url });
+}
+
 async function updatePrefs(prefs, callback) {
     prefs = prefs || {};
 
@@ -410,6 +424,9 @@ function onMessage(message, sender, sendResponse) {
             break;
         case "options":
             chrome.runtime.openOptionsPage();
+            break;
+        case "edit_site_rule":
+            openEditSiteRule(sender.tab?.url);
             break;
 
         case "get_file":
@@ -1028,23 +1045,45 @@ chrome.runtime.onMessage?.addListener(onMessage);
 keepAlive();
 
 if (chrome.contextMenus) {
-    chrome.runtime.onInstalled.addListener(() => {
-        // Add context menu to toolbar button to open options page (Firefox only)
-        if (platform === "firefox") {
+    let toolbarMenuSetup = Promise.resolve();
+
+    async function setupToolbarMenus() {
+        toolbarMenuSetup = toolbarMenuSetup.then(async () => {
+            for (const id of ["open-options", "edit-site-rule"]) {
+                try {
+                    await chrome.contextMenus.remove(id);
+                } catch (err) {
+                    // It's fine if the menu item doesn't exist yet.
+                }
+            }
+
             chrome.contextMenus.create({
                 id: "open-options",
                 title: _("OPTIONS"),
                 contexts: ["action"]
             });
-        }
+            chrome.contextMenus.create({
+                id: "edit-site-rule",
+                title: _("EDIT_SITE_RULE"),
+                contexts: ["action"]
+            });
+        });
+        return toolbarMenuSetup;
+    }
+
+    chrome.runtime.onInstalled.addListener(() => {
+        setupToolbarMenus();
 
         // Add on-page context menu to ignore elements (if enabled in settings)
         toggleIgnoreElementMenu();
     });
+    setupToolbarMenus();
 
     chrome.contextMenus.onClicked.addListener((info, tab) => {
         if (info.menuItemId === "open-options") {
             chrome.runtime.openOptionsPage();
+        } else if (info.menuItemId === "edit-site-rule") {
+            openEditSiteRule(tab?.url);
         } else if (info.menuItemId === "ignore-element" && tab?.id) {
             sendTabMessage(tab.id, { cmd: "ignore_element" }, { frameId: info.frameId });
         }

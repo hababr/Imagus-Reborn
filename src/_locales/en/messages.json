@@ -272,6 +272,9 @@
   "SIV_FORMAT_JS": {
     "message": "Format JavaScript code"
   },
+  "SIV_FULL_RULE": {
+    "message": "Expand/collapse rule to full viewport"
+  },
   "SIV_CI": {
     "message": "Case-insensitive"
   },
@@ -644,6 +647,9 @@
   "OPTIONS": {
     "message": "Options"
   },
+  "EDIT_SITE_RULE": {
+    "message": "Edit site rule..."
+  },
   "HZ_GENERAL": {
     "message": "General"
   },
@@ -694,6 +700,9 @@
   },
   "SC_ACTION_GENERAL_TOGGLE_SITE": {
     "message": "Turn Imagus on or off for this site"
+  },
+  "SC_ACTION_EDIT_SITE_RULE": {
+    "message": "Edit current website rule"
   },
   "SC_ACTION_SAVE_SAVE": {
     "message": "Save"

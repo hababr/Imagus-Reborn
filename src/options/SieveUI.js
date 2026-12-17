@@ -14,6 +14,9 @@ var sieve_sec,
             this.info_container = sieve_sec.querySelector(".container_info");
             this.countRules();
             this.checkUpdate();
+            this.search_f.oninput = function () {
+                SieveUI.updateFilterUrl(this.value);
+            };
             this.search_f.onkeydown = function (e) {
                 clearTimeout(this.timer);
                 if (e.keyCode === 27) {
@@ -40,7 +43,15 @@ var sieve_sec,
                 SieveUI.search();
             });
             document.addEventListener("keydown", function (e) {
-                if (document.location.hash !== "#sieve") return;
+                if (!document.location.hash.startsWith("#sieve")) return;
+                if (e.key === "Escape" && !e.ctrlKey && !e.metaKey) {
+                    const fullscreenRule = sieve_container.querySelector(":scope > div.fullscreen");
+                    if (fullscreenRule) {
+                        e.preventDefault();
+                        SieveUI.toggleFullscreen(fullscreenRule, false);
+                        return;
+                    }
+                }
                 if (e.shiftKey || e.altKey) return;
                 let t = e.target;
                 if (t.nodeName === "SPAN" && (e.key === "Escape" || e.key === "Enter")) {
@@ -104,6 +115,14 @@ var sieve_sec,
                     e.preventDefault();
                     SieveUI.remove();
                 }
+            });
+            window.addEventListener("resize", function () {
+                const fullscreenRule = sieve_container.querySelector(":scope > div.fullscreen");
+                if (fullscreenRule) SieveUI.fitFullscreenEditors(fullscreenRule);
+                else sieve_container.querySelectorAll(".ace_editor.tar_small").forEach(pre => {
+                    const editor = pre.env?.editor;
+                    if (editor && pre.dataset.isCode !== "true") SieveUI.fitEditor(pre, editor);
+                });
             });
             sieve_container.onmousedown = SieveUI.move;
             sieve_container.onclick = SieveUI.click;
@@ -307,6 +326,7 @@ var sieve_sec,
                         { tag: "span", attrs: { title: _("SIV_EXP_RULE"), "data-action": "export", class: "bold" },  nodes: ["↑"] },
                         { tag: "span", attrs: { title: _("SIV_COPY_RULE"), "data-action": "copy" },  nodes: ["📋"] },
                         { tag: "span", attrs: { title: _("SIV_FORMAT_JS"), "data-action": "format" },  nodes: ["{}"] },
+                        { tag: "span", attrs: { title: _("SIV_FULL_RULE"), "data-action": "fullscreen" }, nodes: ["⛶"] },
                     ]
                 }
             ]);
@@ -403,6 +423,7 @@ var sieve_sec,
                     let value = sd[el.dataset.name] || "";
                     let small = el.classList.contains("tar_small");
                     let isCode = value.startsWith(":");
+                    el.dataset.isCode = isCode ? "true" : "false";
                     let editor = ace.edit(el, {
                         mode: !isCode ? "ace/mode/regex" : "ace/mode/javascript",
                         theme: "ace/theme/chrome",
@@ -412,7 +433,7 @@ var sieve_sec,
                         cursorStyle: "slim",
                         animatedScroll: true,
                         printMargin: false,
-                        showGutter: !small,
+                        showGutter: isCode,
                         highlightActiveLine: !small,
                         // minLines: small ? 1 : 5,
                         // maxLines: small ? 10 : 300,
@@ -434,6 +455,13 @@ var sieve_sec,
                     textArea.defValue = value || "";
                     textArea.dataset.id = el.dataset.name + c;
                     editor.on('blur', onValueChange);
+                    editor.on("change", function () {
+                        const rule = el.closest(".opened.fullscreen");
+                        if (rule) SieveUI.fitFullscreenEditors(rule);
+                        else if (small && !isCode) SieveUI.fitEditor(el, editor);
+                    });
+                    if (small && !isCode) SieveUI.fitEditor(el, editor);
+                    SieveUI.setupResizeHandle(el, editor);
 
                 } else if (el.dataset.name) {
                     if (el.type === "checkbox") {
@@ -522,7 +550,111 @@ var sieve_sec,
 
             } else if (action === "format") {
                 target.closest(".opened")?.querySelectorAll(".ace_editor").forEach(pre => SieveUI.formatEditor(pre));
+
+            } else if (action === "fullscreen") {
+                SieveUI.toggleFullscreen(target.closest(".opened"));
             }
+        },
+        toggleFullscreen: function (ruleNode, expanded) {
+            if (!ruleNode) return;
+            const isExpanded = typeof expanded === "boolean" ? expanded : !ruleNode.classList.contains("fullscreen");
+            ruleNode.classList.toggle("fullscreen", isExpanded);
+            document.documentElement.classList.toggle("sieve-fullscreen", isExpanded);
+
+            const button = ruleNode.querySelector('[data-action="fullscreen"]');
+            if (button) button.textContent = isExpanded ? "×" : "⛶";
+
+            let saveButton = ruleNode.querySelector('[data-action="save-rule"]');
+            if (isExpanded) {
+                if (!saveButton) {
+                    const original = $("save_button");
+                    saveButton = original.cloneNode(true);
+                    saveButton.dataset.action = "save-rule";
+                    saveButton.id = "";
+                    const syncSaveState = () => {
+                        saveButton.classList.toggle("alert", original.classList.contains("alert"));
+                        saveButton.style.color = original.style.color;
+                    };
+                    syncSaveState();
+                    saveButton.saveStateObserver = new MutationObserver(syncSaveState);
+                    saveButton.saveStateObserver.observe(original, {
+                        attributes: true,
+                        attributeFilter: ["class", "style"]
+                    });
+                    saveButton.addEventListener("click", function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        original.click();
+                    });
+                    ruleNode.querySelector(".action_buttons").appendChild(saveButton);
+                }
+            } else if (saveButton) {
+                saveButton.saveStateObserver?.disconnect();
+                saveButton.remove();
+            }
+
+            ruleNode.querySelectorAll(".ace_editor").forEach(pre => {
+                const editor = pre.env?.editor;
+                if (!editor) return;
+                if (!isExpanded && pre.classList.contains("tar_small") && pre.dataset.isCode !== "true") {
+                    this.fitEditor(pre, editor);
+                } else if (!isExpanded) {
+                    pre.style.height = "";
+                    editor.resize();
+                }
+            });
+            if (isExpanded) this.fitFullscreenEditors(ruleNode);
+        },
+        fitFullscreenEditors: function (ruleNode) {
+            if (!ruleNode?.classList.contains("fullscreen")) return;
+            ruleNode.querySelectorAll(".ace_editor").forEach(pre => {
+                const editor = pre.env?.editor;
+                if (!editor) return;
+                this.fitEditor(pre, editor, Math.floor(window.innerHeight * 0.5));
+            });
+        },
+        setupResizeHandle: function (pre, editor) {
+            let handle = pre.querySelector(":scope > .resize-handle");
+            if (!handle) {
+                handle = document.createElement("span");
+                handle.className = "resize-handle";
+                pre.appendChild(handle);
+            }
+            handle.onpointerdown = function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const startY = e.clientY;
+                const startHeight = pre.getBoundingClientRect().height;
+                const maximum = pre.closest(".fullscreen") ?
+                    Math.floor(window.innerHeight * 0.5) :
+                    window.innerHeight;
+                const minimum = pre.classList.contains("tar_code") ? 110 : 25;
+
+                const move = function (moveEvent) {
+                    const height = Math.min(maximum, Math.max(minimum, startHeight + moveEvent.clientY - startY));
+                    pre.style.height = `${height}px`;
+                    editor.resize();
+                };
+                const stop = function () {
+                    document.removeEventListener("pointermove", move);
+                    document.removeEventListener("pointerup", stop);
+                };
+                document.addEventListener("pointermove", move);
+                document.addEventListener("pointerup", stop);
+            };
+        },
+        fitEditor: function (pre, editor, maximum) {
+            if (!pre || !editor) return;
+            editor.resize();
+            const lineHeight = editor.renderer.lineHeight || 16;
+            const screenLines = editor.session.getScreenLength();
+            const minimum = pre.classList.contains("tar_code") ? 110 : 25;
+            const needed = Math.ceil(screenLines * lineHeight + 12);
+            const height = maximum ?
+                Math.min(maximum, Math.max(minimum, needed)) :
+                Math.max(minimum, needed);
+            pre.style.height = `${height}px`;
+            editor.resize();
         },
         move: function (e) {
             e.stopPropagation();
@@ -704,9 +836,36 @@ var sieve_sec,
             editor.gotoLine(cur.row + 1, cur.column);
         },
 
+        openSiteRule: function (domain, expand) {
+            if (!domain) return;
+            this.search_f.value = domain;
+            this.search();
+            const visibleRules = sieve_container.querySelectorAll("#sieve_container > div:not(.hidden)");
+            if (visibleRules.length !== 1) return;
+
+            const rule = visibleRules[0];
+            if (!rule.classList.contains("opened")) {
+                rule.classList.add("opened");
+                if (!rule.lastElementChild.textContent) this.genData(rule);
+            }
+            if (expand) this.toggleFullscreen(rule, true);
+        },
+
+        updateFilterUrl: function (filter) {
+            const hashParts = location.hash.slice(1).split("?");
+            if (hashParts[0] !== "sieve") return;
+            const params = new URLSearchParams(hashParts[1] || "");
+            if (filter.trim()) params.set("filter", filter);
+            else params.delete("filter");
+            const query = params.toString();
+            const hash = `sieve${query ? `?${query}` : ""}`;
+            history.replaceState(null, "", `${location.pathname}${location.search}#${hash}`);
+        },
+
         search: function () {
             try {
                 let str = SieveUI.search_f.value;
+                SieveUI.updateFilterUrl(str);
                 const invert = str.startsWith("!");
                 str = invert ? str.slice(1) : str;
                 const what = RegExp(str.trim() || ".", "i");

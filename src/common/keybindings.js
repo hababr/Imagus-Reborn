@@ -132,6 +132,7 @@ var Keybindings = (() => {
         { id: "open.backgroundTab", group: "open", labelMessage: "SC_ACTION_OPEN_BACKGROUND_TAB", when: "popup", defaults: ["shift+O", "ctrl+shift+O"] },
         { id: "open.window", group: "open", labelMessage: "SC_ACTION_OPEN_WINDOW", when: "visible", defaults: ["ctrl+O"] },
         { id: "general.preferences", group: "general", labelMessage: "SC_PREFS", when: "popup", defaults: ["P"] },
+        { id: "general.editSiteRule", group: "general", labelMessage: "SC_ACTION_EDIT_SITE_RULE", when: "", defaults: [] },
         { id: "media.mute", group: "media", labelMessage: "SC_ACTION_MEDIA_MUTE", when: "popup && video", defaults: ["M"] },
     ];
 
