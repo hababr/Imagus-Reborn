@@ -186,6 +186,10 @@
     /* animation */
     transition: all .1s cubic-bezier(0, 1, 0.3, 1), opacity .1s ease-in;
 }
+#imagus-hover.scrolled {
+    /* after a scroll, until the pointer moves, the mark jumps with the page instead of gliding */
+    transition: opacity .1s ease-in;
+}
 
 #imagus-caption {
     left: 0;
