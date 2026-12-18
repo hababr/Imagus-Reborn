@@ -597,6 +597,16 @@ h3 {
     background-color: currentColor;
     mask: var(--icon) center / contain no-repeat;
 }
+.action_buttons > span.action-flash {
+    animation: action-button-flash 0.6s ease-out;
+}
+@keyframes action-button-flash {
+    0%, 50% {
+        background: var(--flash-surface);
+        border-color: var(--flash-border);
+        box-shadow: 0 0 5px var(--flash-border);
+    }
+}
 .action_buttons [data-action="new-rule"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
 .action_buttons [data-action="delete-rules"],
 .action_buttons [data-action="delete"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V3h8v3M19 6l-1 15H6L5 6M10 10v7M14 10v7'/%3E%3C/svg%3E"); }

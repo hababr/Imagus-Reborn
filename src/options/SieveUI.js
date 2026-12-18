@@ -18,6 +18,10 @@ var sieve_sec,
                 SieveUI.updateFilterUrl(this.value);
             };
             this.search_f.onkeydown = function (e) {
+                if (e.altKey && e.key === "Enter") {
+                    e.preventDefault();
+                    return;
+                }
                 clearTimeout(this.timer);
                 if (e.keyCode === 27) {
                     this.value = "";
@@ -42,6 +46,49 @@ var sieve_sec,
                 SieveUI.search_f.focus();
                 SieveUI.search();
             });
+            document.addEventListener("keydown", function (e) {
+                if (!document.location.hash.startsWith("#sieve")) return;
+                if (e.code === "KeyC" && e.ctrlKey && e.shiftKey) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const rule = e.target.closest?.(".opened");
+                    if (rule) {
+                        SieveUI.export(e, [rule], true);
+                        SieveUI.flashAction(rule, "copy");
+                    }
+                    return;
+                }
+                if (e.code === "KeyE" && e.ctrlKey && e.shiftKey) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const rule = e.target.closest?.(".opened");
+                    if (rule) {
+                        SieveUI.export({}, [rule], false);
+                        SieveUI.flashAction(rule, "export");
+                    }
+                    return;
+                }
+                if (e.code === "KeyF" && e.ctrlKey && e.shiftKey) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const rule = e.target.closest?.(".opened");
+                    const editors = rule?.querySelectorAll(".ace_editor");
+                    editors?.forEach(pre => SieveUI.formatEditor(pre));
+                    if (editors?.length) SieveUI.flashAction(rule, "format");
+                    return;
+                }
+                if (e.altKey && e.key === "Enter") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const rule = e.target.closest?.(".opened") ||
+                        sieve_container.querySelector(":scope > div.opened");
+                    if (rule) {
+                        SieveUI.toggleFullscreen(rule);
+                        SieveUI.flashAction(rule, "fullscreen");
+                    }
+                    return;
+                }
+            }, true);
             document.addEventListener("keydown", function (e) {
                 if (!document.location.hash.startsWith("#sieve")) return;
                 if (e.key === "Escape" && !e.ctrlKey && !e.metaKey) {
@@ -314,10 +361,10 @@ var sieve_sec,
                         { tag: "span", attrs: { title: _("SIV_REN_RULE"), "data-action": "rename" } },
                         { tag: "span", attrs: { title: _("SIV_TOG_RULE"), "data-action": "toggle" } },
                         { tag: "span", attrs: { title: _("SIV_DEL_RULE"), "data-action": "delete" } },
-                        { tag: "span", attrs: { title: _("SIV_EXP_RULE"), "data-action": "export" } },
-                        { tag: "span", attrs: { title: _("SIV_COPY_RULE"), "data-action": "copy" } },
-                        { tag: "span", attrs: { title: _("SIV_FORMAT_JS"), "data-action": "format" } },
-                        { tag: "span", attrs: { title: _("SIV_FULL_RULE"), "data-action": "fullscreen" } },
+                        { tag: "span", attrs: { title: _("SIV_EXP_RULE") + " [Ctrl+Shift+E]", "data-action": "export" } },
+                        { tag: "span", attrs: { title: _("SIV_COPY_RULE") + " [Ctrl+Shift+C]", "data-action": "copy" } },
+                        { tag: "span", attrs: { title: _("SIV_FORMAT_JS") + " [Ctrl+Shift+F]", "data-action": "format" } },
+                        { tag: "span", attrs: { title: _("SIV_FULL_RULE") + " [Alt+Enter]", "data-action": "fullscreen" } },
                     ]
                 }
             ]);
@@ -824,6 +871,14 @@ var sieve_sec,
                 -1
             );
             editor.gotoLine(cur.row + 1, cur.column);
+        },
+        flashAction: function (ruleNode, action) {
+            const button = ruleNode?.querySelector(`.action_buttons [data-action="${action}"]`);
+            if (!button) return;
+            button.classList.remove("action-flash");
+            void button.offsetWidth;
+            button.classList.add("action-flash");
+            button.addEventListener("animationend", () => button.classList.remove("action-flash"), { once: true });
         },
 
         openSiteRule: function (domain, expand) {
