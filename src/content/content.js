@@ -180,7 +180,9 @@
         }
     }
 
-    var flip = function (el, ori) {
+    // Mirrors the picture; a video mirrors inside its player, so the controls stay readable.
+    var flip = function (ori) {
+        const el = PVI.CNT === PVI.VIDEOJS ? PVI.VID : PVI.CNT;
         if (!el.scale) el.scale = { h: 1, v: 1 };
         el.scale[ori ? "h" : "v"] *= -1;
         ori = el.scale.h !== 1 || el.scale.v !== 1 ? "scale(" + el.scale.h + "," + el.scale.v + ")" : "";
@@ -192,14 +194,17 @@
     var rotate = function (deg) {
         if (!PVI.DIV) return;
         deg = typeof deg === 'number' ? deg : (deg ? 90 : -90);
-        PVI.DIV.curdeg += deg;
-        PVI.DIV.curdeg %= 360;
+        PVI.DIV.curdeg = ((PVI.DIV.curdeg + deg) % 360 + 360) % 360;
+        // a video turns inside its player instead, so the player's controls stay upright
+        const popupDegrees = PVI.popupRotation();
         if (PVI.CAP && PVI.CAP.textContent && PVI.CAP.state !== 0) {
-            PVI.CAP.style.display = PVI.DIV.curdeg ? "none" : "block";
+            PVI.CAP.style.display = popupDegrees ? "none" : "block";
         }
-        PVI.DIV.style.transform = PVI.DIV.curdeg ? "rotate(" + PVI.DIV.curdeg + "deg)" : "";
-        PVI.DIV.dataset.rotate = PVI.DIV.curdeg;
+        PVI.DIV.style.transform = popupDegrees ? "rotate(" + popupDegrees + "deg)" : "";
+        PVI.DIV.dataset.rotate = popupDegrees;
+        if (PVI.VIDEOJS) PVI.VIDEOJS.dataset.rotate = PVI.CNT === PVI.VIDEOJS ? PVI.DIV.curdeg : 0;
         if (deg === 0) return;
+        if (PVI.CNT === PVI.VIDEOJS) PVI.setPlayerNaturalSize();
         if (PVI.fullZm) {
             PVI.m_move();
         } else {
@@ -985,10 +990,10 @@
             PVI.toggleFullscreen();
         },
         "view.flipVertical": function () {
-            flip(PVI.CNT, 0);
+            flip(0);
         },
         "view.flipHorizontal": function () {
-            flip(PVI.CNT, 1);
+            flip(1);
         },
         "view.rotateLeft": function () {
             rotate(false);
@@ -1468,9 +1473,23 @@
         },
 
         setPlayerSize: function(width, height) {
-            PVI.VIDEOJS.naturalWidth = width || PVI.PLAYER.videoWidth();
-            PVI.VIDEOJS.naturalHeight = height ||  PVI.PLAYER.videoHeight();
+            PVI.setPlayerNaturalSize(width || PVI.PLAYER.videoWidth(), height || PVI.PLAYER.videoHeight());
             PVI.onWinResize();
+        },
+
+        // Gives the player the video's size for layout, turned with the video, so the pop-up takes
+        // the shape of the picture as shown.  Without a size, it reuses the last one.
+        setPlayerNaturalSize: function (width, height) {
+            if (width && height) PVI.VIDEOJS.videoSize = [width, height];
+            const [videoWidth, videoHeight] = PVI.VIDEOJS.videoSize ?? [PVI.VIDEOJS.naturalWidth, PVI.VIDEOJS.naturalHeight];
+            const isQuarterTurn = PVI.DIV.curdeg % 180 !== 0;
+            PVI.VIDEOJS.naturalWidth = isQuarterTurn ? videoHeight : videoWidth;
+            PVI.VIDEOJS.naturalHeight = isQuarterTurn ? videoWidth : videoHeight;
+        },
+
+        // How far the pop-up itself is turned: a video turns inside its player instead.
+        popupRotation: function () {
+            return PVI.VIDEOJS && PVI.CNT === PVI.VIDEOJS ? 0 : PVI.DIV.curdeg;
         },
 
         createCAP: function () {
@@ -1522,7 +1541,7 @@
 
         getCapHeight() {
             return PVI.CAP?.overhead &&
-                   !(PVI.DIV.curdeg % 360) &&
+                   !PVI.popupRotation() &&
                    PVI.CAP.state !== 0 &&
                    (PVI.CAP.state === 2 || (PVI.TRG?.IMGS_caption && cfg.hz.capText) || PVI.TRG?.IMGS_album || cfg.hz.capWH)
                        ? PVI.CAP.overhead
@@ -1580,7 +1599,9 @@
                 if (cfg.hz.capWH || c.state === 2) {
                     h.style.display = "inline-block";
                     h.style.color = PVI.palette[PVI.TRG.IMGS_HD === false ? "wh_fg_hd" : "wh_fg"];
-                    h.textContent = (PVI.TRG.IMGS_SVG ? PVI.stack[PVI.IMG.src] : [PVI.CNT.naturalWidth, PVI.CNT.naturalHeight]).join("×");
+                    // a turned video's player takes the turned shape, but the caption gives the video's own size
+                    const size = PVI.TRG.IMGS_SVG ? PVI.stack[PVI.IMG.src] : PVI.CNT === PVI.VIDEOJS && PVI.VIDEOJS.videoSize || [PVI.CNT.naturalWidth, PVI.CNT.naturalHeight];
+                    h.textContent = size.join("×");
                     const scale = Math.round((height || PVI.CNT.offsetHeight) / PVI.CNT.naturalHeight * 100);
                     if (scale !== 100 && Number.isFinite(scale) && PVI.galleryState < 2) {
                         h.textContent += ` (${scale}%)`;
@@ -1593,7 +1614,7 @@
                 h.textContent = PVI.TRG.IMGS_caption || "";
                 h.style.display = "inline";
             } else h.style.display = "none";
-            c.style.display = PVI.DIV.curdeg % 360 ? "none" : "block";
+            c.style.display = PVI.popupRotation() ? "none" : "block";
         },
 
         attrObserver: function (target, isStyle, oldValue) {
@@ -2275,7 +2296,7 @@
             }
 
             if (msg === false) {
-                rot = PVI.DIV.curdeg % 180 !== 0;
+                rot = PVI.popupRotation() % 180 !== 0;
                 if (rot) {
                     ratio = w;
                     w = h;
@@ -2587,13 +2608,14 @@
                 return;
             }
             if (PVI.CNT === PVI.VIDEOJS) {
-                PVI.VIDEOJS.naturalWidth = PVI.PLAYER.videoWidth() || 640;
-                PVI.VIDEOJS.naturalHeight = PVI.PLAYER.videoHeight() || 480;
+                PVI.setPlayerNaturalSize(PVI.PLAYER.videoWidth() || 640, PVI.PLAYER.videoHeight() || 480);
                 PVI.DIV.classList.add(PVI.PLAYER.tech_?.src().startsWith("blob:") ? "video2" : "video1");
 
             } else if (!PVI.IMG.naturalWidth) return;
             clearInterval(PVI.timers.onReady);
             PVI.POSTVIEW.classList.remove("show");
+            // an album step can switch between an image and a video, which turn differently
+            rotate(0);
             PVI.assign_src();
         },
 
@@ -2838,10 +2860,12 @@
                 PVI.CAP.children[0].style.display = "none";
                 PVI.CAP_TIME.style.display = "none";
             }
-            if (PVI.IMG.scale) {
-                delete PVI.IMG.scale;
-                PVI.IMG.style.transform = "";
+            for (const picture of [PVI.IMG, PVI.VID]) {
+                if (!picture.scale) continue;
+                delete picture.scale;
+                picture.style.transform = "";
             }
+            if (PVI.VIDEOJS) PVI.VIDEOJS.dataset.rotate = "";
             PVI.CNT.filename = PVI.VID.filename = PVI.IMG.filename = undefined;
 
             PVI.DIV.curdeg = 0;
@@ -3545,7 +3569,7 @@
         resize: function (x, xy_img) {
             if (PVI.state !== 4 || !PVI.fullZm) return;
             var s = PVI.TRG?.IMGS_SVG ? PVI.stack[PVI.IMG.src].slice() : [PVI.CNT.naturalWidth, PVI.CNT.naturalHeight];
-            var rot = PVI.DIV.curdeg % 180;
+            var rot = PVI.popupRotation() % 180;
             viewportDimensions();
             if (rot) s.reverse();
             let winWI = winW - PVI.DBOX["wpb"] - PVI.DBOX["wm"];
@@ -3886,7 +3910,7 @@
                     w,
                     h;
                 if (!e) e = {};
-                const rot = PVI.state === 4 && PVI.DIV.curdeg % 180;
+                const rot = PVI.state === 4 && PVI.popupRotation() % 180;
                 if (mdownstart === true) mdownstart = false;
                 if (trg) {
                     savePointerPos(e);

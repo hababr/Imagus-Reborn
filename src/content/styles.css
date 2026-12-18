@@ -496,6 +496,28 @@ div:hover > #imagus-toolbar:hover {
     transform-origin: top right;
 }
 
+/* A turned video turns inside its player, which takes the shape of the turned picture, so the
+   player's controls stay upright. */
+.video-js:is([data-rotate="90"], [data-rotate="270"]) {
+    container-type: size;
+}
+.video-js:is([data-rotate="90"], [data-rotate="270"]) :is(.vjs-tech, .vjs-poster) {
+    top: 50%;
+    left: 50%;
+    width: 100cqh;
+    height: 100cqw;
+    translate: -50% -50%;
+}
+.video-js[data-rotate="90"] :is(.vjs-tech, .vjs-poster) {
+    rotate: 90deg;
+}
+.video-js[data-rotate="180"] :is(.vjs-tech, .vjs-poster) {
+    rotate: 180deg;
+}
+.video-js[data-rotate="270"] :is(.vjs-tech, .vjs-poster) {
+    rotate: 270deg;
+}
+
 #imagus-gallery {
     position: absolute;
     inset: 0;
