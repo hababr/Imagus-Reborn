@@ -204,11 +204,15 @@
         PVI.DIV.dataset.rotate = popupDegrees;
         if (PVI.VIDEOJS) PVI.VIDEOJS.dataset.rotate = PVI.CNT === PVI.VIDEOJS ? PVI.DIV.curdeg : 0;
         if (deg === 0) return;
-        if (PVI.CNT === PVI.VIDEOJS) PVI.setPlayerNaturalSize();
-        if (PVI.fullZm) {
-            PVI.m_move();
-        } else {
+        const isVideo = PVI.CNT === PVI.VIDEOJS;
+        if (isVideo) PVI.setPlayerNaturalSize();
+        if (!PVI.fullZm) {
             PVI.show();
+        } else if (isVideo && deg % 180) {
+            // a quarter turn reshapes a video's player, which keeps its zoom by swapping its size
+            PVI.m_move([true, null, parseInt(PVI.DIV.style.height, 10), parseInt(PVI.DIV.style.width, 10)]);
+        } else {
+            PVI.m_move();
         }
     }
 
