@@ -2872,10 +2872,12 @@
         },
 
         onVisibilityChange: function (e) {
-            if (PVI.fullZm) return;
             if (doc.hidden) {
-                if (PVI.fireHide) PVI.m_over({ relatedTarget: PVI.TRG });
-            } else releaseFreeze(e);
+                PVI.setCursorHint(false);
+                if (!PVI.fullZm && PVI.fireHide) PVI.m_over({ relatedTarget: PVI.TRG });
+            } else if (!PVI.fullZm) {
+                releaseFreeze(e);
+            }
         },
         // A lone modifier bound as a shortcut (the chord "shift", say) runs when it's tapped:
         // pressed and released with no other key, click, or wheel input in between.  That keeps it
@@ -4082,9 +4084,6 @@
             PVI.setCursorHint(false);
         },
 
-        onVisibilityChange: function () {
-            if (doc.hidden) PVI.setCursorHint(false);
-        },
 
         // handle messages from iframes
         onIframeMessage: function (d) {
