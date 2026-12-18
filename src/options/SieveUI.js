@@ -129,15 +129,6 @@ var sieve_sec,
             sieve_container.oncontextmenu = SieveUI.rightClick;
             sieve_sec.querySelector(".action_buttons").onclick = function (e) {
                 switch (e.target.dataset.action) {
-                    case "●":
-                        SieveUI.select("add");
-                        break;
-                    case "○":
-                        SieveUI.select("remove");
-                        break;
-                    case "◐":
-                        SieveUI.select("toggle");
-                        break;
                     case "new-rule":
                         SieveUI.add();
                         break;
@@ -320,13 +311,13 @@ var sieve_sec,
                 {
                     tag: "div", attrs: { class: "action_buttons" },
                     nodes: [
-                        { tag: "span", attrs: { title: _("SIV_REN_RULE"), "data-action": "rename" },  nodes: ["✏️"] },
-                        { tag: "span", attrs: { title: _("SIV_TOG_RULE"), "data-action": "toggle", class: "bold" },  nodes: ["Ø"] },
-                        { tag: "span", attrs: { title: _("SIV_DEL_RULE"), "data-action": "delete", class: "bold" },  nodes: ["-"] },
-                        { tag: "span", attrs: { title: _("SIV_EXP_RULE"), "data-action": "export", class: "bold" },  nodes: ["↑"] },
-                        { tag: "span", attrs: { title: _("SIV_COPY_RULE"), "data-action": "copy" },  nodes: ["📋"] },
-                        { tag: "span", attrs: { title: _("SIV_FORMAT_JS"), "data-action": "format" },  nodes: ["{}"] },
-                        { tag: "span", attrs: { title: _("SIV_FULL_RULE"), "data-action": "fullscreen" }, nodes: ["⛶"] },
+                        { tag: "span", attrs: { title: _("SIV_REN_RULE"), "data-action": "rename" } },
+                        { tag: "span", attrs: { title: _("SIV_TOG_RULE"), "data-action": "toggle" } },
+                        { tag: "span", attrs: { title: _("SIV_DEL_RULE"), "data-action": "delete" } },
+                        { tag: "span", attrs: { title: _("SIV_EXP_RULE"), "data-action": "export" } },
+                        { tag: "span", attrs: { title: _("SIV_COPY_RULE"), "data-action": "copy" } },
+                        { tag: "span", attrs: { title: _("SIV_FORMAT_JS"), "data-action": "format" } },
+                        { tag: "span", attrs: { title: _("SIV_FULL_RULE"), "data-action": "fullscreen" } },
                     ]
                 }
             ]);
@@ -562,7 +553,6 @@ var sieve_sec,
             document.documentElement.classList.toggle("sieve-fullscreen", isExpanded);
 
             const button = ruleNode.querySelector('[data-action="fullscreen"]');
-            if (button) button.textContent = isExpanded ? "×" : "⛶";
 
             let saveButton = ruleNode.querySelector('[data-action="save-rule"]');
             if (isExpanded) {
