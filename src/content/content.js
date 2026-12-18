@@ -876,11 +876,8 @@
             PVI.hiResToggle({ shiftKey: true });
         },
         "view.fullZoom": function () {
-            if (PVI.fullZm) {
-                PVI.reset(true);
-            } else {
-                PVI.fzEnable({ shiftKey: false });
-            }
+            if (PVI.fullZm) PVI.fzDisable();
+            else PVI.fzEnable({ shiftKey: false });
         },
         "view.fullZoomOtherMode": function () {
             PVI.fzEnable({ shiftKey: true });
@@ -2238,7 +2235,7 @@
                 PVI.BOX.classList.add("show");
                 PVI.setState(PVI.BOX === PVI.LDR ? 3 : 4);
 
-                if (cfg.hz.fzDefault && PVI.state === 4) {
+                if (cfg.hz.fzDefault && !PVI.fzDefaultSuspended && PVI.state === 4) {
                     win.requestAnimationFrame(PVI.fzEnable);
                 }
                 PVI.DIV.classList.toggle("album", !!PVI.TRG?.IMGS_album);
@@ -2849,6 +2846,7 @@
             PVI.DIV.dataset.rotate = "";
             PVI.DIV.classList.remove("fz", "fz1", "fz2");
             doc.documentElement.classList.remove("imagus-fz");
+            PVI.fzDefaultSuspended = false;
             PVI.HD_cursor(true);
             if (PVI.fullZm) {
                 PVI.fullZm = false;
@@ -3161,7 +3159,8 @@
         fzEnable: function (e, mode, noAnimation) {
             if (!e && PVI.fullZm) return;
             doc.removeEventListener("wheel", PVI.onPageScroll, true);
-            if (!PVI.fullZm && !cfg.hz.fzDefault && (e || !PVI.galleryState) && !noAnimation) transitionOnce();
+            // entering full-zoom animates, except when "Always view in full-zoom" does it automatically
+            if (!PVI.fullZm && (!cfg.hz.fzDefault || PVI.fzDefaultSuspended) && (e || !PVI.galleryState) && !noAnimation) transitionOnce();
             PVI.fullZm = PVI.fullZm || cfg.hz.fzMode;
             if (e?.shiftKey) PVI.fullZm = PVI.fullZm === 1 ? 2 : 1;
             if (PVI.iFrame) return;
@@ -3197,6 +3196,28 @@
             if (!PVI.iFrame) {
                 chrome.runtime.sendMessage({ cmd: "to_frame", fullZm: PVI.fullZm });
             }
+        },
+
+        // Leaves full-zoom, returning to the pop-up beside the pointer.
+        fzDisable: function () {
+            if (!PVI.fullZm) return;
+            PVI.fullZm = false;
+            // "Always view in full-zoom" stays off until the pop-up closes, even when the page
+            // replaces the element under the pointer and the pop-up reloads for the new one
+            PVI.fzDefaultSuspended = true;
+            doc.addEventListener("wheel", PVI.onPageScroll, { capture: true, passive: true });
+            if (PVI.iFrame) return;
+            if (doc.fullscreenElement === PVI.ROOT) doc.exitFullscreen();
+            win.removeEventListener("click", PVI.fzClickAct, true);
+            win.removeEventListener("mouseup", PVI.fzDragEnd, true);
+            PVI.DIV.classList.remove("fz", "fz1", "fz2", "dragging");
+            doc.documentElement.classList.remove("imagus-fz");
+            PVI.DIV.style.transition = "";
+            PVI.DIV.style.animation = "";
+            transitionOnce();
+            PVI.setCursor();
+            PVI.show();
+            chrome.runtime.sendMessage({ cmd: "to_frame", fullZm: false });
         },
 
         fzDragEnd: function () {
@@ -4362,6 +4383,7 @@
                 }
                 if (d.state !== undefined) PVI.setState(d.state, true);
                 if (d.fullZm) PVI.fzEnable();
+                else if (d.fullZm === false) PVI.fzDisable();
             }
         },
 
