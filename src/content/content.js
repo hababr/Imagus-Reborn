@@ -80,6 +80,11 @@
         }
     }
 
+    // the pending frame that moves the hover mark along with a scroll, and where the pointer was
+    // when the page began moving under it
+    let hoverMarkFrame = null;
+    let hoverMarkScrollPointer = null;
+
     // Smooth scroll support (trackpad / smooth-scroll mouse)
     let wheelRAF = null;
     let wheelDeltaAccum = 0;
@@ -3645,10 +3650,11 @@
                 // another element is a move like any other.
                 const isFromPopup = e.relatedTarget === PVI.ROOT || (e.relatedTarget || e).IMGS_;
                 if (e.target && (e.target.IMGS_ || (isFromPopup && e.target === PVI.TRG))) return;
-                // With the activation key released, a hover can only hide the pop-up, so a change
+                // With the activation key released, a hover can only hide a shown pop-up, so a change
                 // under a still pointer (the pop-up resizing off it, say, or the page replacing the
-                // element there) leaves the pop-up alone.
-                if (isFrozen && e.type === "mouseover" && e.clientX === PVI.x && e.clientY === PVI.y) return;
+                // element there) leaves the pop-up alone.  Without a pop-up, the same change (the page
+                // scrolling, say) moves the hover mark to the element now under the pointer.
+                if (isFrozen && PVI.state > 2 && e.type === "mouseover" && e.clientX === PVI.x && e.clientY === PVI.y) return;
                 if (PVI.CAP) {
                     PVI.CAP.style.display = "none";
                     PVI.CAP.children[0].style.display = "none";
@@ -3779,28 +3785,59 @@
                 if (PVI.HVR?.style.opacity !== "0" && (!target || !PVI.TRG || target === PVI.TRG || PVI.ROOT.contains(target))) {
                     PVI.timers.hvr_hide = setTimeout(() => PVI.HVR.style.opacity = "0", 0);
                 }
-                win.removeEventListener("scrollend", PVI.updateHVR, { passive: true });
                 return;
             }
             if (!PVI.TRG || cfg.hz.markOnHovered !== "styled" && cfg.hz.markOnHovered !== "both") return;
             PVI.HVR.TRG = PVI.TRG;
-            const rect = PVI.TRG.getBoundingClientRect();
+            PVI.placeHVR();
             const style = win.getComputedStyle(PVI.TRG);
-            PVI.HVR.style.width = rect.width + "px";
-            PVI.HVR.style.height = rect.height + "px";
-            PVI.HVR.style.left = rect.x + "px";
-            PVI.HVR.style.top = rect.y + "px";
             PVI.HVR.style.borderTopLeftRadius     = (parseInt(style.borderTopLeftRadius, 10) || 2) + "px";
             PVI.HVR.style.borderTopRightRadius    = (parseInt(style.borderTopRightRadius, 10) || 2) + "px";
             PVI.HVR.style.borderBottomLeftRadius  = (parseInt(style.borderBottomLeftRadius, 10) || 2) + "px";
             PVI.HVR.style.borderBottomRightRadius = (parseInt(style.borderBottomRightRadius, 10) || 2) + "px";
             PVI.HVR.style.display = "block";
             PVI.HVR.style.opacity = "1";
-            win.addEventListener("scrollend", PVI.updateHVR, { passive: true });
+            // scroll events don't bubble, so capturing them catches scrolling containers, too
+            win.addEventListener("scroll", PVI.followHVR, { capture: true, passive: true });
         },
 
-        updateHVR: function () {
-            PVI.showHVR();
+        // Sizes and places the hover mark over its element, unless the page has removed it.
+        placeHVR: function () {
+            if (!PVI.HVR.TRG?.isConnected) return;
+            const rect = PVI.HVR.TRG.getBoundingClientRect();
+            PVI.HVR.style.width = rect.width + "px";
+            PVI.HVR.style.height = rect.height + "px";
+            PVI.HVR.style.left = rect.x + "px";
+            PVI.HVR.style.top = rect.y + "px";
+        },
+
+        // Keeps the hover mark on its element while the page, or a container in it, scrolls.  Until
+        // the pointer moves again, the mark jumps instead of gliding, so it neither trails its element
+        // nor slides in from far away when the scroll brings another element under the pointer.
+        followHVR: function () {
+            // a hidden mark that has finished fading out has nothing left to follow
+            if (!PVI.HVR || PVI.HVR.style.opacity === "0" && win.getComputedStyle(PVI.HVR).opacity === "0") {
+                win.removeEventListener("scroll", PVI.followHVR, true);
+                return;
+            }
+            if (!hoverMarkScrollPointer) {
+                hoverMarkScrollPointer = { x: PVI.x, y: PVI.y };
+                PVI.HVR.classList.add("scrolled");
+                win.addEventListener("mousemove", PVI.releaseHVR, { capture: true, passive: true });
+            }
+            if (hoverMarkFrame) return;
+            hoverMarkFrame = win.requestAnimationFrame(function () {
+                hoverMarkFrame = null;
+                PVI.placeHVR();
+            });
+        },
+
+        // Lets the hover mark glide between elements again once the pointer moves.
+        releaseHVR: function (e) {
+            if (e.clientX === hoverMarkScrollPointer.x && e.clientY === hoverMarkScrollPointer.y) return;
+            hoverMarkScrollPointer = null;
+            PVI.HVR?.classList.remove("scrolled");
+            win.removeEventListener("mousemove", PVI.releaseHVR, true);
         },
 
         load: function (src) {
