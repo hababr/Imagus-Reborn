@@ -3705,7 +3705,7 @@
                 // under a still pointer (the pop-up resizing off it, say, or the page replacing the
                 // element there) leaves the pop-up alone.  Without a pop-up, the same change (the page
                 // scrolling, say) moves the hover mark to the element now under the pointer.
-                if (isFrozen && PVI.state > 2 && e.type === "mouseover" && e.clientX === PVI.x && e.clientY === PVI.y) return;
+                if (PVI.state > 2 && e.type === "mouseover" && e.clientX === PVI.x && e.clientY === PVI.y) return;
                 if (PVI.CAP) {
                     PVI.CAP.style.display = "none";
                     PVI.CAP.children[0].style.display = "none";
