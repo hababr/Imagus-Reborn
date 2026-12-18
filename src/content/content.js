@@ -1258,9 +1258,9 @@
 
             // create popup toolbar
             const BUTTONS = {
-                "X": { tag: "button", text: "≡", attrs: { "data-action": "hide", title: _("HIDE_TOOLBAR") }, nodes: [
-                    { tag: "span", text: "≡" },
-                    { tag: "span", text: "⨉" },
+                "X": { tag: "button", attrs: { "data-action": "hide", title: _("HIDE_TOOLBAR") }, nodes: [
+                    { tag: "span", attrs: { class: "icon-menu" } },
+                    { tag: "span", attrs: { class: "icon-close" } },
                 ]},
                 "S": { tag: "button", attrs: { class: "icon-download", "data-action": "download", title: _("SAVE") } },
                 "O": { tag: "button", attrs: { class: "icon-open", "data-action": "open", title: _("OPEN_IN_NEW_TAB") } },
