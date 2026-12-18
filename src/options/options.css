@@ -361,7 +361,7 @@ nav > .active {
 }
 .prow.left {
     justify-content: flex-start;
-    margin-left: 30px;
+    margin-left: 10px;
 }
 .prow.right > label {
     text-align: right;
@@ -1082,7 +1082,7 @@ section.warning {
 }
 /* Shortcut editor (shortcuts.js) */
 .shortcut-editor {
-    margin: 4px 30px 30px 30px;
+    margin: 4px 16px 20px 16px;
 }
 .shortcut-toolbar {
     display: flex;
@@ -1248,7 +1248,7 @@ section.warning {
 }
 .shortcut-row {
     display: grid;
-    grid-template-columns: 1.2em minmax(260px, 340px) 500px;
+    grid-template-columns: 1.2em 300px 300px;
     align-items: start;
     gap: 2px 10px;
     padding: 4px 4px;
