@@ -62,14 +62,17 @@
   "HZ_DISABLED": {
     "message": "Disabled"
   },
+  "HZ_ENABLED_PAGE_RELOAD": {
+    "message": "Enabled until page reload"
+  },
   "HZ_ENDIS_WHEN": {
-    "message": "when holding"
+    "message": "when pressed"
   },
   "HZ_ENDIS_NONE": {
     "message": "nothing"
   },
   "HZ_ENDIS_TIP": {
-    "message": "<b>Disabled</b> when holding <b>nothing</b> - always enabled.\n<b>Disabled</b> when holding (<b>key/button</b>) - disabled only when selected key/button is held, otherwise enabled.\n<b>Enabled</b> when holding <b>nothing</b> - always disabled.\n<b>Enabled</b> when holding (<b>key/button</b>) - enabled only when the modifier key/button is held, otherwise disabled."
+    "message": "<b>Disabled</b> when pressed <b>nothing</b> - always enabled.\n<b>Disabled</b> when pressed (<b>key/button</b>) - disabled only when selected key/button is held, otherwise enabled.\n<b>Enabled</b> when pressed <b>nothing</b> - always disabled.\n<b>Enabled</b> when pressed (<b>key/button</b>) - enabled only when the modifier key/button is held, otherwise disabled.\n<b>Enabled until page reload</b> - works like \"<b>Enabled</b>\" and switches to \"<b>Disabled</b> when pressed (<b>key/button</b>)\" until the page is reloaded."
   },
   "HZ_DELAY": {
     "message": "Display delay (ms)"

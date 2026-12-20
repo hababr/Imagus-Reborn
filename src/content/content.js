@@ -61,6 +61,18 @@
         return cfg?.messages?.[msg] || msg;
     };
 
+    const isDisabled = function () {
+        return !!cfg && cfg.hz.deactivate === 1;
+    };
+
+    const enableUntilPageReload = function () {
+        if (!cfg || cfg.hz.deactivate !== 2 || !PVI.TRG)
+            return false;
+        cfg.hz.deactivate = 1;
+        PVI.freeze = false;
+        return true;
+    };
+
     const RESIZE_MODE = {
         FIT:      "fit",
         ORIG:     "orig",
@@ -494,7 +506,7 @@
 
     var releaseFreeze = function (e) {
         if (typeof PVI.freeze === "number") {
-            PVI.freeze = !cfg.hz.deactivate;
+            PVI.freeze = !isDisabled();
             return;
         }
         if (e.type === "mouseup") {
@@ -524,7 +536,7 @@
         const target = e.composedPath?.()[0];
 
         const isRightButton = e.button === 2;
-        const shouldFreeze = isRightButton && PVI.freeze && PVI.SRC !== undefined && !cfg.hz.deactivate;
+        let shouldFreeze = isRightButton && PVI.freeze && PVI.SRC !== undefined && !isDisabled();
 
         if (PVI.fireHide && PVI.state < 3 && !shouldFreeze) {
             PVI.m_over({ relatedTarget: PVI.TRG });
@@ -577,10 +589,10 @@
 
         if (!isRightButton) return;
         if (cfg.hz.actTrigger === "m2") {
+            if (enableUntilPageReload()) shouldFreeze = isDisabled();
             if (PVI.fireHide && shouldFreeze) {
                 PVI.SRC = { m2: PVI.SRC === null ? PVI.TRG.IMGS_c_resolved : PVI.SRC.m2 || PVI.SRC };
             }
-            PVI.freeze = cfg.hz.deactivate;
         } else if (PVI.keyup_freeze_on) {
             PVI.keyup_freeze();
             PVI.freeze = PVI.freeze ? 1 : 0;
@@ -629,7 +641,7 @@
                 (!PVI.fireHide || PVI.state > 2) &&
                 isCursorMoved &&
                 cfg.hz.actTrigger === "m2" &&
-                !cfg.hz.deactivate
+                !isDisabled()
             ) {
                 pdsp(e);
             }
@@ -2199,7 +2211,7 @@
             n = trg;
             do {
                 if (n.IMGS_caption || (n.title && (!trg.hasAttribute("src") || trg.src !== n.title))) trg.IMGS_caption = n.IMGS_caption || n.title;
-                if (i === 0 && (cfg.hz.deactivate || cfg.hz.actTrigger === "0")) trg.title = "";
+                if (i === 0 && (isDisabled() || cfg.hz.actTrigger === "0")) trg.title = "";
                 if (trg.IMGS_caption) break;
             } while (++i <= 5 && (n = n.parentNode) && n.nodeType === 1);
             if (!trg.IMGS_caption)
@@ -2950,7 +2962,7 @@
         },
         keyup_freeze: function (e) {
             if (!e || shortcut.key(e)[0] === cfg.hz.actTrigger) {
-                PVI.freeze = !cfg.hz.deactivate;
+                PVI.freeze = !isDisabled();
                 PVI.keyup_freeze_on = false;
                 win.removeEventListener("keyup", PVI.keyup_freeze, true);
             }
@@ -3057,9 +3069,9 @@
                 if (!e.repeat && PVI.fullZm && (e.shiftKey || e.altKey || e.ctrlKey)) PVI.m_move(e);
                 if (e.repeat || shortcut.key(e)[0] !== cfg.hz.actTrigger) return;
                 if (PVI.fireHide && PVI.state < 3)
-                    if (cfg.hz.deactivate) PVI.m_over({ relatedTarget: PVI.TRG });
+                    if (isDisabled()) PVI.m_over({ relatedTarget: PVI.TRG });
                     else PVI.load(PVI.SRC === null ? PVI.TRG.IMGS_c_resolved : PVI.SRC);
-                PVI.freeze = !!cfg.hz.deactivate;
+                enableUntilPageReload();
                 PVI.keyup_freeze_on = true;
                 win.addEventListener("keyup", PVI.keyup_freeze, true);
                 return;
@@ -3343,7 +3355,7 @@
                 PVI.lastScrollTRG = null;
                 return;
             }
-            if (PVI.freeze === true) PVI.freeze = !cfg.hz.deactivate;
+            if (PVI.freeze === true) PVI.freeze = !isDisabled();
             if (PVI.lastScrollTRG !== e.target) {
                 PVI.hideTime -= 1e3;
                 PVI.m_over(e);
@@ -3685,14 +3697,14 @@
         },
 
         m_over: function (e) {
-            if (cfg.hz.deactivate && (PVI.freeze || e[cfg._freezeTriggerEventKey]) || PVI.state < 0 ||
+            if (isDisabled() && (PVI.freeze || e[cfg._freezeTriggerEventKey]) || PVI.state < 0 ||
                 PVI.fullZm || doc.fullscreenElement && doc.fullscreenElement !== PVI.ROOT
             ) {
                 return;
             }
 
             var src, trg, cache;
-            var isFrozen = PVI.freeze && !cfg.hz.deactivate && !e[cfg._freezeTriggerEventKey];
+            var isFrozen = PVI.freeze && !isDisabled() && !e[cfg._freezeTriggerEventKey];
 
             if (e.target === PVI.ROOT) return;
 
@@ -3788,7 +3800,7 @@
                     PVI.load(PVI.SRC);
                     return;
                 }
-                if (PVI.fireHide && PVI.state > 2 && (cfg.hz.waitHide || !cfg.hz.deactivate)) {
+                if (PVI.fireHide && PVI.state > 2 && (cfg.hz.waitHide || !isDisabled())) {
                     PVI.hide(e);
                     if (!PVI.anim.maxDelay && !PVI.iFrame) win.addEventListener("mousemove", PVI.m_move, true);
                     if (PVI.hideTime) PVI.hideTime = 0;
@@ -3810,6 +3822,7 @@
                     clearTimeout(PVI.timers.resolver);
                     return;
                 }
+                enableUntilPageReload();
                 var delay = (PVI.state === 2 || PVI.hideTime) && cfg.hz.waitHide ? Math.max(PVI.anim.maxDelay, cfg.hz.delay) : cfg.hz.delay;
                 if (delay) PVI.timers.preview = setTimeout(PVI.load, delay);
                 else PVI.load(PVI.SRC);
@@ -3892,7 +3905,7 @@
         },
 
         load: function (src) {
-            if ((cfg.hz.waitHide || !cfg.hz.deactivate) && PVI.anim.maxDelay && !PVI.iFrame) win.addEventListener("mousemove", PVI.m_move, true);
+            if ((cfg.hz.waitHide || !isDisabled()) && PVI.anim.maxDelay && !PVI.iFrame) win.addEventListener("mousemove", PVI.m_move, true);
             if (!PVI.TRG) return;
             if (src === undefined) src = (cfg.hz.delayOnIdle && PVI.TRG.IMGS_c_resolved) || PVI.SRC;
             if (PVI.SRC !== undefined) PVI.SRC = undefined;
@@ -4035,7 +4048,7 @@
             }
             PVI.setCursorHint(e);
             savePointerPos(e);
-            if (PVI.freeze && !cfg.hz.deactivate && !e[cfg._freezeTriggerEventKey]) return;
+            if (PVI.freeze && !isDisabled() && !e[cfg._freezeTriggerEventKey]) return;
             if (PVI.state < 3) {
                 if (cfg.hz.delayOnIdle && PVI.fireHide !== 1 && PVI.state < 2) {
                     if (PVI.timers.resolver) clearTimeout(PVI.timers.resolver);
@@ -4488,11 +4501,11 @@
                         return;
                     }
                     cfg = e.prefs;
-                    if (cfg && !cfg.hz.deactivate && cfg.hz.actTrigger === "0") cfg = null;
+                    if (cfg && !isDisabled() && cfg.hz.actTrigger === "0") cfg = null;
                     if (e.disabled) {
                         PVI.setState(-1, true);
                     }
-                    PVI.freeze = !cfg.hz.deactivate;
+                    PVI.freeze = !isDisabled();
                     cfg._freezeTriggerEventKey = cfg.hz.actTrigger.toLowerCase() + "Key";
                     PVI.convertSieveRegexes();
                     PVI.loadKeymap();
