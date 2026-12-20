@@ -3390,7 +3390,7 @@
             if (PVI.isVideo() && (
                 e?.ctrlKey ||
                 !PVI.TRG?.IMGS_album && !cfg.hz.scrollVideoWithCtrl && isScroll ||
-                target?.closest?.(".vjs-progress-control, .vjs-volume-panel")
+                target?.closest?.(".vjs-progress-control, .vjs-volume-panel") && !e?.shiftKey && !e?.altKey
             )) {
                 return 2;
             }
