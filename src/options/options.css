@@ -390,14 +390,21 @@ label {
     contain: inline-size;
 }
 /* A single line stays 30 pixels tall, and a wrapped label gets ordinary line spacing, with its
-   lines balanced so no word is left alone on the last one.  A label that holds a textarea keeps
-   the shared line height, which positions the textarea. */
+   line break adjusted so no word is orphaned on a new line.  A label that holds a textarea keeps
+   the shared line height, which positions the textarea.
+
+   Note: the `text-wrap` property is intentionally applied twice with `balance` and `pretty` to
+   achieve the best results across browsers;  The `pretty` wrapping scheme is preferable, which
+   prevents word orphans on a new line.  Browsers which do not yet support `pretty` wrapping
+   (e.g., Firefox; bugzilla 1960910), will `balance` the wrapped lines instead, spliting the text
+   evenly across multiple lines, which is still preferable to layout breaks. */
 .prow > label:not(:has(textarea)) {
     flex-shrink: 1;
     line-height: 20px;
     padding-top: 5px;
     padding-bottom: 5px;
-    text-wrap: balance;
+    text-wrap: balance;  /* Fallback; keep before `pretty` */
+    text-wrap: pretty;   /* Preferred; keep after `balance` */
 }
 /* key names, which labels set in bold, stay in one piece instead of breaking at a slash or space */
 .prow > label b {
