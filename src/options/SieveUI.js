@@ -19,7 +19,7 @@ var sieve_sec,
                 SieveUI.updateFilterUrl(this.value);
             };
             this.search_f.onkeydown = function (e) {
-                if (e.altKey && e.key === "Enter") {
+                if ((e.altKey || e.ctrlKey) && e.key === "Enter") {
                     e.preventDefault();
                     return;
                 }
@@ -33,9 +33,8 @@ var sieve_sec,
                     e.preventDefault();
                     SieveUI.search();
                     var visibles = document.querySelectorAll("#sieve_container > div:not(.hidden)");
-                    if (visibles.length === 1) {
-                        visibles[0].classList.toggle("opened");
-                        if (!visibles[0].lastElementChild.textContent) SieveUI.genData(visibles[0]);
+                    if (visibles.length > 0) {
+                        visibles[0].querySelector(':scope > [data-action="rule"]')?.click();
                     }
                     return;
                 }
