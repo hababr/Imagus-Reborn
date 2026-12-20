@@ -103,43 +103,53 @@ var sieve_sec,
                 let t = e.target;
                 if (t.nodeName === "SPAN" && (e.key === "Escape" || e.key === "Enter")) {
                     e.preventDefault();
+                    const ruleNode = t.parentNode;
                     let rname = t.textContent.trim();
                     if (
                         e.key === "Escape" &&
                         rname === "" &&
+                        !ruleNode.rule &&
                         t.nextElementSibling.textContent &&
-                        [].every.call(t.parentNode.querySelectorAll('input[type="text"], textarea'), function (el) {
+                        [].every.call(ruleNode.querySelectorAll('input[type="text"], textarea'), function (el) {
                             return el.value.trim() === "";
                         })
                     ) {
-                        t.parentNode.parentNode.removeChild(t.parentNode);
+                        SieveUI.clearRuleDirty(ruleNode);
+                        ruleNode.parentNode.removeChild(ruleNode);
                         SieveUI.countRules();
-
                     } else {
-                        if (e.key === "Escape" && t.parentNode.rule) {
-                            rname = t.parentNode.rule;
+                        if (e.key === "Escape") {
+                            rname = ruleNode.rule || "";
                         }
 
                         if (rname) {
-                            rname = rname.replace(/[\s,\r\n]+/g, "_").substring(0, 50);
-                        if (t.parentNode.rule !== rname) {
-                            if (SieveUI.sieve[rname]) {
-                                color_trans(t, "red");
-                                return;
+                            rname = rname.replace(/\s+/g, " ").substring(0, 50);
+                            const currentName = ruleNode.dataset.newRule === "1" ? "" : (ruleNode.rule || "");
+                            if (currentName !== rname) {
+                                const dupeInDom = [...sieve_container.children].some(
+                                    el => el !== ruleNode && el.querySelector(':scope > [data-action="rule"]')?.textContent.trim() === rname
+                                );
+                                if (dupeInDom) {
+                                    color_trans(t, "red");
+                                    return;
+                                }
+                                if (ruleNode.rule && !ruleNode.dataset.origRule) {
+                                    ruleNode.dataset.origRule = ruleNode.rule;
+                                }
                             }
-                            if (t.parentNode.rule && SieveUI.sieve[t.parentNode.rule]) {
-                                SieveUI.sieve[rname] = SieveUI.sieve[t.parentNode.rule];
-                                delete SieveUI.sieve[t.parentNode.rule];
+                            t.textContent = ruleNode.rule = rname;
+                            t.contentEditable = false;
+                            t.className = "";
+                            SieveUI.syncRuleDirty(ruleNode);
+                            if (e.key === "Enter") {
+                                const firstField = ruleNode.querySelector('input[type="text"], .ace_text-input');
+                                if (firstField) firstField.focus();
                             }
-                            $("save_button").classList.add("alert");
-                        }
-                        t.textContent = t.parentNode.rule = rname;
-                        t.contentEditable = false;
-                        t.className = "";
-                        if (e.key === "Enter") {
-                            t = t.parentNode.querySelector('input[type="text"]');
-                            if (t) t.focus();
-                            }
+                        } else if (e.key === "Escape") {
+                            t.textContent = "";
+                            t.contentEditable = false;
+                            t.className = "";
+                            SieveUI.syncRuleDirty(ruleNode);
                         }
                     }
                 } else if (e.code === "KeyI" && (e.ctrlKey || e.metaKey) || e.key === "Insert" && !(e.ctrlKey || e.metaKey || e.shiftKey)) {
@@ -171,11 +181,25 @@ var sieve_sec,
                     if (editor && pre.dataset.isCode !== "true") SieveUI.fitEditor(pre, editor);
                 });
             });
+            sieve_container.addEventListener("input", function (e) {
+                if (e.target.matches('[data-action="rule"]')) {
+                    SieveUI.syncRuleDirty(e.target.parentNode);
+                }
+            });
             sieve_container.onmousedown = SieveUI.move;
             sieve_container.onclick = SieveUI.click;
             sieve_container.oncontextmenu = SieveUI.rightClick;
             sieve_sec.querySelector(".action_buttons").onclick = function (e) {
                 switch (e.target.dataset.action) {
+                    case "●":
+                        SieveUI.select("add");
+                        break;
+                    case "○":
+                        SieveUI.select("remove");
+                        break;
+                    case "◐":
+                        SieveUI.select("toggle");
+                        break;
                     case "new-rule":
                         SieveUI.add();
                         break;
@@ -230,6 +254,10 @@ var sieve_sec,
                             sieve_container.replaceChild(rule, visible_rules[name]);
                         } else sfrag.appendChild(rule);
                         SieveUI.sieve[name] = local_sieve[name];
+                        if (SieveUI.loaded) {
+                            rule.dataset.uid = String(++SieveUI.cntr);
+                            input_changes["sieve_rule_" + rule.dataset.uid] = true;
+                        }
                     }
                     if (sfrag.childNodes.length)
                         if (sieve_container.firstElementChild) sieve_container.insertBefore(sfrag, sieve_container.firstElementChild);
@@ -237,7 +265,9 @@ var sieve_sec,
                 }
                 if (SieveUI.loaded) {
                     SieveUI.countRules();
-                    SieveUI.sieve = SieveUI.prepareRules();
+                    const prepared = SieveUI.prepareRules();
+                    if (prepared) SieveUI.sieve = prepared;
+                    syncSaveAlert();
                 } else SieveUI.sieve = local_sieve;
                 if (ignored_rules && ignored_rules.length) console.log(app.name, "Ignored rules:", ignored_rules);
             } catch (ex) {
@@ -257,6 +287,34 @@ var sieve_sec,
                 const rule = rules[i].querySelector(":scope > [data-action='rule']");
                 const opt_name = rule.textContent.trim().replace(rgxWhitespace, " ");
                 rule.textContent = opt_name;
+                const params = rules[i].querySelectorAll("[data-name]");
+                let hasMatch = false;
+                if (!params.length) {
+                    const lookupName = rules[i].dataset.origRule || rules[i].rule;
+                    const existing = SieveUI.sieve[lookupName];
+                    hasMatch = Boolean(existing && (existing.link || existing.img));
+                } else {
+                    for (let k = 0; k < params.length; ++k) {
+                        const dname = params[k].dataset.name;
+                        if (dname === "link" || dname === "img") {
+                            const val = params[k].env?.editor?.getValue();
+                            if (typeof val === "string" && val.trim() !== "") {
+                                hasMatch = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (!ignore_dupes && !opt_name && !hasMatch) {
+                    rules[i].classList.remove("hidden");
+                    rules[i].classList.add("opened");
+                    if (!rules[i].lastElementChild.textContent) SieveUI.genData(rules[i]);
+                    rules[i].scrollIntoView({ block: "center" });
+                    alert(_("SIV_ERR_EMPTYRULE"));
+                    rule.contentEditable = true;
+                    rule.focus();
+                    return null;
+                }
                 if (!opt_name && (!rule.nextElementSibling.textContent || [].some.call(rules[i].querySelectorAll('input[type="text"], textarea, pre'), some_func))) {
                     alert(_("SIV_ERR_EMPTYNAME"));
                     rule.contentEditable = true;
@@ -286,12 +344,23 @@ var sieve_sec,
 
                 const params = rules[i].querySelectorAll("[data-name]");
                 if (!params.length) {
-                    if (SieveUI.sieve[rules[i].rule]) {
-                        rule = SieveUI.sieve[rules[i].rule];
+                    const lookupName = rules[i].dataset.origRule || rules[i].rule;
+                    const existing = SieveUI.sieve[lookupName];
+                    const missing = [];
+                    if (!existing || !(existing.link || existing.img)) missing.push("Link or Img");
+                    if (existing && (!missing.length || ignore_dupes)) {
+                        rule = existing;
                         if (rules[i].classList.contains("disabled")) rule.off = 1;
                         else delete rule.off;
                         output[opt_name] = rule;
                         if (rules[i].rule === opt_name) rules[i].rule = opt_name;
+                    } else if (!ignore_dupes) {
+                        rules[i].classList.remove("hidden");
+                        rules[i].classList.add("opened");
+                        if (!rules[i].lastElementChild.textContent) SieveUI.genData(rules[i]);
+                        rules[i].scrollIntoView({ block: "center" });
+                        alert(_("SIV_ERR_MISSINGFIELDS"));
+                        return null;
                     }
                     continue;
                 }
@@ -311,9 +380,24 @@ var sieve_sec,
                         case "res":
                         case "img":
                         case "to": {
+                            params[j].style.outline = "";
                             let value = params[j].env?.editor?.getValue();
                             if (typeof value === "string" && value !== "") {
-                                rule[name] = value.replace(/\r\n?/g, "\n");
+                                const normalized = value.replace(/\r\n?/g, "\n");
+                                if (!ignore_dupes && !normalized.startsWith(":") && name !== "to") {
+                                    try {
+                                        new RegExp(normalized);
+                                    } catch (err) {
+                                        rules[i].classList.remove("hidden");
+                                        rules[i].classList.add("opened");
+                                        params[j].style.outline = "2px solid #e53935";
+                                        params[j].scrollIntoView({ block: "center" });
+                                        alert(`Invalid "${name}" in rule "${opt_name}":\n${err.message}`);
+                                        params[j].env?.editor?.focus();
+                                        return null;
+                                    }
+                                }
+                                rule[name] = normalized;
                             }
                             break;
                         }
@@ -331,6 +415,18 @@ var sieve_sec,
                                 if (opt_name) rule[name] = opt_name;
                             }
                             break;
+                    }
+                }
+                const savedName = rules[i].querySelector(":scope > [data-action='rule']").textContent;
+                if (!ignore_dupes) {
+                    const missing = [];
+                    if (!(rule.link || rule.img)) missing.push("Link or Img");
+                    if (missing.length) {
+                        rules[i].classList.remove("hidden");
+                        rules[i].classList.add("opened");
+                        rules[i].scrollIntoView({ block: "center" });
+                        alert(_("SIV_ERR_MISSINGFIELDS"));
+                        return null;
                     }
                 }
             }
@@ -492,11 +588,11 @@ var sieve_sec,
                     const textArea = el.querySelector(":scope > textarea");
                     textArea.defValue = value || "";
                     textArea.dataset.id = el.dataset.name + c;
-                    editor.on('blur', onValueChange);
                     editor.on("change", function () {
                         const rule = el.closest(".opened.fullscreen");
                         if (rule) SieveUI.fitFullscreenEditors(rule);
                         else if (small && !isCode) SieveUI.fitEditor(el, editor);
+                        SieveUI.syncRuleDirty(el.closest("#sieve_container > div"));
                     });
                     if (small && !isCode) SieveUI.fitEditor(el, editor);
                     SieveUI.setupResizeHandle(el, editor);
@@ -523,14 +619,79 @@ var sieve_sec,
             if (open) this.genData(container, data);
             return container;
         },
+        clearRuleDirty: function (ruleNode) {
+            if (!ruleNode?.dataset?.uid) return;
+            delete input_changes["sieve_rule_" + ruleNode.dataset.uid];
+            syncSaveAlert();
+        },
+        syncRuleDirty: function (ruleNode) {
+            if (!ruleNode) return;
+            if (!ruleNode.dataset.uid) ruleNode.dataset.uid = String(++this.cntr);
+            const key = "sieve_rule_" + ruleNode.dataset.uid;
+            const nameEl = ruleNode.querySelector(':scope > [data-action="rule"]');
+            const name = (nameEl?.textContent || "").trim();
+            const isNew = ruleNode.dataset.newRule === "1";
+            const savedName = isNew ? "" : (ruleNode.dataset.origRule || ruleNode.rule || "");
+            let cfgSieve = cfg?.sieve;
+            if (typeof cfgSieve === "string") {
+                try { cfgSieve = JSON.parse(cfgSieve); } catch (_) { cfgSieve = null; }
+            }
+            const savedRule = savedName ? (cfgSieve?.[savedName] || this.sieve?.[savedName] || null) : null;
+
+            let fieldsDirty = false;
+            const params = ruleNode.querySelectorAll("[data-name]");
+            if (params.length) {
+                const flagMasks = { ci: 1, dc: 2, loop: 4 };
+                for (const el of params) {
+                    const dname = el.dataset.name;
+                    if (el.type === "checkbox") {
+                        let expected = false;
+                        if (savedRule) {
+                            if (dname === "useimg") {
+                                expected = !!savedRule.useimg;
+                            } else if (dname.includes("_")) {
+                                const [prefix, flag] = dname.split("_");
+                                const bit = flagMasks[flag] || 0;
+                                expected = !!(savedRule[flag] && (savedRule[flag] & bit) && (prefix === "link" ? savedRule.link : savedRule.img));
+                            }
+                        }
+                        if (!!el.checked !== expected) {
+                            fieldsDirty = true;
+                            break;
+                        }
+                    } else {
+                        const rawVal = el.env?.editor ? el.env.editor.getValue() : (el.value || "");
+                        const savedVal = savedRule?.[dname] || "";
+                        if (rawVal.replace(/\r\n?/g, "\n").trim() !== String(savedVal).replace(/\r\n?/g, "\n").trim()) {
+                            fieldsDirty = true;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            const disabledChanged = isNew
+                ? ruleNode.classList.contains("disabled")
+                : (!!savedRule && ruleNode.classList.contains("disabled") !== !!savedRule.off);
+
+            const isDirty = isNew
+                ? Boolean(name || fieldsDirty || disabledChanged)
+                : (name !== savedName || fieldsDirty || disabledChanged);
+
+            if (isDirty) input_changes[key] = true;
+            else delete input_changes[key];
+            syncSaveAlert();
+        },
         add: function () {
-            sieve_container.insertBefore(this.genEntry(), sieve_container.firstElementChild);
+            const entry = this.genEntry();
+            entry.dataset.newRule = "1";
+            entry.dataset.uid = String(++this.cntr);
+            sieve_container.insertBefore(entry, sieve_container.firstElementChild);
             var rd = sieve_container.firstElementChild,
             rd_fc = rd.querySelector(':scope > [data-action="rule"]');
             rd_fc.click();
             rd.querySelector('[data-action="rename"]').click();
             this.countRules();
-            $("save_button").classList.add("alert");
         },
         select: function (type, i, until) {
             var cl;
@@ -600,6 +761,7 @@ var sieve_sec,
             document.documentElement.classList.toggle("sieve-fullscreen", isExpanded);
 
             const button = ruleNode.querySelector('[data-action="fullscreen"]');
+            if (button) button.textContent = isExpanded ? "×" : "⛶";
 
             let saveButton = ruleNode.querySelector('[data-action="save-rule"]');
             if (isExpanded) {
@@ -744,7 +906,8 @@ var sieve_sec,
                         dcfr.appendChild(list[i]);
                     }
                     sieve_container.insertBefore(dcfr, target.nextElementSibling);
-                    $("save_button").classList.add("alert");
+                    input_changes["sieve_order"] = true;
+                    syncSaveAlert();
                 }
                 sieve_container.classList.remove("moving");
                 placeholder.remove();
@@ -795,8 +958,8 @@ var sieve_sec,
             for (let i = 0; i < list.length; ++i) {
                 list[i].classList.toggle("disabled");
                 list[i].classList.remove("selected");
+                SieveUI.syncRuleDirty(list[i]);
             }
-            $("save_button").classList.add("alert");
         },
         remove: function (rules) {
             var list = rules || sieve_container.querySelectorAll("div.selected");
@@ -810,16 +973,22 @@ var sieve_sec,
             let names = [...list].map(d => d.querySelector('[data-action="rule"]').textContent).join(", ") || _("ALLRULES");
             if (!confirm(_("DELITEMS") + "\n\n" + names)) return;
 
+            let removedSavedRule = false;
             if (list?.length) {
                 for (let i = 0; i < list.length; ++i) {
+                    if (list[i].dataset.newRule !== "1" && list[i].rule) removedSavedRule = true;
+                    SieveUI.clearRuleDirty(list[i]);
                     sieve_container.removeChild(list[i]);
-                    delete SieveUI.sieve[list[i].rule];
                 }
             } else {
+                removedSavedRule = Object.keys(SieveUI.sieve).length > 0;
+                for (const key of Object.keys(input_changes)) {
+                    if (key.startsWith("sieve_rule_")) delete input_changes[key];
+                }
                 sieve_container.textContent = "";
-                SieveUI.sieve = {};
             }
-            $("save_button").classList.add("alert");
+            if (removedSavedRule) input_changes["sieve_remove"] = true;
+            syncSaveAlert();
             this.countRules();
         },
         rightClick: function (e) {
@@ -923,7 +1092,7 @@ var sieve_sec,
                 while (i--) {
                     let name = list[i].querySelector(":scope > [data-action='rule']")?.textContent;
                     if (name) {
-                        const rule = cfg.sieve[name] || {};
+                        const rule = SieveUI.sieve[list[i].dataset.origRule || list[i].rule || name] || cfg.sieve[name] || {};
                         let matched =
                             isTwoSpaceAdded ?
                                 what.test([name, rule.to, rule.url, rule.img, rule.link, rule.res, rule.note]

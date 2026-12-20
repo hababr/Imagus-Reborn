@@ -166,7 +166,7 @@ var ShortcutEditor = (() => {
         const hasUnsavedChanges = !Keybindings.overridesEqual(getOverrides(), savedOverrides);
         if (hasUnsavedChanges) input_changes.keybindings = true;
         else delete input_changes.keybindings;
-        $("save_button").classList.toggle("alert", !!Object.keys(input_changes).length);
+        syncSaveAlert();
     }
 
     function updateBindings(actionId, bindings) {
