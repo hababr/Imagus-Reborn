@@ -375,6 +375,9 @@ label {
 .prow label {
     flex-grow: 1;
 }
+/* The page is as wide as its widest visible section, so size containment has each row take its
+   section's width instead of setting it.  A label too long for its row, as some translations are,
+   wraps instead of widening the page. */
 .prow {
     display: flex;
     justify-content: space-between;
@@ -384,6 +387,21 @@ label {
     gap: 4px;
     min-height: 30px;
     flex-shrink: 0;
+    contain: inline-size;
+}
+/* A single line stays 30 pixels tall, and a wrapped label gets ordinary line spacing, with its
+   lines balanced so no word is left alone on the last one.  A label that holds a textarea keeps
+   the shared line height, which positions the textarea. */
+.prow > label:not(:has(textarea)) {
+    flex-shrink: 1;
+    line-height: 20px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    text-wrap: balance;
+}
+/* key names, which labels set in bold, stay in one piece instead of breaking at a slash or space */
+.prow > label b {
+    white-space: nowrap;
 }
 h4 ~ .prow {
     margin-left: 10px;
