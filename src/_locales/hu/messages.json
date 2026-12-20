@@ -57,13 +57,13 @@
     "message": "Inaktív"
   },
   "HZ_ENDIS_WHEN": {
-    "message": "a következő billentyű lenyomásakor:"
+    "message": "a következő lenyomásakor:"
   },
   "HZ_ENDIS_NONE": {
     "message": "egyik sem"
   },
   "HZ_ENDIS_TIP": {
-    "message": "<b>Inaktív</b> és a billentyű <b>egyik sem</b> - mindig aktív.\n<b>Inaktív</b> és (<b>egyik módosító billentyű/egérgomb</b>) - inaktív, ha a kiválasztott billentyű/egérgomb is le van nyomva, különben aktív.\n<b>Aktív</b> és a billentyű <b>egyik sem</b> - mindig inaktív.\n<b>Aktív</b> és (<b>egy módosító billentyű/egérgomb</b>) - aktív, ha billentyű/egérgomb is le van nyomva, különben inaktív."
+    "message": "<b>Inaktív</b>, ha a lenyomott gomb <b>egyik sem</b> - mindig aktív.\n<b>Inaktív</b>, ha (<b>billentyű/egérgomb</b>) van lenyomva - csak a kiválasztott billentyű/egérgomb lenyomva tartása esetén inaktív, máskor aktív.\n<b>Aktív</b>, ha a lenyomott gomb <b>egyik sem</b> - mindig inaktív.\n<b>Aktív</b>, ha (<b>módosító billentyű/egérgomb</b>) van lenyomva - csak a módosító billentyű/egérgomb lenyomva tartása esetén aktív, máskor inaktív.\n<b>Aktív az oldal újratöltéséig</b> - az <b>Aktív</b> beállítással működik, és az oldal újratöltéséig <b>Inaktív</b> állapotra vált, ha (<b>billentyű/egérgomb</b>) van lenyomva."
   },
   "HZ_DELAY": {
     "message": "Megjelenítés késleltetése (ms)"
@@ -669,7 +669,7 @@
     "message": "Teljes képernyő"
   },
   "HZ_CURSORHINTS": {
-    "message": "Egérgörgő-művelet-tippek megjelenítése"
+    "message": "Egérgörgő-műveleti ikonok megjelenítése a kurzor mellett"
   },
   "HZ_DISPLAYMESSAGES": {
     "message": "Információs üzenetek megjelenítése"
@@ -1114,5 +1114,62 @@
   },
   "SC_EDITOR_ISSUES_SHARED": {
     "message": "Megosztottak ($1)"
+  },
+  "HZ_ENABLED_PAGE_RELOAD": {
+    "message": "Aktív az oldal újratöltéséig"
+  },
+  "SIV_FULL_RULE": {
+    "message": "Szabály teljes nézetre nyitása/összecsukása"
+  },
+  "SIV_TEST_REGEX": {
+    "message": "Reguláris kifejezés tesztelése"
+  },
+  "SIV_REGEX": {
+    "message": "Reguláris kifejezés"
+  },
+  "SIV_TEST_STRING": {
+    "message": "Tesztkarakterláncok (soronként egy)"
+  },
+  "SIV_TEST": {
+    "message": "Teszt"
+  },
+  "SIV_CLOSE": {
+    "message": "Bezárás"
+  },
+  "SIV_APPLY": {
+    "message": "Alkalmaz"
+  },
+  "SIV_CANCEL": {
+    "message": "Mégse"
+  },
+  "SIV_INVALID_REGEX": {
+    "message": "Érvénytelen reguláris kifejezés"
+  },
+  "SIV_MATCH": {
+    "message": "Egyezés"
+  },
+  "SIV_NO_MATCH": {
+    "message": "Nincs egyezés"
+  },
+  "SIV_MATCHED_TEXT": {
+    "message": "Egyező szöveg"
+  },
+  "SIV_MATCHED_EMPTY": {
+    "message": "Egyező üres karakterlánc"
+  },
+  "SIV_GROUP": {
+    "message": "Csoport"
+  },
+  "SIV_UNDEFINED": {
+    "message": "nem definiált"
+  },
+  "EDIT_SITE_RULE": {
+    "message": "Webhelyszabály szerkesztése..."
+  },
+  "HZ_CURSORHINTSONHOVERED": {
+    "message": "Kurzorjelzések megjelenítése a kurzor megváltoztatása helyett"
+  },
+  "SC_ACTION_EDIT_SITE_RULE": {
+    "message": "Aktuális webhely szabályának szerkesztése"
   }
 }

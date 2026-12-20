@@ -57,13 +57,13 @@
     "message": "Uit"
   },
   "HZ_ENDIS_WHEN": {
-    "message": "vasthoudende"
+    "message": "wanneer ingedrukt"
   },
   "HZ_ENDIS_NONE": {
     "message": "niets"
   },
   "HZ_ENDIS_TIP": {
-    "message": "<b>Uit</b> vasthoudende <b>niets</b> - altijd aan.\n<b>Uit</b> vasthoudende (<b>toets/knop</b>) - alleen aan wanneer geselecteerde knop/toets wordt vastgehouden, anders uit.\n<b>Aan</b> vasthoudende <b>niets</b> - altijd uit.\n<b>Aan</b> vasthoudende (<b>toets/knop</b>) - alleen aan wanneer de wijzigings-knop/-toets wordt vastgehouden, anders uit."
+    "message": "<b>Uit</b> wanneer <b>niets</b> is ingedrukt - altijd aan.\n<b>Uit</b> wanneer (<b>toets/knop</b>) is ingedrukt - alleen uit zolang de geselecteerde toets/knop wordt ingedrukt, anders aan.\n<b>Aan</b> wanneer <b>niets</b> is ingedrukt - altijd uit.\n<b>Aan</b> wanneer (<b>toets/knop</b>) is ingedrukt - alleen aan zolang de modificatortoets/-knop wordt ingedrukt, anders uit.\n<b>Aan tot het opnieuw laden van de pagina</b> - werkt als <b>Aan</b> en schakelt tot het opnieuw laden van de pagina over naar <b>Uit</b> wanneer (<b>toets/knop</b>) is ingedrukt."
   },
   "HZ_DELAY": {
     "message": "Weergave vertraging (ms)"
@@ -669,7 +669,7 @@
     "message": "Volledig scherm"
   },
   "HZ_CURSORHINTS": {
-    "message": "Muiswielactiehints weergeven"
+    "message": "Pictogrammen voor muiswielacties naast de cursor weergeven"
   },
   "HZ_DISPLAYMESSAGES": {
     "message": "Informatieberichten weergeven"
@@ -1114,5 +1114,62 @@
   },
   "SC_EDITOR_ISSUES_SHARED": {
     "message": "Gedeeld ($1)"
+  },
+  "HZ_ENABLED_PAGE_RELOAD": {
+    "message": "Aan tot het opnieuw laden van de pagina"
+  },
+  "SIV_FULL_RULE": {
+    "message": "Regel uitbreiden/inklappen naar volledig venster"
+  },
+  "SIV_TEST_REGEX": {
+    "message": "Reguliere expressie testen"
+  },
+  "SIV_REGEX": {
+    "message": "Reguliere expressie"
+  },
+  "SIV_TEST_STRING": {
+    "message": "Testteksten (één per regel)"
+  },
+  "SIV_TEST": {
+    "message": "Testen"
+  },
+  "SIV_CLOSE": {
+    "message": "Sluiten"
+  },
+  "SIV_APPLY": {
+    "message": "Toepassen"
+  },
+  "SIV_CANCEL": {
+    "message": "Annuleren"
+  },
+  "SIV_INVALID_REGEX": {
+    "message": "Ongeldige reguliere expressie"
+  },
+  "SIV_MATCH": {
+    "message": "Overeenkomst"
+  },
+  "SIV_NO_MATCH": {
+    "message": "Geen overeenkomst"
+  },
+  "SIV_MATCHED_TEXT": {
+    "message": "Overeenkomende tekst"
+  },
+  "SIV_MATCHED_EMPTY": {
+    "message": "Overeenkomende lege tekenreeks"
+  },
+  "SIV_GROUP": {
+    "message": "Groep"
+  },
+  "SIV_UNDEFINED": {
+    "message": "ongedefinieerd"
+  },
+  "EDIT_SITE_RULE": {
+    "message": "Site-regel bewerken..."
+  },
+  "HZ_CURSORHINTSONHOVERED": {
+    "message": "Cursortips tonen in plaats van de cursor te wijzigen"
+  },
+  "SC_ACTION_EDIT_SITE_RULE": {
+    "message": "Huidige website-regel bewerken"
   }
 }

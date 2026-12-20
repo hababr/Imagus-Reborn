@@ -278,6 +278,48 @@
   "SIV_FULL_RULE": {
     "message": "Expand/collapse rule to full viewport"
   },
+  "SIV_TEST_REGEX": {
+    "message": "Test regular expression"
+  },
+  "SIV_REGEX": {
+    "message": "Regular expression"
+  },
+  "SIV_TEST_STRING": {
+    "message": "Test strings (one per line)"
+  },
+  "SIV_TEST": {
+    "message": "Test"
+  },
+  "SIV_CLOSE": {
+    "message": "Close"
+  },
+  "SIV_APPLY": {
+    "message": "Apply"
+  },
+  "SIV_CANCEL": {
+    "message": "Cancel"
+  },
+  "SIV_INVALID_REGEX": {
+    "message": "Invalid regular expression"
+  },
+  "SIV_MATCH": {
+    "message": "Match"
+  },
+  "SIV_NO_MATCH": {
+    "message": "No match"
+  },
+  "SIV_MATCHED_TEXT": {
+    "message": "Matched text"
+  },
+  "SIV_MATCHED_EMPTY": {
+    "message": "Matched empty string"
+  },
+  "SIV_GROUP": {
+    "message": "Group"
+  },
+  "SIV_UNDEFINED": {
+    "message": "undefined"
+  },
   "SIV_CI": {
     "message": "Case-insensitive"
   },

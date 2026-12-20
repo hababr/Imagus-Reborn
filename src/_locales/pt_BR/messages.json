@@ -60,7 +60,7 @@
     "message": "nada"
   },
   "HZ_ENDIS_TIP": {
-    "message": "<b>Desativado</b> quando pressionado <b>nada</b> - sempre ativado.\n<b>Desativado</b> quando pressionado (<b>tecla/botão</b>) - desabilitado somente quando a tecla/botão selecionada é pressionada, e caso contrário é ativada.\n<b>Ativado</b> quando pressionado <b>nada</b> - desativado sempre.\n<b>Ativado</b> quando pressionado (<b>tecla/botão</b>) - ativado somente quando a tecla/botão é pressionado, caso contrário desativado."
+    "message": "<b>Desativado</b> quando pressionado <b>nada</b> - sempre ativado.\n<b>Desativado</b> quando pressionado (<b>tecla/botão</b>) - desativado somente enquanto a tecla/botão selecionada estiver pressionada; caso contrário, ativado.\n<b>Ativado</b> quando pressionado <b>nada</b> - sempre desativado.\n<b>Ativado</b> quando pressionado (<b>tecla/botão</b>) - ativado somente enquanto a tecla/botão modificadora estiver pressionada; caso contrário, desativado.\n<b>Ativado até recarregar a página</b> - funciona como <b>Ativado</b> e muda para <b>Desativado</b> quando pressionado (<b>tecla/botão</b>) até que a página seja recarregada."
   },
   "HZ_DELAY": {
     "message": "Atraso de exibição"
@@ -669,7 +669,7 @@
     "message": "Tela cheia"
   },
   "HZ_CURSORHINTS": {
-    "message": "Mostrar dicas de ação da roda do mouse"
+    "message": "Mostrar ícones de ações da roda do mouse perto do cursor"
   },
   "HZ_DISPLAYMESSAGES": {
     "message": "Exibir mensagens informativas"
@@ -1114,5 +1114,62 @@
   },
   "SC_EDITOR_ISSUES_SHARED": {
     "message": "Compartilhados ($1)"
+  },
+  "HZ_ENABLED_PAGE_RELOAD": {
+    "message": "Ativado até recarregar a página"
+  },
+  "SIV_FULL_RULE": {
+    "message": "Expandir/recolher regra para a janela inteira"
+  },
+  "SIV_TEST_REGEX": {
+    "message": "Testar expressão regular"
+  },
+  "SIV_REGEX": {
+    "message": "Expressão regular"
+  },
+  "SIV_TEST_STRING": {
+    "message": "Strings de teste (uma por linha)"
+  },
+  "SIV_TEST": {
+    "message": "Testar"
+  },
+  "SIV_CLOSE": {
+    "message": "Fechar"
+  },
+  "SIV_APPLY": {
+    "message": "Aplicar"
+  },
+  "SIV_CANCEL": {
+    "message": "Cancelar"
+  },
+  "SIV_INVALID_REGEX": {
+    "message": "Expressão regular inválida"
+  },
+  "SIV_MATCH": {
+    "message": "Correspondência"
+  },
+  "SIV_NO_MATCH": {
+    "message": "Nenhuma correspondência"
+  },
+  "SIV_MATCHED_TEXT": {
+    "message": "Texto correspondente"
+  },
+  "SIV_MATCHED_EMPTY": {
+    "message": "String vazia correspondente"
+  },
+  "SIV_GROUP": {
+    "message": "Grupo"
+  },
+  "SIV_UNDEFINED": {
+    "message": "indefinido"
+  },
+  "EDIT_SITE_RULE": {
+    "message": "Editar regra do site..."
+  },
+  "HZ_CURSORHINTSONHOVERED": {
+    "message": "Mostrar dicas do cursor em vez de alterar o cursor"
+  },
+  "SC_ACTION_EDIT_SITE_RULE": {
+    "message": "Editar regra do site atual"
   }
 }

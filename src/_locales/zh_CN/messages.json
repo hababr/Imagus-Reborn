@@ -54,13 +54,13 @@
     "message": "禁用"
   },
   "HZ_ENDIS_WHEN": {
-    "message": "此项功能的方式：按住"
+    "message": "按下时"
   },
   "HZ_ENDIS_NONE": {
     "message": "无"
   },
   "HZ_ENDIS_TIP": {
-    "message": "前一个选<b>禁用</b>，后一个选<b>无</b> - 始终启用该功能。\n前一个选<b>禁用</b>，后一个选 (<b>按键/按钮</b>) - 仅按下特定按键或按钮时禁用，否则为启用。\n前一个选<b>启用</b>，后一个选<b>无</b> - 始终禁用该功能。\n前一个选<b>启用</b>，后一个选(<b>按键/按钮</b>) - 仅在按下按键或按钮时启用，否则为禁用。"
+    "message": "选择<b>禁用</b>且按下<b>无</b> - 始终启用。\n选择<b>禁用</b>且按下（<b>按键/按钮</b>） - 仅按住所选按键或按钮时禁用，否则启用。\n选择<b>启用</b>且按下<b>无</b> - 始终禁用。\n选择<b>启用</b>且按下（<b>按键/按钮</b>） - 仅按住修饰按键或按钮时启用，否则禁用。\n<b>启用至页面重新加载</b> - 与<b>启用</b>的作用相同，并在页面重新加载前切换为按下（<b>按键/按钮</b>）时<b>禁用</b>。"
   },
   "HZ_DELAY": {
     "message": "鼠标悬停时长（毫秒）"
@@ -669,7 +669,7 @@
     "message": "全屏"
   },
   "HZ_CURSORHINTS": {
-    "message": "显示鼠标滚轮操作提示"
+    "message": "在光标附近显示鼠标滚轮操作图标"
   },
   "HZ_DISPLAYMESSAGES": {
     "message": "显示信息消息"
@@ -1114,5 +1114,62 @@
   },
   "SC_EDITOR_ISSUES_SHARED": {
     "message": "共用 ($1)"
+  },
+  "HZ_ENABLED_PAGE_RELOAD": {
+    "message": "启用至页面重新加载"
+  },
+  "SIV_FULL_RULE": {
+    "message": "展开/折叠规则以适应完整视图"
+  },
+  "SIV_TEST_REGEX": {
+    "message": "测试正则表达式"
+  },
+  "SIV_REGEX": {
+    "message": "正则表达式"
+  },
+  "SIV_TEST_STRING": {
+    "message": "测试字符串（每行一个）"
+  },
+  "SIV_TEST": {
+    "message": "测试"
+  },
+  "SIV_CLOSE": {
+    "message": "关闭"
+  },
+  "SIV_APPLY": {
+    "message": "应用"
+  },
+  "SIV_CANCEL": {
+    "message": "取消"
+  },
+  "SIV_INVALID_REGEX": {
+    "message": "无效的正则表达式"
+  },
+  "SIV_MATCH": {
+    "message": "匹配"
+  },
+  "SIV_NO_MATCH": {
+    "message": "无匹配"
+  },
+  "SIV_MATCHED_TEXT": {
+    "message": "匹配文本"
+  },
+  "SIV_MATCHED_EMPTY": {
+    "message": "匹配空字符串"
+  },
+  "SIV_GROUP": {
+    "message": "分组"
+  },
+  "SIV_UNDEFINED": {
+    "message": "未定义"
+  },
+  "EDIT_SITE_RULE": {
+    "message": "编辑网站规则..."
+  },
+  "HZ_CURSORHINTSONHOVERED": {
+    "message": "显示光标提示而非更改光标"
+  },
+  "SC_ACTION_EDIT_SITE_RULE": {
+    "message": "编辑当前网站规则"
   }
 }

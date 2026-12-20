@@ -57,13 +57,13 @@
     "message": "deaktiviert"
   },
   "HZ_ENDIS_WHEN": {
-    "message": "beim Halten von"
+    "message": "beim Drücken von"
   },
   "HZ_ENDIS_NONE": {
     "message": "nichts"
   },
   "HZ_ENDIS_TIP": {
-    "message": "<b>Deaktiviert</b> beim Halten von <b>nichts</b> - immer aktiviert.\n<b>Deaktiviert</b> beim Halten von (<b>Taste/Schalter</b>) - nur deaktiviert beim Halten von ausgewählter Taste/Schalter, sonst aktiviert.\n<b>Aktiviert</b> beim Halten von <b>nichts</b> - immer deaktiviert.\n<b>Aktiviert</b> beim Halten von (<b>Taste/Schalter</b>) - nur aktiviert beim Halten der Zusatztaste/-schalter, sonst deaktiviert."
+    "message": "<b>Deaktiviert</b> beim Drücken von <b>nichts</b> - immer aktiviert.\n<b>Deaktiviert</b> beim Drücken von (<b>Taste/Schalter</b>) - nur deaktiviert, solange die ausgewählte Taste/der ausgewählte Schalter gedrückt wird, sonst aktiviert.\n<b>Aktiviert</b> beim Drücken von <b>nichts</b> - immer deaktiviert.\n<b>Aktiviert</b> beim Drücken von (<b>Taste/Schalter</b>) - nur aktiviert, solange die Modifikatortaste/-schalter gedrückt wird, sonst deaktiviert.\n<b>Bis zum Neuladen der Seite aktiviert</b> - funktioniert wie <b>Aktiviert</b> und wechselt bis zum Neuladen der Seite zu <b>Deaktiviert</b> beim Drücken von (<b>Taste/Schalter</b>)."
   },
   "HZ_DELAY": {
     "message": "Anzeigeverzögerung (ms)"
@@ -669,7 +669,7 @@
     "message": "Vollbild"
   },
   "HZ_CURSORHINTS": {
-    "message": "Mausrad-Aktionshinweise anzeigen"
+    "message": "Mausrad-Aktionssymbole in Cursor-Nähe anzeigen"
   },
   "HZ_DISPLAYMESSAGES": {
     "message": "Informationsmeldungen anzeigen"
@@ -1114,5 +1114,62 @@
   },
   "SC_EDITOR_ISSUES_SHARED": {
     "message": "Geteilt ($1)"
+  },
+  "HZ_ENABLED_PAGE_RELOAD": {
+    "message": "Bis zum Neuladen der Seite aktiviert"
+  },
+  "SIV_FULL_RULE": {
+    "message": "Regel auf vollständige Ansicht vergrößern/verkleinern"
+  },
+  "SIV_TEST_REGEX": {
+    "message": "Regulären Ausdruck testen"
+  },
+  "SIV_REGEX": {
+    "message": "Regulärer Ausdruck"
+  },
+  "SIV_TEST_STRING": {
+    "message": "Testzeichenfolgen (eine pro Zeile)"
+  },
+  "SIV_TEST": {
+    "message": "Testen"
+  },
+  "SIV_CLOSE": {
+    "message": "Schließen"
+  },
+  "SIV_APPLY": {
+    "message": "Anwenden"
+  },
+  "SIV_CANCEL": {
+    "message": "Abbrechen"
+  },
+  "SIV_INVALID_REGEX": {
+    "message": "Ungültiger regulärer Ausdruck"
+  },
+  "SIV_MATCH": {
+    "message": "Treffer"
+  },
+  "SIV_NO_MATCH": {
+    "message": "Keine Treffer"
+  },
+  "SIV_MATCHED_TEXT": {
+    "message": "Übereinstimmender Text"
+  },
+  "SIV_MATCHED_EMPTY": {
+    "message": "Übereinstimmender leerer String"
+  },
+  "SIV_GROUP": {
+    "message": "Gruppe"
+  },
+  "SIV_UNDEFINED": {
+    "message": "undefiniert"
+  },
+  "EDIT_SITE_RULE": {
+    "message": "Website-Regel bearbeiten..."
+  },
+  "HZ_CURSORHINTSONHOVERED": {
+    "message": "Cursortipps anzeigen, statt den Cursor zu ändern"
+  },
+  "SC_ACTION_EDIT_SITE_RULE": {
+    "message": "Aktuelle Website-Regel bearbeiten"
   }
 }
