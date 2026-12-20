@@ -3750,10 +3750,10 @@
                 // another element is a move like any other.
                 const isFromPopup = e.relatedTarget === PVI.ROOT || (e.relatedTarget || e).IMGS_;
                 if (e.target && (e.target.IMGS_ || (isFromPopup && e.target === PVI.TRG))) return;
-                // With the activation key released, a hover can only hide a shown pop-up, so a change
-                // under a still pointer (the pop-up resizing off it, say, or the page replacing the
-                // element there) leaves the pop-up alone.  Without a pop-up, the same change (the page
-                // scrolling, say) moves the hover mark to the element now under the pointer.
+                // A change under a still pointer (the page replacing the element there or sliding another one
+                // under it, or the pop-up resizing off it) leaves a pop-up alone, so it stays on what the user
+                // pointed at until the pointer moves.  Without a pop-up, the same change (e.g., the page
+                // scrolling) moves the hover mark to the element now under the pointer.
                 if (PVI.state > 2 && e.type === "mouseover" && e.clientX === PVI.x && e.clientY === PVI.y) return;
                 if (PVI.CAP) {
                     PVI.CAP.style.display = "none";
