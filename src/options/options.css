@@ -1238,12 +1238,17 @@ section.warning {
 #sieve_container.moving .move-target {
   display: block;
 }
-/* Shortcut editor (shortcuts.js) */
+/* Shortcut editor (shortcuts.js).  The page is as wide as its widest visible section, so size
+   containment has the editor take its section's width instead of setting it.  Otherwise, text that
+   runs long in some languages (the toolbar's, or the reset section's) would widen the page whenever
+   a search shows the Shortcuts section, and shift everything on it. */
 .shortcut-editor {
     margin: 4px 16px 20px 16px;
+    contain: inline-size;
 }
 .shortcut-toolbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     margin-bottom: 8px;
@@ -1406,7 +1411,7 @@ section.warning {
 }
 .shortcut-row {
     display: grid;
-    grid-template-columns: 1.2em 300px 300px;
+    grid-template-columns: 1.2em 300px minmax(0, 1fr);
     align-items: start;
     gap: 2px 10px;
     padding: 4px 4px;
