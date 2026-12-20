@@ -1124,8 +1124,8 @@
                 i;
             if (!Array.isArray(s) || !(i = s.length) || typeof (s[0].link || s[0].img) !== "string") return;
             while (i--) {
-                if (s[i].link) s[i].link = RegExp(s[i].link, s[i].ci && s[i].ci & 1 ? "i" : "");
-                if (s[i].img) s[i].img = RegExp(s[i].img, s[i].ci && s[i].ci & 2 ? "i" : "");
+                if (s[i].link) s[i].link = RegExp(s[i].link, "i");
+                if (s[i].img) s[i].img = RegExp(s[i].img, "i");
             }
         },
 

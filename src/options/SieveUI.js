@@ -315,11 +315,11 @@ var sieve_sec,
                             let value = params[j].env?.editor?.getValue();
                             if (typeof value === "string" && value !== "") {
                                 rule[name] = value.replace(/\r\n?/g, "\n");
+                                if (name === "link") rule.ci = (rule.ci || 0) | 1;
+                                else if (name === "img") rule.ci = (rule.ci || 0) | 2;
                             }
                             break;
                         }
-                        case "link_ci":
-                        case "img_ci":
                         case "link_dc":
                         case "img_dc":
                         case "link_loop":
@@ -376,9 +376,6 @@ var sieve_sec,
                     attrs: { class: "rule_line" },
                     nodes: [
                         { tag: "label", nodes: ["Link:"] },
-                        { tag: "pre", attrs: { "data-name": "link", placeholder: "link", class: "tar_small" } },
-                        { tag: "input", attrs: { type: "checkbox", id: "link_ci", "data-name": "link_ci" } },
-                        { tag: "label", attrs: { class: "checkbox" } },
                         {
                             tag: "div",
                             attrs: { class: "regex-editor-field" },
@@ -441,9 +438,6 @@ var sieve_sec,
                     attrs: { class: "rule_line" },
                     nodes: [
                         { tag: "label", nodes: ["Img:"] },
-                        { tag: "pre", attrs: { "data-name": "img", placeholder: "img", class: "tar_small" } },
-                        { tag: "input", attrs: { type: "checkbox", id: "img_ci", "data-name": "img_ci" } },
-                        { tag: "label", attrs: { class: "checkbox" } },
                         {
                             tag: "div",
                             attrs: { class: "regex-editor-field" },
