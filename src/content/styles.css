@@ -1,3 +1,6 @@
+:host {
+    --imagus-animation-time: 0.1s;
+}
 #imagus-popup {
     padding: 0;
     visibility: visible;
@@ -108,7 +111,10 @@
     width: 38px;
     height: 38px;
     /* animation */
-    transition: background-color .5s, opacity .1s ease, top .15s ease-out, left .15s ease-out, display .1s;
+    transition: background-color .5s,
+        opacity var(--imagus-animation-time) ease,
+        top .15s ease-out, left .15s ease-out,
+        display 0s .5s;
     transition-behavior: allow-discrete;
 }
 
@@ -123,6 +129,7 @@
 }
 
 #imagus-cursor {
+    --imagus-hover-duration: 300ms;
     display: none;
     pointer-events: none;
     position: fixed;
@@ -134,30 +141,68 @@
     opacity: 0;
     margin: 0;
     box-sizing: border-box;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
+    width: 18px;
+    height: 32px;
+    border-radius: 10px;
     background-color: rgba(0, 0, 0, 0.55);
     box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.25);
     background-repeat: no-repeat;
     background-position: center;
     background-size: 16px 16px;
     /* animation */
-    transition: opacity .1s ease, display .1s;
+    transition: opacity var(--imagus-animation-time) ease,
+        display var(--imagus-animation-time),
+        width 1s var(--imagus-animation-time),
+        height 1s var(--imagus-animation-time),
+        border-radius 1s var(--imagus-animation-time);
     transition-behavior: allow-discrete;
-}
-
-#imagus-cursor.show {
-    opacity: 1;
-    display: block;
 }
 @starting-style {
     #imagus-cursor.show {
         opacity: 0;
     }
 }
-#imagus-cursor.zoom {
+#imagus-cursor.show {
+    transition: opacity var(--imagus-animation-time) ease;
+    opacity: 1;
+    display: block;
+}
+#imagus-cursor.hover {
+    animation: rotate calc(var(--imagus-hover-duration) * 2) cubic-bezier(0.5, 0, 1, 0.5);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cline x1='15.2' y1='15.2' x2='21' y2='21'/%3E%3Cline x1='10.5' y1='7.5' x2='10.5' y2='13.5'/%3E%3Cline x1='7.5' y1='10.5' x2='13.5' y2='10.5'/%3E%3C/svg%3E");
+}
+@keyframes rotate {
+    0% { rotate: 0deg; }
+    20% { rotate: 0deg; }
+    100% { rotate: -720deg; }
+}
+#imagus-cursor.mouse {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 12 2 C 8.112 2 5 3.694 5 8.694 L 5 14.932 C 5 19.932 8.112 22 12 22 C 15.889 22 19 20.393 19 15.393 L 19 9.265 C 19 4.265 15.889 2 12 2 Z'/%3E%3Cpath d='M 12.944 3.164 L 12.944 9.968 M 12.944 9.968 L 18.431 9.968'/%3E%3Cpath d='M 13.383 9.836 L 13.383 2.934 L 15.13 2.934 C 16.879 2.934 18.044 5.522 18.626 8.11 L 18.626 9.836 L 13.383 9.836 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+}
+#imagus-cursor.key {
+    width: 28px;
+    height: 20px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 20px;
+    text-transform: none;
+    text-align: center;
+}
+#imagus-cursor.zoom {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='9.5' r='6.5'/%3E%3Cline x1='10.5' y1='17' x2='10.5' y2='22'/%3E%3Cline x1='10.5' y1='6.5' x2='10.5' y2='12.5'/%3E%3Cline x1='7.5' y1='9.5' x2='13.5' y2='9.5'/%3E%3C/svg%3E");
 }
 #imagus-cursor.scroll {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 8l5-5 5 5M12 3v18M7 16l5 5 5-5'/%3E%3C/svg%3E");
@@ -168,6 +213,7 @@
 #imagus-popup.dragging ~ #imagus-cursor {
     display: none !important;
 }
+
 #imagus-hover {
     position: fixed;
     box-sizing: content-box;
@@ -657,4 +703,9 @@ div:hover > #imagus-toolbar:hover {
 #imagus-popup.no-animations * {
     animation: none !important;
     transition: none !important;
+}
+
+#imagus-popup.no-animations ~ #imagus-cursor.hover::after {
+    -webkit-mask-image: none;
+    mask-image: none;
 }

@@ -690,7 +690,10 @@
     "message": "Use smooth transitions"
   },
   "HZ_CURSORHINTS": {
-    "message": "Show mouse wheel action hints"
+    "message": "Show wheel action icons near the cursor"
+  },
+  "HZ_CURSORHINTSONHOVERED": {
+    "message": "Show cursor hints instead of changing the cursor"
   },
   "SC_ACTION_POPUP_CANCEL": {
     "message": "Cancel a pop-up that hasn't appeared yet"
@@ -870,7 +873,7 @@
     "description": "A heading for a group of actions in the shortcut editor."
   },
   "SC_NOTE_SEEK_IN_ALBUMS": {
-    "message": "in albums, only when “Use single Right/⁠Left keys to seek videos in albums” is on",
+    "message": "in albums, only when “Use single Right/\u2060Left keys to seek videos in albums” is on",
     "description": "Explains when Right/Left (and Shift+Right/Left) seek a video in an album; shown as \"Right: …\".  Quotes the option SC_SINGLE_ARROW_SEEK, so keep the two in step.  The invisible word joiner after the slash keeps \"Right/Left\" on one line."
   },
   "SC_KEY_MIDDLE_BUTTON": {
