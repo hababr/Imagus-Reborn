@@ -254,6 +254,7 @@ body > form > section {
     min-width: 700px;
     padding: 12px 8px 16px 16px;
     background-color: inherit;
+    min-height: 300px;
 }
 section.scroll {
     overflow: auto;
