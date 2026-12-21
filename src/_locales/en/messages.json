@@ -62,17 +62,14 @@
   "HZ_DISABLED": {
     "message": "Disabled"
   },
-  "HZ_ENABLED_PAGE_RELOAD": {
-    "message": "Enabled until page reload"
-  },
   "HZ_ENDIS_WHEN": {
-    "message": "when pressed"
+    "message": "when holding"
   },
   "HZ_ENDIS_NONE": {
     "message": "nothing"
   },
   "HZ_ENDIS_TIP": {
-    "message": "<b>Disabled</b> when pressed <b>nothing</b> - always enabled.\n<b>Disabled</b> when pressed (<b>key/button</b>) - disabled only when selected key/button is held, otherwise enabled.\n<b>Enabled</b> when pressed <b>nothing</b> - always disabled.\n<b>Enabled</b> when pressed (<b>key/button</b>) - enabled only when the modifier key/button is held, otherwise disabled.\n<b>Enabled until page reload</b> - works like \"<b>Enabled</b>\" and switches to \"<b>Disabled</b> when pressed (<b>key/button</b>)\" until the page is reloaded."
+    "message": "<b>Disabled</b> when holding <b>nothing</b> - always enabled.\n<b>Disabled</b> when holding (<b>key/button</b>) - disabled only when selected key/button is held, otherwise enabled.\n<b>Enabled</b> when holding <b>nothing</b> - always disabled.\n<b>Enabled</b> when holding (<b>key/button</b>) - enabled only when the modifier key/button is held, otherwise disabled."
   },
   "HZ_DELAY": {
     "message": "Display delay (ms)"
@@ -277,48 +274,6 @@
   },
   "SIV_FULL_RULE": {
     "message": "Expand/collapse rule to full viewport"
-  },
-  "SIV_TEST_REGEX": {
-    "message": "Test regular expression"
-  },
-  "SIV_REGEX": {
-    "message": "Regular expression"
-  },
-  "SIV_TEST_STRING": {
-    "message": "Test strings (one per line)"
-  },
-  "SIV_TEST": {
-    "message": "Test"
-  },
-  "SIV_CLOSE": {
-    "message": "Close"
-  },
-  "SIV_APPLY": {
-    "message": "Apply"
-  },
-  "SIV_CANCEL": {
-    "message": "Cancel"
-  },
-  "SIV_INVALID_REGEX": {
-    "message": "Invalid regular expression"
-  },
-  "SIV_MATCH": {
-    "message": "Match"
-  },
-  "SIV_NO_MATCH": {
-    "message": "No match"
-  },
-  "SIV_MATCHED_TEXT": {
-    "message": "Matched text"
-  },
-  "SIV_MATCHED_EMPTY": {
-    "message": "Matched empty string"
-  },
-  "SIV_GROUP": {
-    "message": "Group"
-  },
-  "SIV_UNDEFINED": {
-    "message": "undefined"
   },
   "SIV_CI": {
     "message": "Case-insensitive"
@@ -732,10 +687,7 @@
     "message": "Use smooth transitions"
   },
   "HZ_CURSORHINTS": {
-    "message": "Show wheel action icons near the cursor"
-  },
-  "HZ_CURSORHINTSONHOVERED": {
-    "message": "Show cursor hints instead of changing the cursor"
+    "message": "Show mouse wheel action hints"
   },
   "SC_ACTION_POPUP_CANCEL": {
     "message": "Cancel a pop-up that hasn't appeared yet"
@@ -915,7 +867,7 @@
     "description": "A heading for a group of actions in the shortcut editor."
   },
   "SC_NOTE_SEEK_IN_ALBUMS": {
-    "message": "in albums, only when “Use single Right/\u2060Left keys to seek videos in albums” is on",
+    "message": "in albums, only when “Use single Right/⁠Left keys to seek videos in albums” is on",
     "description": "Explains when Right/Left (and Shift+Right/Left) seek a video in an album; shown as \"Right: …\".  Quotes the option SC_SINGLE_ARROW_SEEK, so keep the two in step.  The invisible word joiner after the slash keeps \"Right/Left\" on one line."
   },
   "SC_KEY_MIDDLE_BUTTON": {
@@ -1288,5 +1240,11 @@
   },
   "SIV_UNDEFINED": {
     "message": "undefined"
+  },
+  "SIV_ERR_EMPTYRULE": {
+    "message": "Rule cannot be empty!"
+  },
+  "SIV_ERR_MISSINGFIELDS": {
+    "message": "Rule must have at least a Link or Img pattern!"
   }
 }
