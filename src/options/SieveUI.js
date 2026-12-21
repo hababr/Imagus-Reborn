@@ -8,6 +8,7 @@ var sieve_sec,
         lastXY: [],
         cntr: 0,
         sieve: {},
+        regexTestStrings: {},
         init: function () {
             this.loaded = true;
             this.search_f = document.getElementById("sieve_search");
@@ -18,7 +19,7 @@ var sieve_sec,
                 SieveUI.updateFilterUrl(this.value);
             };
             this.search_f.onkeydown = function (e) {
-                if (e.altKey && e.key === "Enter") {
+                if ((e.altKey || e.ctrlKey) && e.key === "Enter") {
                     e.preventDefault();
                     return;
                 }
@@ -35,6 +36,8 @@ var sieve_sec,
                     if (visibles.length === 1) {
                         visibles[0].classList.toggle("opened");
                         if (!visibles[0].lastElementChild.textContent) SieveUI.genData(visibles[0]);
+                    } else if (visibles.length > 1) {
+                        visibles[0].querySelector(':scope > [data-action="rule"]')?.click();
                     }
                     return;
                 }
@@ -398,11 +401,11 @@ var sieve_sec,
                                     }
                                 }
                                 rule[name] = normalized;
+                                if (name === "link") rule.ci = (rule.ci || 0) | 1;
+                                else if (name === "img") rule.ci = (rule.ci || 0) | 2;
                             }
                             break;
                         }
-                        case "link_ci":
-                        case "img_ci":
                         case "link_dc":
                         case "img_dc":
                         case "link_loop":
@@ -417,7 +420,6 @@ var sieve_sec,
                             break;
                     }
                 }
-                const savedName = rules[i].querySelector(":scope > [data-action='rule']").textContent;
                 if (!ignore_dupes) {
                     const missing = [];
                     if (!(rule.link || rule.img)) missing.push("Link or Img");
@@ -471,9 +473,7 @@ var sieve_sec,
                     attrs: { class: "rule_line" },
                     nodes: [
                         { tag: "label", nodes: ["Link:"] },
-                        { tag: "pre", attrs: { "data-name": "link", placeholder: "link", class: "tar_small" } },
-                        { tag: "input", attrs: { type: "checkbox", id: "link_ci", "data-name": "link_ci" } },
-                        { tag: "label", attrs: { class: "checkbox" } },
+                        { tag: "div", attrs: { class: "regex-editor-field" }, nodes: [{ tag: "pre", attrs: { "data-name": "link", placeholder: "link", class: "tar_small" } }] },
                         { tag: "input", attrs: { type: "checkbox", id: "link_dc", "data-name": "link_dc" } },
                         { tag: "label", attrs: { class: "checkbox" } },
                         { tag: "input", attrs: { type: "checkbox", id: "link_loop", "data-name": "link_loop" } },
@@ -485,7 +485,7 @@ var sieve_sec,
                     attrs: { class: "rule_line" },
                     nodes: [
                         { tag: "label", nodes: ["Url:"] },
-                        { tag: "pre", attrs: { "data-name": "url", placeholder: "url", class: "tar_small" } },
+                        { tag: "div", attrs: { class: "regex-editor-field" }, nodes: [{ tag: "pre", attrs: { "data-name": "url", placeholder: "url", class: "tar_small" } }] },
                     ]
                 },
                 {
@@ -493,7 +493,7 @@ var sieve_sec,
                     attrs: { class: "rule_line" },
                     nodes: [
                         { tag: "label", nodes: ["Res:"] },
-                        { tag: "pre", attrs: { "data-name": "res", placeholder: "res", class: "tar_code" } },
+                        { tag: "div", attrs: { class: "regex-editor-field" }, nodes: [{ tag: "pre", attrs: { "data-name": "res", placeholder: "res", class: "tar_code" } }] },
                     ]
                 },
                 { tag: "hr" },
@@ -517,9 +517,7 @@ var sieve_sec,
                     attrs: { class: "rule_line" },
                     nodes: [
                         { tag: "label", nodes: ["Img:"] },
-                        { tag: "pre", attrs: { "data-name": "img", placeholder: "img", class: "tar_small" } },
-                        { tag: "input", attrs: { type: "checkbox", id: "img_ci", "data-name": "img_ci" } },
-                        { tag: "label", attrs: { class: "checkbox" } },
+                        { tag: "div", attrs: { class: "regex-editor-field" }, nodes: [{ tag: "pre", attrs: { "data-name": "img", placeholder: "img", class: "tar_small" } }] },
                         { tag: "input", attrs: { type: "checkbox", id: "img_dc", "data-name": "img_dc" } },
                         { tag: "label", attrs: { class: "checkbox" } },
                         { tag: "input", attrs: { type: "checkbox", id: "img_loop", "data-name": "img_loop" } },
@@ -531,7 +529,7 @@ var sieve_sec,
                     attrs: { class: "rule_line" },
                     nodes: [
                         { tag: "label", nodes: ["To:"] },
-                        { tag: "pre", attrs: { "data-name": "to", placeholder: "to", class: "tar_code" } },
+                        { tag: "div", attrs: { class: "regex-editor-field" }, nodes: [{ tag: "pre", attrs: { "data-name": "to", placeholder: "to", class: "tar_code" } }] },
                     ]
                 },
                 { tag: "hr" },
@@ -596,6 +594,7 @@ var sieve_sec,
                     });
                     if (small && !isCode) SieveUI.fitEditor(el, editor);
                     SieveUI.setupResizeHandle(el, editor);
+                    if (!isCode) SieveUI.setupRegexTest(el, editor);
 
                 } else if (el.dataset.name) {
                     if (el.type === "checkbox") {
@@ -641,7 +640,7 @@ var sieve_sec,
             let fieldsDirty = false;
             const params = ruleNode.querySelectorAll("[data-name]");
             if (params.length) {
-                const flagMasks = { ci: 1, dc: 2, loop: 4 };
+                const flagMasks = { dc: 2, loop: 4 };
                 for (const el of params) {
                     const dname = el.dataset.name;
                     if (el.type === "checkbox") {
@@ -841,6 +840,203 @@ var sieve_sec,
                 document.addEventListener("pointermove", move);
                 document.addEventListener("pointerup", stop);
             };
+        },
+        setupRegexTest: function (pre, editor) {
+            let button = pre.parentElement?.querySelector(":scope > .regex-test-button");
+            if (!button) {
+                buildNodes(pre.parentElement, [{
+                    tag: "button",
+                    attrs: {
+                        type: "button",
+                        class: "regex-test-button",
+                        title: _("SIV_TEST_REGEX"),
+                        "aria-label": _("SIV_TEST_REGEX"),
+                    },
+                    text: ".*",
+                }]);
+                button = pre.parentElement.querySelector(":scope > .regex-test-button");
+            }
+            button.onclick = function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                SieveUI.openRegexTest(pre, editor);
+            };
+        },
+        openRegexTest: function (pre, editor) {
+            buildNodes(document.body, [{
+                tag: "dialog",
+                attrs: { class: "regex-test-dialog" },
+                nodes: [
+                    {
+                        tag: "div",
+                        attrs: { class: "regex-test-header" },
+                        nodes: [
+                            { tag: "h3", text: _("SIV_TEST_REGEX") },
+                            {
+                                tag: "div",
+                                attrs: { class: "regex-test-buttons" },
+                                nodes: [
+                                    { tag: "button", attrs: { type: "button", class: "regex-test-apply" }, text: _("SIV_APPLY") },
+                                    { tag: "button", attrs: { type: "button", class: "regex-test-cancel" }, text: _("SIV_CANCEL") },
+                                ],
+                            },
+                        ],
+                    },
+                    {
+                        tag: "label",
+                        nodes: [
+                            _("SIV_REGEX"),
+                            { tag: "pre", attrs: { class: "regex-test-pattern" } },
+                        ],
+                    },
+                    {
+                        tag: "label",
+                        nodes: [
+                            _("SIV_TEST_STRING"),
+                            { tag: "textarea", attrs: { class: "regex-test-input" } },
+                        ],
+                    },
+                    { tag: "div", attrs: { class: "regex-test-results", "aria-live": "polite" } },
+                ],
+            }]);
+
+            const dialog = document.body.lastElementChild;
+            const regexField = dialog.querySelector(".regex-test-pattern");
+            const testField = dialog.querySelector(".regex-test-input");
+            const results = dialog.querySelector(".regex-test-results");
+            const applyButton = dialog.querySelector(".regex-test-apply");
+            const closeButton = dialog.querySelector(".regex-test-cancel");
+
+            const fieldName = pre.dataset.name;
+            const testKey = `${pre.closest(".opened")?.rule || ""}|${fieldName}`;
+            const caseInsensitive = true;
+            testField.value = SieveUI.regexTestStrings[testKey] || "";
+
+            const regexEditor = ace.edit(regexField, {
+                mode: "ace/mode/regex",
+                theme: "ace/theme/chrome",
+                useWorker: false,
+                selectionStyle: "text",
+                wrap: true,
+                cursorStyle: "slim",
+                printMargin: false,
+                showGutter: false,
+                highlightActiveLine: true,
+                value: editor.getValue(),
+                tabSize: 2,
+                enableBasicAutocompletion: true,
+                enableLiveAutocompletion: true,
+            });
+            regexEditor.session.setOptions({ wrap: true, wrapMethod: "text" });
+            regexEditor.setKeyboardHandler("ace/keyboard/vscode");
+
+            if (typeof dialog.showModal === "function") dialog.showModal();
+            else dialog.setAttribute("open", "");
+
+            const closeDialog = function () {
+                SieveUI.regexTestStrings[testKey] = testField.value;
+                regexEditor.destroy();
+                if (typeof dialog.close === "function") dialog.close();
+                else dialog.removeAttribute("open");
+                dialog.remove();
+            };
+
+            const runTest = function () {
+                results.textContent = "";
+                const pattern = regexEditor.getValue();
+                const testStrings = testField.value.split(/\r\n|\r|\n/);
+                let regex;
+                try {
+                    regex = new RegExp(pattern, caseInsensitive ? "gi" : "g");
+                } catch (error) {
+                    buildNodes(results, [{
+                        tag: "div",
+                        attrs: { class: "regex-test-error" },
+                        text: _("SIV_INVALID_REGEX") + ": " + error.message,
+                    }]);
+                    return;
+                }
+                testStrings.forEach(function (testString, index) {
+                    regex.lastIndex = 0;
+                    const matches = [];
+                    let match, count = 0;
+                    while ((match = regex.exec(testString)) && count < 100) {
+                        matches.push(match);
+                        ++count;
+                        if (match[0] === "") regex.lastIndex++;
+                    }
+                    buildNodes(results, [{
+                        tag: "div",
+                        attrs: { class: "regex-test-row" },
+                        nodes: [
+                            { tag: "div", attrs: { class: "regex-test-sample" }, text: `${index + 1}: ${testString}` },
+                            { tag: "div", attrs: { class: "regex-test-status" + (matches.length ? " matched" : " no-match") } },
+                        ],
+                    }]);
+                    const status = results.lastElementChild.querySelector(".regex-test-status");
+                    if (!matches.length) {
+                        status.textContent = _("SIV_NO_MATCH");
+                    } else {
+                        status.textContent = _("SIV_MATCH") + ` (${matches.length})`;
+                        buildNodes(status, matches.map(function (item) {
+                            let matchText = item[0] ? `${_("SIV_MATCHED_TEXT")}: ${item[0]}` : _("SIV_MATCHED_EMPTY");
+                            if (item.length > 1) {
+                                matchText += "\n" + item.slice(1).map(function (group, groupIndex) {
+                                    return `${_("SIV_GROUP")} ${groupIndex + 1}: ${group === undefined ? _("SIV_UNDEFINED") : group}`;
+                                }).join("\n");
+                            }
+                            return { tag: "div", attrs: { class: "regex-test-match" }, text: matchText };
+                        }));
+                    }
+                });
+            };
+
+            const applyRegex = function () {
+                const value = regexEditor.getValue();
+                editor.setValue(value, -1);
+                editor.resize();
+                const textArea = pre.querySelector(":scope > textarea");
+                if (textArea) textArea.value = value;
+                SieveUI.syncRuleDirty(pre.closest("#sieve_container > div"));
+                closeDialog();
+            };
+
+            testField.addEventListener("input", runTest);
+            regexEditor.on("change", runTest);
+            applyButton.addEventListener("click", applyRegex);
+            closeButton.addEventListener("click", closeDialog);
+            dialog.addEventListener("close", () => dialog.remove());
+            dialog.addEventListener("cancel", (e) => { e.preventDefault(); closeDialog(); });
+            dialog.addEventListener("keydown", (e) => {
+                if (e.ctrlKey && e.key === "Enter") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    applyRegex();
+                }
+            }, true);
+            let backdropPressed = false;
+            dialog.addEventListener("pointerdown", function (event) {
+                const rect = dialog.getBoundingClientRect();
+                backdropPressed =
+                    event.clientX < rect.left ||
+                    event.clientX > rect.right ||
+                    event.clientY < rect.top ||
+                    event.clientY > rect.bottom;
+            });
+            dialog.addEventListener("pointerup", function (event) {
+                if (!backdropPressed) return;
+                const rect = dialog.getBoundingClientRect();
+                const outside =
+                    event.clientX < rect.left ||
+                    event.clientX > rect.right ||
+                    event.clientY < rect.top ||
+                    event.clientY > rect.bottom;
+                if (outside) closeDialog();
+                backdropPressed = false;
+            });
+            regexEditor.resize();
+            regexEditor.focus();
+            runTest();
         },
         fitEditor: function (pre, editor, maximum) {
             if (!pre || !editor) return;

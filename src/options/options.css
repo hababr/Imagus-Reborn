@@ -993,7 +993,8 @@ section.warning {
 }
 
 .rule_line > textarea,
-.rule_line > pre {
+.rule_line > pre,
+.rule_line > .regex-editor-field {
     flex-basis: 100%;
 }
 
@@ -1533,5 +1534,113 @@ section.warning {
     body .ace-chrome .ace_support.ace_class,
     body .ace-chrome .ace_support.ace_other {
         color: var(--editor-type);
+    }
+}
+
+/* Regex tester */
+.regex-editor-field {
+    position: relative;
+    display: flex;
+}
+.regex-editor-field > pre {
+    flex: 1 1 auto;
+}
+.regex-test-button {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    z-index: 4;
+    padding: 1px 5px;
+    font: 700 11px monospace;
+    line-height: 1.4;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    cursor: pointer;
+    opacity: 0.75;
+}
+.regex-test-button:hover {
+    opacity: 1;
+    color: var(--text-primary);
+    border-color: var(--border-interactive);
+}
+dialog.regex-test-dialog {
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-interactive);
+    border-radius: 6px;
+    box-shadow: 0 4px 16px var(--shadow-half);
+    padding: 12px 16px;
+    width: min(680px, 92vw);
+    max-height: 85vh;
+    overflow: auto;
+}
+dialog.regex-test-dialog::backdrop {
+    background: var(--shadow-half);
+}
+.regex-test-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+.regex-test-header h3 {
+    margin: 0;
+}
+.regex-test-buttons {
+    display: flex;
+    gap: 6px;
+}
+.regex-test-buttons button {
+    cursor: pointer;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--surface), var(--surface-muted));
+    color: var(--text-primary);
+}
+dialog.regex-test-dialog > label {
+    display: block;
+    margin-bottom: 8px;
+}
+.regex-test-pattern {
+    min-height: 36px;
+    margin-top: 4px;
+}
+.regex-test-input {
+    margin-top: 4px;
+    min-height: 90px;
+    font: 13px monospace;
+}
+.regex-test-results {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+}
+.regex-test-row {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 8px;
+    background: var(--surface-muted);
+    font: 12px monospace;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+.regex-test-status.matched {
+    color: #2e7d32;
+    font-weight: 700;
+}
+.regex-test-status.no-match {
+    color: var(--text-muted);
+}
+.regex-test-error {
+    color: var(--danger);
+    font-weight: 700;
+}
+@media (prefers-color-scheme: dark) {
+    .regex-test-status.matched {
+        color: #81c995;
     }
 }

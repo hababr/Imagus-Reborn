@@ -478,7 +478,7 @@ function onValueChange(e) {
     if (e.stopPropagation) e.stopPropagation();
     const t = e.target;
     if (!t || t.id === "sieve_search" || t.id === "options_search") return;
-    if (t.closest?.("#shortcut_editor")) return;
+    if (t.closest?.("#shortcut_editor") || t.closest?.(".regex-test-dialog")) return;
     if (t.closest?.("#sieve_container > div")) {
         SieveUI.syncRuleDirty(t.closest("#sieve_container > div"));
         return;
