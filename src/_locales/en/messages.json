@@ -296,12 +296,6 @@
   "SIV_LOCALALERT": {
     "message": "Load the default Sieve?"
   },
-  "SIV_ERR_EMPTYRULE": {
-    "message": "Save failed — rule is missing: Name, Link or Img."
-  },
-  "SIV_ERR_MISSINGFIELDS": {
-    "message": "Save failed — rule is missing: Link or Img."
-  },
   "SIV_ERR_EMPTYNAME": {
     "message": "Rule name cannot be empty!"
   },
@@ -1210,5 +1204,41 @@
   "SC_EDITOR_ISSUES_SHARED": {
     "message": "Shared ($1)",
     "description": "Part of the Issues heading.  $1 is how many of the action's shortcuts are shared with other actions."
+  },
+  "SIV_TEST_REGEX": {
+    "message": "Test regular expression"
+  },
+  "SIV_APPLY": {
+    "message": "Apply"
+  },
+  "SIV_CANCEL": {
+    "message": "Cancel"
+  },
+  "SIV_REGEX": {
+    "message": "Regular expression:"
+  },
+  "SIV_TEST_STRING": {
+    "message": "Test strings (one per line):"
+  },
+  "SIV_INVALID_REGEX": {
+    "message": "Invalid regular expression"
+  },
+  "SIV_NO_MATCH": {
+    "message": "No match"
+  },
+  "SIV_MATCH": {
+    "message": "Match"
+  },
+  "SIV_MATCHED_TEXT": {
+    "message": "Matched"
+  },
+  "SIV_MATCHED_EMPTY": {
+    "message": "Matched empty string"
+  },
+  "SIV_GROUP": {
+    "message": "Group"
+  },
+  "SIV_UNDEFINED": {
+    "message": "undefined"
   }
 }
