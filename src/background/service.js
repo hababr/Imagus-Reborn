@@ -196,9 +196,9 @@ function cacheSieve(newSieve) {
                 } else {
                     if (rule.res.indexOf("\n") > -1) {
                         var lines = rule.res.split(/\n+/);
-                        rule.res = RegExp(lines[0]);
-                        if (lines[1]) rule.res = [rule.res, RegExp(lines[1])];
-                    } else rule.res = RegExp(rule.res);
+                        rule.res = RegExp(lines[0], "i");
+                        if (lines[1]) rule.res = [rule.res, RegExp(lines[1], "i")];
+                    } else rule.res = RegExp(rule.res, "i");
                     cachedSieveRes[cachedSieve.length] = rule.res;
                     rule.res = true;
                 }
@@ -524,7 +524,7 @@ function onMessage(message, sender, sendResponse) {
                         if (!source.includes("$")) return pattern;
                         let group = data.params.length;
                         group = Array.from({ length: group }, (_, i) => i).join("|");
-                        group = RegExp("([^\\\\]?)\\$(" + group + ")", "g");
+                        group = RegExp("([^\\\\]?)\\$(" + group + ")", "gi");
                         group = group.test(source)
                             ? source.replace(group, (match, pre, idx) => {
                                   return idx < data.params.length && pre !== "\\"
@@ -532,7 +532,7 @@ function onMessage(message, sender, sendResponse) {
                                       : match;
                               })
                             : group;
-                        return typeof pattern === "string" ? group : RegExp(group);
+                        return typeof pattern === "string" ? group : RegExp(group, "i");
                     });
 
                     let match = patterns[0].exec(body);

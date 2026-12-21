@@ -15,6 +15,7 @@
 		"displayMessages": true,
 		"useAnimations": true,
 		"cursorHints": true,
+		"cursorHintsOnHovered": true,
 		"fullspace": true,
 		"hiRes": true,
 		"hiResOnFZ": 3,

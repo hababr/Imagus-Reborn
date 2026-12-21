@@ -57,13 +57,13 @@
     "message": "Désactiver"
   },
   "HZ_ENDIS_WHEN": {
-    "message": "lorsque je maintiens"
+    "message": "lorsque j’appuie sur"
   },
   "HZ_ENDIS_NONE": {
     "message": "rien"
   },
   "HZ_ENDIS_TIP": {
-    "message": "<b>Désactiver</b> lorsque je (ne) maintiens <b>rien</b> - toujours activé.\n<b>Désactiver</b> lorsque je maintiens (<b>touche/bouton</b>) - désactiver seulement lorsque la touche ou le bouton sélectionné est maintenu(e), activer le reste du temps.\n<b>Activer</b> lorsque je maintiens <b>rien</b> - toujours désactiver.\n<b>Activer</b> lorsque je maintiens (<b>touche/bouton</b>) - activer seulement lorsque la touche ou le bouton sélectionné(e) est maintenu(e), désactiver le reste du temps."
+    "message": "<b>Désactiver</b> lorsque j’appuie sur <b>rien</b> - toujours activé.\n<b>Désactiver</b> lorsque j’appuie sur (<b>touche/bouton</b>) - désactiver uniquement lorsque la touche ou le bouton sélectionné est maintenu, sinon activer.\n<b>Activer</b> lorsque j’appuie sur <b>rien</b> - toujours désactivé.\n<b>Activer</b> lorsque j’appuie sur (<b>touche/bouton</b>) - activer uniquement lorsque la touche ou le bouton modificateur est maintenu, sinon désactiver.\n<b>Activer jusqu’au rechargement de la page</b> - fonctionne comme <b>Activer</b> et passe à <b>Désactiver</b> lorsque j’appuie sur (<b>touche/bouton</b>) jusqu’au rechargement de la page."
   },
   "HZ_DELAY": {
     "message": "Délai d'affichage (ms)"
@@ -669,7 +669,7 @@
     "message": "Plein écran"
   },
   "HZ_CURSORHINTS": {
-    "message": "Afficher les indications d'action de la molette de la souris"
+    "message": "Afficher les icônes d'action de la molette près du curseur"
   },
   "HZ_DISPLAYMESSAGES": {
     "message": "Afficher les messages d’information"
@@ -1114,5 +1114,62 @@
   },
   "SC_EDITOR_ISSUES_SHARED": {
     "message": "Partagés ($1)"
+  },
+  "HZ_ENABLED_PAGE_RELOAD": {
+    "message": "Activer jusqu’au rechargement de la page"
+  },
+  "SIV_FULL_RULE": {
+    "message": "Développer/réduire la règle sur toute la fenêtre"
+  },
+  "SIV_TEST_REGEX": {
+    "message": "Tester l’expression régulière"
+  },
+  "SIV_REGEX": {
+    "message": "Expression régulière"
+  },
+  "SIV_TEST_STRING": {
+    "message": "Chaînes de test (une par ligne)"
+  },
+  "SIV_TEST": {
+    "message": "Tester"
+  },
+  "SIV_CLOSE": {
+    "message": "Fermer"
+  },
+  "SIV_APPLY": {
+    "message": "Appliquer"
+  },
+  "SIV_CANCEL": {
+    "message": "Annuler"
+  },
+  "SIV_INVALID_REGEX": {
+    "message": "Expression régulière invalide"
+  },
+  "SIV_MATCH": {
+    "message": "Correspondance"
+  },
+  "SIV_NO_MATCH": {
+    "message": "Aucune correspondance"
+  },
+  "SIV_MATCHED_TEXT": {
+    "message": "Texte correspondant"
+  },
+  "SIV_MATCHED_EMPTY": {
+    "message": "Chaîne vide correspondante"
+  },
+  "SIV_GROUP": {
+    "message": "Groupe"
+  },
+  "SIV_UNDEFINED": {
+    "message": "indéfini"
+  },
+  "EDIT_SITE_RULE": {
+    "message": "Modifier la règle du site..."
+  },
+  "HZ_CURSORHINTSONHOVERED": {
+    "message": "Afficher des indices du curseur au lieu de changer le curseur"
+  },
+  "SC_ACTION_EDIT_SITE_RULE": {
+    "message": "Modifier la règle du site actuel"
   }
 }

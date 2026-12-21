@@ -57,13 +57,13 @@
     "message": "Devre dışı"
   },
   "HZ_ENDIS_WHEN": {
-    "message": "basılı tutulduğunda"
+    "message": "basıldığında"
   },
   "HZ_ENDIS_NONE": {
     "message": "hiçbiri"
   },
   "HZ_ENDIS_TIP": {
-    "message": "<b>Hiçbirine</b> basılı tutulmadığında <b>Devre dışı</b> - her zaman etkindir.\n(<b>Tuş/düğme</b>) basılı tutulduğunda <b>Devre dışı</b> - yalnızca seçilen tuş/düğme basılıyken devre dışıdır, aksi hâlde etkindir.\n<b>Hiçbirine</b> basılı tutulmadığında <b>Etkin</b> - her zaman devre dışıdır.\n(<b>Tuş/düğme</b>) basılı tutulduğunda <b>Etkin</b> - yalnızca ilgili tuş/düğme basılıyken etkindir, aksi hâlde devre dışıdır."
+    "message": "<b>Devre dışı</b>, <b>hiçbirine</b> basıldığında - her zaman etkindir.\n<b>Devre dışı</b>, (<b>tuş/düğme</b>) basıldığında - yalnızca seçilen tuş/düğme basılı tutuluyorken devre dışıdır, aksi hâlde etkindir.\n<b>Etkin</b>, <b>hiçbirine</b> basıldığında - her zaman devre dışıdır.\n<b>Etkin</b>, (<b>tuş/düğme</b>) basıldığında - yalnızca değiştirici tuş/düğme basılı tutuluyorken etkindir, aksi hâlde devre dışıdır.\n<b>Sayfa yeniden yüklenene kadar etkin</b> - <b>Etkin</b> seçeneği gibi çalışır ve sayfa yeniden yüklenene kadar (<b>tuş/düğme</b>) basıldığında <b>Devre dışı</b> seçeneğine geçer."
   },
   "HZ_DELAY": {
     "message": "Görüntüleme gecikmesi (ms)"
@@ -669,7 +669,7 @@
     "message": "Tam ekran"
   },
   "HZ_CURSORHINTS": {
-    "message": "Fare tekerleği eylem ipuçlarını göster"
+    "message": "Fare tekerleği işlem simgelerini imlecin yanında göster"
   },
   "HZ_DISPLAYMESSAGES": {
     "message": "Bilgilendirici mesajları görüntüle"
@@ -1114,5 +1114,62 @@
   },
   "SC_EDITOR_ISSUES_SHARED": {
     "message": "Paylaşılan ($1)"
+  },
+  "HZ_ENABLED_PAGE_RELOAD": {
+    "message": "Sayfa yeniden yüklenene kadar etkin"
+  },
+  "SIV_FULL_RULE": {
+    "message": "Kuralı tam görünümde genişlet/daralt"
+  },
+  "SIV_TEST_REGEX": {
+    "message": "Düzenli ifadeyi test et"
+  },
+  "SIV_REGEX": {
+    "message": "Düzenli ifade"
+  },
+  "SIV_TEST_STRING": {
+    "message": "Test dizeleri (her satırda bir tane)"
+  },
+  "SIV_TEST": {
+    "message": "Test et"
+  },
+  "SIV_CLOSE": {
+    "message": "Kapat"
+  },
+  "SIV_APPLY": {
+    "message": "Uygula"
+  },
+  "SIV_CANCEL": {
+    "message": "İptal"
+  },
+  "SIV_INVALID_REGEX": {
+    "message": "Geçersiz düzenli ifade"
+  },
+  "SIV_MATCH": {
+    "message": "Eşleşme"
+  },
+  "SIV_NO_MATCH": {
+    "message": "Eşleşme yok"
+  },
+  "SIV_MATCHED_TEXT": {
+    "message": "Eşleşen metin"
+  },
+  "SIV_MATCHED_EMPTY": {
+    "message": "Eşleşen boş dize"
+  },
+  "SIV_GROUP": {
+    "message": "Grup"
+  },
+  "SIV_UNDEFINED": {
+    "message": "tanımsız"
+  },
+  "EDIT_SITE_RULE": {
+    "message": "Site kuralını düzenle..."
+  },
+  "HZ_CURSORHINTSONHOVERED": {
+    "message": "İmleci değiştirmek yerine imleç ipuçlarını göster"
+  },
+  "SC_ACTION_EDIT_SITE_RULE": {
+    "message": "Geçerli web sitesi kuralını düzenle"
   }
 }

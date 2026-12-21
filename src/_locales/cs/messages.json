@@ -57,13 +57,13 @@
     "message": "Zakázat"
   },
   "HZ_ENDIS_WHEN": {
-    "message": ", je-li stisknuto"
+    "message": "při stisknutí"
   },
   "HZ_ENDIS_NONE": {
     "message": "nic"
   },
   "HZ_ENDIS_TIP": {
-    "message": "<b>Zakázat</b>, je-li stisknuto <b>nic</b> - vždy bez výjimky povolit.\n<b>Zakázat</b>, je-li stisknuto (<b>klávesu/tlačítko</b>) - vždy povolit, pokud není klávesa/tlačítko drženo stisknuté.\n<b>Povolit</b>, je-li stisknuto <b>nic</b> - vždy bez výjimky zakázat.\n<b>Povolit</b>, je-li stisknuto (<b>klávesu/tlačítko</b>) - povolit jen když držím klávesu/tlačítko stisknuté."
+    "message": "<b>Zakázat</b>, je-li stisknuto <b>nic</b> - vždy povolit.\n<b>Zakázat</b>, je-li stisknuto (<b>klávesa/tlačítko</b>) - zakázat pouze při držení vybrané klávesy/tlačítka, jinak povolit.\n<b>Povolit</b>, je-li stisknuto <b>nic</b> - vždy zakázat.\n<b>Povolit</b>, je-li stisknuto (<b>klávesa/tlačítko</b>) - povolit pouze při držení modifikační klávesy/tlačítka, jinak zakázat.\n<b>Povoleno do obnovení stránky</b> - funguje jako <b>Povolit</b> a do obnovení stránky se přepne na <b>Zakázat</b>, je-li stisknuto (<b>klávesa/tlačítko</b>)."
   },
   "HZ_DELAY": {
     "message": "Prodleva zobrazení (ms)"
@@ -669,7 +669,7 @@
     "message": "Celá obrazovka"
   },
   "HZ_CURSORHINTS": {
-    "message": "Zobrazovat nápovědy akcí kolečka myši"
+    "message": "Zobrazovat ikony akcí kolečka myši vedle kurzoru"
   },
   "HZ_DISPLAYMESSAGES": {
     "message": "Zobrazovat informační zprávy"
@@ -1114,5 +1114,62 @@
   },
   "SC_EDITOR_ISSUES_SHARED": {
     "message": "Sdílené ($1)"
+  },
+  "HZ_ENABLED_PAGE_RELOAD": {
+    "message": "Povoleno do obnovení stránky"
+  },
+  "SIV_FULL_RULE": {
+    "message": "Rozbalit/sbalit pravidlo na celou obrazovku"
+  },
+  "SIV_TEST_REGEX": {
+    "message": "Otestovat regulární výraz"
+  },
+  "SIV_REGEX": {
+    "message": "Regulární výraz"
+  },
+  "SIV_TEST_STRING": {
+    "message": "Testovací řetězce (jedna položka na řádek)"
+  },
+  "SIV_TEST": {
+    "message": "Test"
+  },
+  "SIV_CLOSE": {
+    "message": "Zavřít"
+  },
+  "SIV_APPLY": {
+    "message": "Použít"
+  },
+  "SIV_CANCEL": {
+    "message": "Zrušit"
+  },
+  "SIV_INVALID_REGEX": {
+    "message": "Neplatný regulární výraz"
+  },
+  "SIV_MATCH": {
+    "message": "Shoda"
+  },
+  "SIV_NO_MATCH": {
+    "message": "Žádná shoda"
+  },
+  "SIV_MATCHED_TEXT": {
+    "message": "Odpovídající text"
+  },
+  "SIV_MATCHED_EMPTY": {
+    "message": "Odpovídající prázdný řetězec"
+  },
+  "SIV_GROUP": {
+    "message": "Skupina"
+  },
+  "SIV_UNDEFINED": {
+    "message": "nedefinované"
+  },
+  "EDIT_SITE_RULE": {
+    "message": "Upravit pravidlo webu..."
+  },
+  "HZ_CURSORHINTSONHOVERED": {
+    "message": "Zobrazit nápovědy kurzoru namísto změny kurzoru"
+  },
+  "SC_ACTION_EDIT_SITE_RULE": {
+    "message": "Upravit pravidlo aktuálního webu"
   }
 }

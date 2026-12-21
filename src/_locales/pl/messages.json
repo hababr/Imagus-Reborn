@@ -57,13 +57,13 @@
     "message": "Dezaktywuj"
   },
   "HZ_ENDIS_WHEN": {
-    "message": "okienko z podglądem przytrzymując"
+    "message": "gdy naciśnięto"
   },
   "HZ_ENDIS_NONE": {
     "message": "nic"
   },
   "HZ_ENDIS_TIP": {
-    "message": "<b>Dezaktywuj</b> okienko z podglądem przytrzymując <b>nic</b> = funkcja podglądu zawsze włączona.\n<b>Dezaktywuj</b> okienko z podglądem przytrzymując (<b>klawisz/przycisk</b>) = funkcja wyłączona tylko wtedy, gdy dany klawisz lub przycisk jest wciśnięty.\n<b>Aktywuj</b> okienko z podglądem przytrzymując <b>nic</b> = wyłącza funkcję okienka z podglądem.\n<b>Aktywuj</b> okienko z podglądem przytrzymując (<b>klawisz/przycisk</b>) = funkcja włączona tylko wtedy, gdy dany klawisz lub przycisk jest wciśnięty."
+    "message": "<b>Dezaktywuj</b>, gdy naciśnięto <b>nic</b> - zawsze aktywne.\n<b>Dezaktywuj</b>, gdy naciśnięto (<b>klawisz/przycisk</b>) - wyłącz tylko wtedy, gdy przytrzymywany jest wybrany klawisz/przycisk, w przeciwnym razie włącz.\n<b>Aktywuj</b>, gdy naciśnięto <b>nic</b> - zawsze wyłączone.\n<b>Aktywuj</b>, gdy naciśnięto (<b>klawisz/przycisk</b>) - włącz tylko wtedy, gdy przytrzymywany jest klawisz/przycisk modyfikujący, w przeciwnym razie wyłącz.\n<b>Aktywuj do przeładowania strony</b> - działa jak <b>Aktywuj</b> i przełącza na <b>Dezaktywuj</b>, gdy naciśnięto (<b>klawisz/przycisk</b>) do czasu przeładowania strony."
   },
   "HZ_DELAY": {
     "message": "Opóźnienie wyświetlania (ms)"
@@ -669,7 +669,7 @@
     "message": "Pełny ekran"
   },
   "HZ_CURSORHINTS": {
-    "message": "Pokaż wskazówki akcji kółka myszy"
+    "message": "Pokaż ikony działań kółka myszy obok kursora"
   },
   "HZ_DISPLAYMESSAGES": {
     "message": "Wyświetlaj komunikaty informacyjne"
@@ -1114,5 +1114,62 @@
   },
   "SC_EDITOR_ISSUES_SHARED": {
     "message": "Współdzielone ($1)"
+  },
+  "HZ_ENABLED_PAGE_RELOAD": {
+    "message": "Aktywuj do przeładowania strony"
+  },
+  "SIV_FULL_RULE": {
+    "message": "Rozwiń/zwiń regułę do pełnego widoku"
+  },
+  "SIV_TEST_REGEX": {
+    "message": "Testuj wyrażenie regularne"
+  },
+  "SIV_REGEX": {
+    "message": "Wyrażenie regularne"
+  },
+  "SIV_TEST_STRING": {
+    "message": "Ciągi testowe (jedno na wiersz)"
+  },
+  "SIV_TEST": {
+    "message": "Testuj"
+  },
+  "SIV_CLOSE": {
+    "message": "Zamknij"
+  },
+  "SIV_APPLY": {
+    "message": "Zastosuj"
+  },
+  "SIV_CANCEL": {
+    "message": "Anuluj"
+  },
+  "SIV_INVALID_REGEX": {
+    "message": "Nieprawidłowe wyrażenie regularne"
+  },
+  "SIV_MATCH": {
+    "message": "Dopasowanie"
+  },
+  "SIV_NO_MATCH": {
+    "message": "Brak dopasowania"
+  },
+  "SIV_MATCHED_TEXT": {
+    "message": "Dopasowany tekst"
+  },
+  "SIV_MATCHED_EMPTY": {
+    "message": "Dopasowany pusty ciąg"
+  },
+  "SIV_GROUP": {
+    "message": "Grupa"
+  },
+  "SIV_UNDEFINED": {
+    "message": "niezdefiniowane"
+  },
+  "EDIT_SITE_RULE": {
+    "message": "Edytuj regułę witryny..."
+  },
+  "HZ_CURSORHINTSONHOVERED": {
+    "message": "Pokazuj wskazówki kursora zamiast zmieniać kursor"
+  },
+  "SC_ACTION_EDIT_SITE_RULE": {
+    "message": "Edytuj regułę bieżącej witryny"
   }
 }

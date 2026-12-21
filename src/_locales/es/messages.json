@@ -57,13 +57,13 @@
     "message": "Deshabilitado"
   },
   "HZ_ENDIS_WHEN": {
-    "message": "al mantener pulsado"
+    "message": "al presionar"
   },
   "HZ_ENDIS_NONE": {
     "message": "nada"
   },
   "HZ_ENDIS_TIP": {
-    "message": "<b>Deshabilitado</b> al mantener pulsado <b>nada</b> - siempre habilitado.\n<b>Deshabilitado</b> al mantener pulsado (<b>tecla/botón</b>) - deshabilitar solo cuando la tecla o botón seleccionado este presionado, de lo contrario estará siempre habilitado.\n<b>Habilitado</b> al mantener pulsado <b>nada</b> - siempre deshabilitado.\n<b>Habilitado</b> al mantener pulsado (<b>tecla/botón</b>) - habilitado solo cuando la tecla o botón seleccionado este presionado, de lo contrario estará siempre deshabilitado."
+    "message": "<b>Deshabilitado</b> al presionar <b>nada</b> - siempre habilitado.\n<b>Deshabilitado</b> al presionar (<b>tecla/botón</b>) - deshabilitado solo mientras se mantiene pulsada la tecla o botón seleccionado, y habilitado en caso contrario.\n<b>Habilitado</b> al presionar <b>nada</b> - siempre deshabilitado.\n<b>Habilitado</b> al presionar (<b>tecla/botón</b>) - habilitado solo mientras se mantiene pulsada la tecla o botón modificador, y deshabilitado en caso contrario.\n<b>Habilitado hasta recargar la página</b> - funciona como <b>Habilitado</b> y cambia a <b>Deshabilitado</b> al presionar (<b>tecla/botón</b>) hasta que se recargue la página."
   },
   "HZ_DELAY": {
     "message": "Retraso para mostrar (ms)"
@@ -669,7 +669,7 @@
     "message": "Pantalla completa"
   },
   "HZ_CURSORHINTS": {
-    "message": "Mostrar sugerencias de acción de la rueda del ratón"
+    "message": "Mostrar iconos de acciones de la rueda cerca del cursor"
   },
   "HZ_DISPLAYMESSAGES": {
     "message": "Mostrar mensajes informativos"
@@ -1114,5 +1114,62 @@
   },
   "SC_EDITOR_ISSUES_SHARED": {
     "message": "Compartidos ($1)"
+  },
+  "HZ_ENABLED_PAGE_RELOAD": {
+    "message": "Habilitado hasta recargar la página"
+  },
+  "SIV_FULL_RULE": {
+    "message": "Expandir/contraer regla a toda la ventana"
+  },
+  "SIV_TEST_REGEX": {
+    "message": "Probar expresión regular"
+  },
+  "SIV_REGEX": {
+    "message": "Expresión regular"
+  },
+  "SIV_TEST_STRING": {
+    "message": "Cadenas de prueba (una por línea)"
+  },
+  "SIV_TEST": {
+    "message": "Probar"
+  },
+  "SIV_CLOSE": {
+    "message": "Cerrar"
+  },
+  "SIV_APPLY": {
+    "message": "Aplicar"
+  },
+  "SIV_CANCEL": {
+    "message": "Cancelar"
+  },
+  "SIV_INVALID_REGEX": {
+    "message": "Expresión regular no válida"
+  },
+  "SIV_MATCH": {
+    "message": "Coincidencia"
+  },
+  "SIV_NO_MATCH": {
+    "message": "Sin coincidencias"
+  },
+  "SIV_MATCHED_TEXT": {
+    "message": "Texto coincidente"
+  },
+  "SIV_MATCHED_EMPTY": {
+    "message": "Cadena vacía coincidente"
+  },
+  "SIV_GROUP": {
+    "message": "Grupo"
+  },
+  "SIV_UNDEFINED": {
+    "message": "indefinido"
+  },
+  "EDIT_SITE_RULE": {
+    "message": "Editar regla del sitio..."
+  },
+  "HZ_CURSORHINTSONHOVERED": {
+    "message": "Mostrar indicaciones del cursor en lugar de cambiar el cursor"
+  },
+  "SC_ACTION_EDIT_SITE_RULE": {
+    "message": "Editar la regla del sitio actual"
   }
 }

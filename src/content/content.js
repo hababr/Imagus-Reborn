@@ -61,6 +61,18 @@
         return cfg?.messages?.[msg] || msg;
     };
 
+    const isDisabled = function () {
+        return !!cfg && cfg.hz.deactivate === 1;
+    };
+
+    const enableUntilPageReload = function () {
+        if (!cfg || cfg.hz.deactivate !== 2 || !PVI.TRG)
+            return false;
+        cfg.hz.deactivate = 1;
+        PVI.freeze = false;
+        return true;
+    };
+
     const RESIZE_MODE = {
         FIT:      "fit",
         ORIG:     "orig",
@@ -494,7 +506,7 @@
 
     var releaseFreeze = function (e) {
         if (typeof PVI.freeze === "number") {
-            PVI.freeze = !cfg.hz.deactivate;
+            PVI.freeze = !isDisabled();
             return;
         }
         if (e.type === "mouseup") {
@@ -524,7 +536,7 @@
         const target = e.composedPath?.()[0];
 
         const isRightButton = e.button === 2;
-        const shouldFreeze = isRightButton && PVI.freeze && PVI.SRC !== undefined && !cfg.hz.deactivate;
+        let shouldFreeze = isRightButton && PVI.freeze && PVI.SRC !== undefined && !isDisabled();
 
         if (PVI.fireHide && PVI.state < 3 && !shouldFreeze) {
             PVI.m_over({ relatedTarget: PVI.TRG });
@@ -577,10 +589,10 @@
 
         if (!isRightButton) return;
         if (cfg.hz.actTrigger === "m2") {
+            if (enableUntilPageReload()) shouldFreeze = isDisabled();
             if (PVI.fireHide && shouldFreeze) {
                 PVI.SRC = { m2: PVI.SRC === null ? PVI.TRG.IMGS_c_resolved : PVI.SRC.m2 || PVI.SRC };
             }
-            PVI.freeze = cfg.hz.deactivate;
         } else if (PVI.keyup_freeze_on) {
             PVI.keyup_freeze();
             PVI.freeze = PVI.freeze ? 1 : 0;
@@ -629,7 +641,7 @@
                 (!PVI.fireHide || PVI.state > 2) &&
                 isCursorMoved &&
                 cfg.hz.actTrigger === "m2" &&
-                !cfg.hz.deactivate
+                !isDisabled()
             ) {
                 pdsp(e);
             }
@@ -1124,8 +1136,8 @@
                 i;
             if (!Array.isArray(s) || !(i = s.length) || typeof (s[0].link || s[0].img) !== "string") return;
             while (i--) {
-                if (s[i].link) s[i].link = RegExp(s[i].link, s[i].ci && s[i].ci & 1 ? "i" : "");
-                if (s[i].img) s[i].img = RegExp(s[i].img, s[i].ci && s[i].ci & 2 ? "i" : "");
+                if (s[i].link) s[i].link = RegExp(s[i].link, "i");
+                if (s[i].img) s[i].img = RegExp(s[i].img, "i");
             }
         },
 
@@ -1196,7 +1208,7 @@
             if (cfg.hz.hideIdleCursor >= 50) {
                 PVI.DIV.cursor_hide = function () {
                     PVI.CNT.style.cursor = "none";
-                    PVI.setCursorHint();
+                    PVI.setCursorHint(false);
                     PVI.timers.cursor_hide = null;
                 };
                 PVI.DIV.addEventListener("mousemove", function (e) {
@@ -2199,7 +2211,7 @@
             n = trg;
             do {
                 if (n.IMGS_caption || (n.title && (!trg.hasAttribute("src") || trg.src !== n.title))) trg.IMGS_caption = n.IMGS_caption || n.title;
-                if (i === 0 && (cfg.hz.deactivate || cfg.hz.actTrigger === "0")) trg.title = "";
+                if (i === 0 && (isDisabled() || cfg.hz.actTrigger === "0")) trg.title = "";
                 if (trg.IMGS_caption) break;
             } while (++i <= 5 && (n = n.parentNode) && n.nodeType === 1);
             if (!trg.IMGS_caption)
@@ -2950,7 +2962,7 @@
         },
         keyup_freeze: function (e) {
             if (!e || shortcut.key(e)[0] === cfg.hz.actTrigger) {
-                PVI.freeze = !cfg.hz.deactivate;
+                PVI.freeze = !isDisabled();
                 PVI.keyup_freeze_on = false;
                 win.removeEventListener("keyup", PVI.keyup_freeze, true);
             }
@@ -3057,9 +3069,9 @@
                 if (!e.repeat && PVI.fullZm && (e.shiftKey || e.altKey || e.ctrlKey)) PVI.m_move(e);
                 if (e.repeat || shortcut.key(e)[0] !== cfg.hz.actTrigger) return;
                 if (PVI.fireHide && PVI.state < 3)
-                    if (cfg.hz.deactivate) PVI.m_over({ relatedTarget: PVI.TRG });
+                    if (isDisabled()) PVI.m_over({ relatedTarget: PVI.TRG });
                     else PVI.load(PVI.SRC === null ? PVI.TRG.IMGS_c_resolved : PVI.SRC);
-                PVI.freeze = !!cfg.hz.deactivate;
+                enableUntilPageReload();
                 PVI.keyup_freeze_on = true;
                 win.addEventListener("keyup", PVI.keyup_freeze, true);
                 return;
@@ -3343,7 +3355,7 @@
                 PVI.lastScrollTRG = null;
                 return;
             }
-            if (PVI.freeze === true) PVI.freeze = !cfg.hz.deactivate;
+            if (PVI.freeze === true) PVI.freeze = !isDisabled();
             if (PVI.lastScrollTRG !== e.target) {
                 PVI.hideTime -= 1e3;
                 PVI.m_over(e);
@@ -3378,7 +3390,7 @@
             if (PVI.isVideo() && (
                 e?.ctrlKey ||
                 !PVI.TRG?.IMGS_album && !cfg.hz.scrollVideoWithCtrl && isScroll ||
-                target?.closest?.(".vjs-progress-control, .vjs-volume-panel")
+                target?.closest?.(".vjs-progress-control, .vjs-volume-panel") && !e?.shiftKey && !e?.altKey
             )) {
                 return 2;
             }
@@ -3547,8 +3559,10 @@
         },
 
         setCursorHint: function (e, target, state) {
-            if (!cfg?.hz?.cursorHints || e === false || target?.nodeName === 'IFRAME') {
+            const cursorHintsEnabled = state === "zoom" ? cfg?.hz?.cursorHintsOnHovered : cfg?.hz?.cursorHints;
+            if (!cursorHintsEnabled || e === false || target?.nodeName === 'IFRAME') {
                 PVI.CUR?.classList.remove("show");
+                if (PVI.CUR) PVI.CUR.textContent = "";
                 return;
             }
             PVI.create();
@@ -3558,6 +3572,7 @@
             const y = e?.clientY !== undefined ? e.clientY : PVI.y;
             if (x === undefined || y === undefined || x < 0 || x >= winW || y < 0 || y >= winH) {
                 PVI.CUR.classList.remove("show");
+                PVI.CUR.textContent = "";
                 return;
             }
 
@@ -3566,35 +3581,69 @@
             const isTrgHover = state === "zoom" || (!PVI.fullZm && PVI.lastTRGStyle.cursor !== null);
             if (!isTrgHover && PVI.state < 4 || target && win.getComputedStyle(target)?.cursor === "none") {
                 PVI.CUR.classList.remove("show");
+                PVI.CUR.textContent = "";
                 return;
             }
-            const curW = PVI.CUR.wh?.[0] || 26;
-            const curH = PVI.CUR.wh?.[1] || 26;
-            let curLeft = x + 14;
-            let curTop = y + 14;
-            if (curLeft + curW > winW) curLeft = x - curW - 6;
-            if (curTop + curH > winH) curTop = y - curH - 6;
-            PVI.CUR.style.left = curLeft + "px";
-            PVI.CUR.style.top = curTop + "px";
 
             if (isTrgHover && PVI.state < 4) {
-                PVI.CUR.classList.remove("scroll", "scroll-h");
-                PVI.CUR.classList.add("show", "zoom");
-                return;
+                PVI.CUR.classList.remove("scroll", "scroll-h", "zoom", "hover", "key");
+                if (cfg.hz.actTrigger === "m2" && !isDisabled()) {
+                    PVI.CUR.textContent = "";
+                    PVI.CUR.classList.add("mouse", "show");
+                } else {
+                    PVI.CUR.classList.remove("mouse");
+                    if (["shift", "ctrl", "alt"].includes(cfg.hz.actTrigger) && !isDisabled()) {
+                        PVI.CUR.textContent = cfg.hz.actTrigger[0].toUpperCase() + cfg.hz.actTrigger.slice(1);
+                        PVI.CUR.classList.add("key", "show");
+                    } else if (!PVI.CUR.classList.contains("hover")) {
+                        PVI.CUR.textContent = "";
+                        PVI.CUR.style.setProperty("--imagus-hover-duration", `${Math.max(cfg.hz.delay || 300, 50)}ms`);
+                        PVI.CUR.classList.add("hover");
+                    }
+                    if (!PVI.CUR.classList.contains("key")) PVI.CUR.classList.add("show");
+                }
+            } else {
+                const scroll = PVI.shouldScroll(e, target);
+                if (scroll === 0 && !PVI.fullZm) return;
+                const isControlBar = target?.closest?.(".imagus-sidebar, .vjs-control-bar") && !target?.closest?.(".vjs-progress-control, .vjs-volume-panel");
+                const isGallery = PVI.galleryState === 2 && PVI.GLR.contains(target) && !e.altKey;
+                const isDragging = PVI.DIV.classList.contains("dragging");
+
+                if (!isGallery && !isDragging && !isControlBar) {
+                    PVI.CUR.classList.remove("hover", "mouse", "key");
+                    PVI.CUR.textContent = "";
+                    PVI.CUR.classList.toggle("scroll", scroll === 1);
+                    PVI.CUR.classList.toggle("scroll-h", scroll === 2);
+                    PVI.CUR.classList.toggle("zoom", scroll === 0 && !!PVI.fullZm);
+                    PVI.CUR.classList.toggle("show", scroll > 0 || !!PVI.fullZm);
+                } else {
+                    PVI.CUR.classList.remove("show");
+                }
             }
 
-            const scroll = PVI.shouldScroll(e, target);
-            const isControlBar = target?.closest?.(".imagus-sidebar, .vjs-control-bar") && !target?.closest?.(".vjs-progress-control, .vjs-volume-panel");
-            const isGallery = PVI.galleryState === 2 && PVI.GLR.contains(target) && !e.altKey;
-            const isDragging = PVI.DIV.classList.contains("dragging");
-
-            if (!isGallery && !isDragging && !isControlBar) {
-                PVI.CUR.classList.toggle("scroll", scroll === 1);
-                PVI.CUR.classList.toggle("scroll-h", scroll === 2);
-                PVI.CUR.classList.toggle("zoom", scroll === 0 && !!PVI.fullZm);
-                PVI.CUR.classList.toggle("show", scroll > 0 || !!PVI.fullZm);
+            const largeHint = PVI.CUR.classList.contains("mouse") || PVI.CUR.classList.contains("hover") || PVI.CUR.classList.contains("key");
+            const curW = largeHint ? 26 : PVI.CUR.wh?.[0] || 18;
+            const curH = largeHint ? 26 : PVI.CUR.wh?.[1] || 32;
+            const rSide = winW - x;
+            const bSide = winH - y;
+            if (largeHint) {
+                let ldrLeft, ldrTop;
+                if (cfg.hz.placement === 1) {
+                    ldrLeft = cfg.hz.minPopupDistance;
+                    ldrTop = PVI.LDR.wh[1] / 2;
+                } else {
+                    ldrLeft = 13;
+                    ldrTop = y < bSide ? -13 : PVI.LDR.wh[1] + 13;
+                }
+                ldrLeft = x - (x < rSide ? -ldrLeft : PVI.LDR.wh[0] + ldrLeft);
+                ldrTop = y - ldrTop;
+                PVI.CUR.style.left = ldrLeft + (PVI.LDR.wh[0] - curW) / 2 + "px";
+                PVI.CUR.style.top = ldrTop + (PVI.LDR.wh[1] - curH) / 2 + "px";
             } else {
-                PVI.CUR.classList.remove("show");
+                const curLeft = x + curW + 20 <= winW ? x + 20 : x - curW - 10;
+                const curTop = Math.max(0, Math.min(y, winH - curH));
+                PVI.CUR.style.left = curLeft + "px";
+                PVI.CUR.style.top = curTop + "px";
             }
         },
 
@@ -3685,14 +3734,14 @@
         },
 
         m_over: function (e) {
-            if (cfg.hz.deactivate && (PVI.freeze || e[cfg._freezeTriggerEventKey]) || PVI.state < 0 ||
+            if (isDisabled() && (PVI.freeze || e[cfg._freezeTriggerEventKey]) || PVI.state < 0 ||
                 PVI.fullZm || doc.fullscreenElement && doc.fullscreenElement !== PVI.ROOT
             ) {
                 return;
             }
 
             var src, trg, cache;
-            var isFrozen = PVI.freeze && !cfg.hz.deactivate && !e[cfg._freezeTriggerEventKey];
+            var isFrozen = PVI.freeze && !isDisabled() && !e[cfg._freezeTriggerEventKey];
 
             if (e.target === PVI.ROOT) return;
 
@@ -3701,10 +3750,10 @@
                 // another element is a move like any other.
                 const isFromPopup = e.relatedTarget === PVI.ROOT || (e.relatedTarget || e).IMGS_;
                 if (e.target && (e.target.IMGS_ || (isFromPopup && e.target === PVI.TRG))) return;
-                // With the activation key released, a hover can only hide a shown pop-up, so a change
-                // under a still pointer (the pop-up resizing off it, say, or the page replacing the
-                // element there) leaves the pop-up alone.  Without a pop-up, the same change (the page
-                // scrolling, say) moves the hover mark to the element now under the pointer.
+                // A change under a still pointer (the page replacing the element there or sliding another one
+                // under it, or the pop-up resizing off it) leaves a pop-up alone, so it stays on what the user
+                // pointed at until the pointer moves.  Without a pop-up, the same change (e.g., the page
+                // scrolling) moves the hover mark to the element now under the pointer.
                 if (PVI.state > 2 && e.type === "mouseover" && e.clientX === PVI.x && e.clientY === PVI.y) return;
                 if (PVI.CAP) {
                     PVI.CAP.style.display = "none";
@@ -3788,7 +3837,7 @@
                     PVI.load(PVI.SRC);
                     return;
                 }
-                if (PVI.fireHide && PVI.state > 2 && (cfg.hz.waitHide || !cfg.hz.deactivate)) {
+                if (PVI.fireHide && PVI.state > 2 && (cfg.hz.waitHide || !isDisabled())) {
                     PVI.hide(e);
                     if (!PVI.anim.maxDelay && !PVI.iFrame) win.addEventListener("mousemove", PVI.m_move, true);
                     if (PVI.hideTime) PVI.hideTime = 0;
@@ -3797,7 +3846,7 @@
                 if (cfg.hz.markOnHovered && (isFrozen || cfg.hz.delay >= 25))
                     if (cfg.hz.markOnHovered === "cr" || cfg.hz.markOnHovered === "both") {
                         PVI.lastTRGStyle.cursor = trg.style.cursor;
-                        if (cfg.hz.cursorHints) {
+                        if (cfg.hz.cursorHintsOnHovered) {
                             PVI.setCursorHint(e, null, "zoom");
                         } else {
                             trg.style.cursor = "zoom-in";
@@ -3810,6 +3859,7 @@
                     clearTimeout(PVI.timers.resolver);
                     return;
                 }
+                enableUntilPageReload();
                 var delay = (PVI.state === 2 || PVI.hideTime) && cfg.hz.waitHide ? Math.max(PVI.anim.maxDelay, cfg.hz.delay) : cfg.hz.delay;
                 if (delay) PVI.timers.preview = setTimeout(PVI.load, delay);
                 else PVI.load(PVI.SRC);
@@ -3838,7 +3888,7 @@
                 }
                 return;
             }
-            if (!PVI.TRG || cfg.hz.markOnHovered !== "styled" && cfg.hz.markOnHovered !== "both") return;
+            if (!PVI.TRG || !PVI.TRG.isConnected || cfg.hz.markOnHovered !== "styled" && cfg.hz.markOnHovered !== "both") return;
             PVI.HVR.TRG = PVI.TRG;
             PVI.placeHVR();
             const style = win.getComputedStyle(PVI.TRG);
@@ -3892,7 +3942,7 @@
         },
 
         load: function (src) {
-            if ((cfg.hz.waitHide || !cfg.hz.deactivate) && PVI.anim.maxDelay && !PVI.iFrame) win.addEventListener("mousemove", PVI.m_move, true);
+            if ((cfg.hz.waitHide || !isDisabled()) && PVI.anim.maxDelay && !PVI.iFrame) win.addEventListener("mousemove", PVI.m_move, true);
             if (!PVI.TRG) return;
             if (src === undefined) src = (cfg.hz.delayOnIdle && PVI.TRG.IMGS_c_resolved) || PVI.SRC;
             if (PVI.SRC !== undefined) PVI.SRC = undefined;
@@ -4035,7 +4085,7 @@
             }
             PVI.setCursorHint(e);
             savePointerPos(e);
-            if (PVI.freeze && !cfg.hz.deactivate && !e[cfg._freezeTriggerEventKey]) return;
+            if (PVI.freeze && !isDisabled() && !e[cfg._freezeTriggerEventKey]) return;
             if (PVI.state < 3) {
                 if (cfg.hz.delayOnIdle && PVI.fireHide !== 1 && PVI.state < 2) {
                     if (PVI.timers.resolver) clearTimeout(PVI.timers.resolver);
@@ -4488,11 +4538,11 @@
                         return;
                     }
                     cfg = e.prefs;
-                    if (cfg && !cfg.hz.deactivate && cfg.hz.actTrigger === "0") cfg = null;
+                    if (cfg && !isDisabled() && cfg.hz.actTrigger === "0") cfg = null;
                     if (e.disabled) {
                         PVI.setState(-1, true);
                     }
-                    PVI.freeze = !cfg.hz.deactivate;
+                    PVI.freeze = !isDisabled();
                     cfg._freezeTriggerEventKey = cfg.hz.actTrigger.toLowerCase() + "Key";
                     PVI.convertSieveRegexes();
                     PVI.loadKeymap();
