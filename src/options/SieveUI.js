@@ -595,6 +595,8 @@ var sieve_sec,
                     (!e.clientY || Math.abs(SieveUI.lastXY[1] - e.clientY) < 4)
                 ) {
                     e.target.parentNode.classList.toggle("opened");
+                    e.target.parentNode.classList.remove("fullscreen");
+                    document.documentElement.classList.remove("sieve-fullscreen");
                     if (!e.target.nextElementSibling.textContent) SieveUI.genData(e.target.parentNode);
                 }
 
