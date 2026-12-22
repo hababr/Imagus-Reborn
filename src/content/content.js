@@ -1839,6 +1839,7 @@
                     ).bind(PVI);
                 } catch (ex) {
                     console.error(cfg.app?.name + ": " + param + " - " + ex.message);
+                    if (cfg.hz.debugRules) PVI.showMsg("❌ " + ex.message);
                     return false;
                 }
             }
