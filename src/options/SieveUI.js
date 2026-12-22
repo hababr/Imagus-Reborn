@@ -33,7 +33,10 @@ var sieve_sec,
                     e.preventDefault();
                     SieveUI.search();
                     var visibles = document.querySelectorAll("#sieve_container > div:not(.hidden)");
-                    if (visibles.length > 0) {
+                    if (visibles.length === 1) {
+                        visibles[0].classList.toggle("opened");
+                        if (!visibles[0].querySelector(":scope > .action_buttons")) SieveUI.genData(visibles[0]);
+                    } else if (visibles.length > 1) {
                         visibles[0].querySelector(':scope > [data-action="rule"]')?.click();
                     }
                     return;
@@ -299,7 +302,7 @@ var sieve_sec,
                 if (!ignore_dupes && !opt_name && !hasMatch) {
                     rules[i].classList.remove("hidden");
                     rules[i].classList.add("opened");
-                    if (!rules[i].lastElementChild.textContent) SieveUI.genData(rules[i]);
+                    if (!rules[i].querySelector(":scope > .action_buttons")) SieveUI.genData(rules[i]);
                     rules[i].scrollIntoView({ block: "center" });
                     alert(_("SIV_ERR_EMPTYRULE"));
                     rule.contentEditable = true;
@@ -348,7 +351,7 @@ var sieve_sec,
                     } else if (!ignore_dupes) {
                         rules[i].classList.remove("hidden");
                         rules[i].classList.add("opened");
-                        if (!rules[i].lastElementChild.textContent) SieveUI.genData(rules[i]);
+                        if (!rules[i].querySelector(":scope > .action_buttons")) SieveUI.genData(rules[i]);
                         rules[i].scrollIntoView({ block: "center" });
                         alert(_("SIV_ERR_MISSINGFIELDS"));
                         return null;
@@ -433,8 +436,9 @@ var sieve_sec,
             }
         },
         genData: function (container, data) {
+            if (container.querySelector(":scope > .action_buttons")) return;
             ++this.cntr;
-            var vals = container.lastChild,
+            var vals = container.querySelector(":scope > [data-form]"),
                 c = "[" + this.cntr + "]",
                 sd = data || this.sieve[container.rule] || {};
 
@@ -746,7 +750,7 @@ var sieve_sec,
                     e.target.parentNode.classList.toggle("opened");
                     e.target.parentNode.classList.remove("fullscreen");
                     document.documentElement.classList.remove("sieve-fullscreen");
-                    if (!e.target.nextElementSibling.textContent) SieveUI.genData(e.target.parentNode);
+                    if (!e.target.parentNode.querySelector(":scope > .action_buttons")) SieveUI.genData(e.target.parentNode);
                 }
 
             } else if (action === "delete") {
@@ -1315,7 +1319,7 @@ var sieve_sec,
             const rule = visibleRules[0];
             if (!rule.classList.contains("opened")) {
                 rule.classList.add("opened");
-                if (!rule.lastElementChild.textContent) this.genData(rule);
+                if (!rule.querySelector(":scope > .action_buttons")) this.genData(rule);
             }
             if (expand) this.toggleFullscreen(rule, true);
         },
