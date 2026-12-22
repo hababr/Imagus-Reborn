@@ -195,6 +195,13 @@
                 }
             });
         }
+
+        let s = win.getComputedStyle(PVI.CUR);
+        PVI.wh.curW = parseInt(s.width, 10) || PVI.wh.curW;
+        PVI.wh.curH = parseInt(s.height, 10) || PVI.wh.curH;
+        s = win.getComputedStyle(PVI.LDR);
+        PVI.wh.ldrW = parseInt(s.width, 10) || PVI.wh.ldrW;
+        PVI.wh.ldrH = parseInt(s.height, 10) || PVI.wh.ldrH;
     }
 
     // Mirrors the picture; a video mirrors inside its player, so the controls stay readable.
@@ -1092,6 +1099,10 @@
         timers: {},
         resolving: [],
         lastTRGStyle: { cursor: null, outline: null },
+        wh: {
+            ldrW: 38, ldrH: 38,
+            curW: 38, curH: 38,
+        },
         iFrame: undefined,
 
         /* state
@@ -1141,7 +1152,7 @@
             }
         },
 
-        create: async function () {
+        create: function () {
             if (PVI.DIV || PVI.state < 0) return;
 
             PVI.ROOT = doc.createElement("div");
@@ -1164,24 +1175,11 @@
             PVI.POSTVIEW = doc.createElement("div");
             PVI.DIV.IMGS_ = PVI.DIV.IMGS_c = PVI.VID.IMGS_ = PVI.VID.IMGS_c = PVI.IMG.IMGS_ = PVI.IMG.IMGS_c = true;
 
-            await injectCss("content/styles.css")
-            await injectCss("", cfg.hz.customCss);
-
             PVI.DIV.id = "imagus-popup";
             if (!cfg.hz.displayMessages) PVI.DIV.classList.add("no-messages");
             if (!cfg.hz.useAnimations) PVI.DIV.classList.add("no-animations");
             PVI.DIV.curdeg = 0;
 
-            var onLDRLoad = function () {
-                this.removeEventListener("load", onLDRLoad, false);
-                onLDRLoad = null;
-                var x = win.getComputedStyle(this);
-                this.wh = [
-                    x.width ? parseInt(x.width, 10) : this.naturalWidth || this.wh[0],
-                    x.height ? parseInt(x.height, 10) : this.naturalHeight || this.wh[1],
-                ];
-            };
-            PVI.LDR.addEventListener("load", onLDRLoad, false);
             PVI.LDR.alt = "";
             PVI.LDR.id = "imagus-loader";
             PVI.LDR.draggable = false;
@@ -1243,14 +1241,14 @@
             docEl.appendChild(PVI.DIV);
             docEl.appendChild(PVI.CUR);
 
-            x = win.getComputedStyle(PVI.CUR);
-            PVI.CUR.wh = [parseInt(x.width, 10) || 26, parseInt(x.height, 10) || 26];
-            x = win.getComputedStyle(PVI.LDR);
-            PVI.LDR.wh = [parseInt(x.width, 10) || 26, parseInt(x.height, 10) || 26];
+            injectCss("content/styles.css")
+            .then(() => {
+                injectCss("", cfg.hz.customCss);
+                computeStyles();
+                PVI.createCAP();
+            })
+            .catch(e => console.error(e));
 
-            computeStyles();
-
-            PVI.createCAP();
             if (doc.querySelector("embed, object")) {
                 PVI.DIV.insertBefore(doc.createElement("iframe"), PVI.DIV.firstElementChild);
                 PVI.DIV.firstChild.style.cssText = "z-index: -1; width: 100%; height: 100%; position: absolute; left: 0; top: 0; border: 0";
@@ -2430,12 +2428,12 @@
             } else {
                 if (cfg.hz.placement === 1) {
                     left = cfg.hz.minPopupDistance;
-                    top = PVI.LDR.wh[1] / 2;
+                    top = PVI.wh.ldrH / 2;
                 } else {
                     left = 13;
-                    top = y < bSide ? -13 : PVI.LDR.wh[1] + 13;
+                    top = y < bSide ? -13 : PVI.wh.ldrH + 13;
                 }
-                left = x - (x < rSide ? -left : PVI.LDR.wh[0] + left);
+                left = x - (x < rSide ? -left : PVI.wh.ldrW + left);
                 top = y - top;
             }
             if (left !== undefined) {
@@ -3572,7 +3570,6 @@
             const y = e?.clientY !== undefined ? e.clientY : PVI.y;
             if (x === undefined || y === undefined || x < 0 || x >= winW || y < 0 || y >= winH) {
                 PVI.CUR.classList.remove("show");
-                PVI.CUR.textContent = "";
                 return;
             }
 
@@ -3581,22 +3578,19 @@
             const isTrgHover = state === "zoom" || (!PVI.fullZm && PVI.lastTRGStyle.cursor !== null);
             if (!isTrgHover && PVI.state < 4 || target && win.getComputedStyle(target)?.cursor === "none") {
                 PVI.CUR.classList.remove("show");
-                PVI.CUR.textContent = "";
                 return;
             }
 
             if (isTrgHover && PVI.state < 4) {
                 PVI.CUR.classList.remove("scroll", "scroll-h", "zoom", "hover", "key");
                 if (cfg.hz.actTrigger === "m2" && !isDisabled()) {
-                    PVI.CUR.textContent = "";
                     PVI.CUR.classList.add("mouse", "show");
                 } else {
                     PVI.CUR.classList.remove("mouse");
                     if (["shift", "ctrl", "alt"].includes(cfg.hz.actTrigger) && !isDisabled()) {
-                        PVI.CUR.textContent = cfg.hz.actTrigger[0].toUpperCase() + cfg.hz.actTrigger.slice(1);
+                        PVI.CUR.dataset.content = cfg.hz.actTrigger[0].toUpperCase() + cfg.hz.actTrigger.slice(1);
                         PVI.CUR.classList.add("key", "show");
                     } else if (!PVI.CUR.classList.contains("hover")) {
-                        PVI.CUR.textContent = "";
                         PVI.CUR.style.setProperty("--imagus-hover-duration", `${Math.max(cfg.hz.delay || 300, 50)}ms`);
                         PVI.CUR.classList.add("hover");
                     }
@@ -3611,7 +3605,6 @@
 
                 if (!isGallery && !isDragging && !isControlBar) {
                     PVI.CUR.classList.remove("hover", "mouse", "key");
-                    PVI.CUR.textContent = "";
                     PVI.CUR.classList.toggle("scroll", scroll === 1);
                     PVI.CUR.classList.toggle("scroll-h", scroll === 2);
                     PVI.CUR.classList.toggle("zoom", scroll === 0 && !!PVI.fullZm);
@@ -3621,29 +3614,26 @@
                 }
             }
 
-            const largeHint = PVI.CUR.classList.contains("mouse") || PVI.CUR.classList.contains("hover") || PVI.CUR.classList.contains("key");
-            const curW = largeHint ? 26 : PVI.CUR.wh?.[0] || 18;
-            const curH = largeHint ? 26 : PVI.CUR.wh?.[1] || 32;
+            const hoverHint = PVI.CUR.classList.contains("mouse") || PVI.CUR.classList.contains("hover") || PVI.CUR.classList.contains("key");
             const rSide = winW - x;
             const bSide = winH - y;
-            if (largeHint) {
-                let ldrLeft, ldrTop;
+            if (hoverHint) {
+                // we to align centers of the hint and the loader
+                let left, top;
                 if (cfg.hz.placement === 1) {
-                    ldrLeft = cfg.hz.minPopupDistance;
-                    ldrTop = PVI.LDR.wh[1] / 2;
+                    left = cfg.hz.minPopupDistance;
+                    top = PVI.wh.ldrH / 2;
                 } else {
-                    ldrLeft = 13;
-                    ldrTop = y < bSide ? -13 : PVI.LDR.wh[1] + 13;
+                    left = 13;
+                    top = y < bSide ? -13 : PVI.wh.ldrH + 13;
                 }
-                ldrLeft = x - (x < rSide ? -ldrLeft : PVI.LDR.wh[0] + ldrLeft);
-                ldrTop = y - ldrTop;
-                PVI.CUR.style.left = ldrLeft + (PVI.LDR.wh[0] - curW) / 2 + "px";
-                PVI.CUR.style.top = ldrTop + (PVI.LDR.wh[1] - curH) / 2 + "px";
+                left = x - (x < rSide ? -left : PVI.wh.ldrW + left);
+                top = y - top;
+                PVI.CUR.style.left = left + (PVI.wh.ldrW - PVI.wh.curW) / 2 + "px";
+                PVI.CUR.style.top = top + (PVI.wh.ldrH - PVI.wh.curH) / 2 + "px";
             } else {
-                const curLeft = x + curW + 20 <= winW ? x + 20 : x - curW - 10;
-                const curTop = Math.max(0, Math.min(y, winH - curH));
-                PVI.CUR.style.left = curLeft + "px";
-                PVI.CUR.style.top = curTop + "px";
+                PVI.CUR.style.left = (x + PVI.wh.curW + 10 <= winW ? x + 10 : x - PVI.wh.curW - 0) + "px";
+                PVI.CUR.style.top = Math.max(0, Math.min(y, winH - PVI.wh.curH)) + "px";
             }
         },
 
@@ -4049,8 +4039,8 @@
                         w += PVI.DBOX["hpb"];
                         h += PVI.DBOX["wpb"];
                     } else {
-                        w = PVI.LDR.wh[0];
-                        h = PVI.LDR.wh[1];
+                        w = PVI.wh.ldrW;
+                        h = PVI.wh.ldrH;
                     }
                     let shift = 0;
                     if (rot) {
@@ -4521,7 +4511,7 @@
                 PVI.setState(0, true);
                 if (PVI.ROOT) {
                     doc.documentElement.removeChild(PVI.ROOT);
-                    PVI.ROOT = PVI.BOX = PVI.DIV = PVI.HVR = PVI.CNT = PVI.VID = PVI.VIDEOJS = PVI.IMG = PVI.CAP = PVI.TRG = PVI.CUR =
+                    PVI.ROOT = PVI.BOX = PVI.DIV = PVI.LDR = PVI.HVR = PVI.CNT = PVI.VID = PVI.VIDEOJS = PVI.IMG = PVI.CAP = PVI.TRG = PVI.CUR =
                         PVI.PREVIEW = PVI.POSTVIEW = null;
                 }
                 PVI.lastScrollTRG = null;
