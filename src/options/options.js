@@ -880,6 +880,10 @@ window.addEventListener(
         });
 
         setTimeout(checkUserScripts, 500);
+
+        // save screen to use later to position popups
+        const { availLeft, availTop, availWidth, availHeight } = window.screen;
+        chrome.storage.local.set({ screen: { availLeft, availTop, availWidth, availHeight } });
     },
     false
 );

@@ -234,7 +234,7 @@ async function toggleIgnoreElementMenu(enabled) {
     }
 }
 
-function openEditSiteRule(tabUrl) {
+async function openEditSiteRule(tabUrl) {
     let domain = "";
     try {
         const hostname = new URL(tabUrl).hostname.toLowerCase().replace(/\.+$/, "");
@@ -245,7 +245,14 @@ function openEditSiteRule(tabUrl) {
     if (domain) {
         url += `?filter=${encodeURIComponent(domain)}&expand=1`;
     }
-    chrome.windows.create({ type: "popup", url });
+    const { screen } = await chrome.storage.local.get("screen");
+    const pos = screen ? {
+        left: screen.availLeft + Math.round(screen.availWidth / 2),
+        top: screen.availTop,
+        width: Math.round(screen.availWidth / 2),
+        height: screen.availHeight
+    } : {};
+    chrome.windows.create({ type: "popup", url, ...pos });
 }
 
 async function updatePrefs(prefs, callback) {
