@@ -149,7 +149,8 @@ var ImprtHandler = function (caption, data_handler, hide_opts) {
         if (importer.data_handler(data, options) === false) color_trans(button, "red");
         else {
             importer.visible(false);
-            $("save_button").classList.add("alert");
+            input_changes["import_data"] = true;
+            syncSaveAlert();
         }
     };
     importer.readfile = function (file) {
@@ -261,6 +262,7 @@ var color_text_input = function (e) {
 
 var color_change = function () {
     this.nextElementSibling.value = this.value;
+    onValueChange({ target: this.nextElementSibling });
 };
 
 var setDefault = function (query) {
@@ -335,7 +337,7 @@ var load = function () {
                         } else {
                             e.target.valueAsNumber -= 1;
                         }
-                        e.target.dispatchEvent(new Event('change', { bubbles: true }));
+                        e.target.dispatchEvent(new Event('input', { bubbles: true }));
                         fill_output(e);
                         e.preventDefault();
                         e.stopPropagation();
@@ -357,7 +359,11 @@ var save = async function () {
     var prefs = {};
     var rgxNewLine = /[\r\n]+/;
     var rgxGrant = /^(?:(;.+)|([!~]{1,2}):(.+))/;
-    if (SieveUI.loaded) prefs.sieve = JSON.stringify(SieveUI.prepareRules());
+    if (SieveUI.loaded) {
+        const preparedSieve = SieveUI.prepareRules();
+        if (!preparedSieve) return false;
+        prefs.sieve = JSON.stringify(preparedSieve);
+    }
     for (i = 0; i < fields.length; ++i) {
         fld = fields[i];
         if (fld.readOnly) continue;
@@ -406,10 +412,21 @@ var save = async function () {
 
     await chrome.runtime.sendMessage({ cmd: "savePrefs", prefs: prefs });
     await readCfg();
+    if (SieveUI.loaded && prefs.sieve) {
+        SieveUI.sieve = JSON.parse(prefs.sieve);
+        document.querySelectorAll("#sieve_container > div").forEach(ruleNode => {
+            const nameEl = ruleNode.querySelector(':scope > [data-action="rule"]');
+            const currentName = (nameEl?.textContent || "").trim();
+            if (currentName) ruleNode.rule = currentName;
+            delete ruleNode.dataset.newRule;
+            delete ruleNode.dataset.origRule;
+        });
+    }
     ShortcutEditor.load(cfg.keybindings);
     applyCustomCssOptions();
     updateSavedValues();
     if ($("options_search").value.trim()) optionsPageSearch();
+    return true;
 };
 
 var download = function (data, filename, exportAsText) {
@@ -442,30 +459,48 @@ var prefs = function (data, options, ev) {
     download(JSON.stringify(data, null, 2), app.name + "-conf.json", ev.ctrlKey);
 };
 
-function onValueChange (e) {
+function hasUnsavedChanges() {
+    return Object.keys(input_changes).length > 0;
+}
+
+function syncSaveAlert() {
+    $("save_button").classList.toggle("alert", hasUnsavedChanges());
+}
+
+function getFieldValue(el) {
+    if (el.classList.contains("ace_text-input")) {
+        return el.parentElement?.env?.editor?.getValue() ?? "";
+    }
+    return el.value;
+}
+
+function onValueChange(e) {
     if (e.stopPropagation) e.stopPropagation();
-    var t = e.target;
-    if (t.id === 'sieve_search' || t.id === 'options_search') return;
+    const t = e.target;
+    if (!t || t.id === "sieve_search" || t.id === "options_search") return;
     if (t.closest?.("#shortcut_editor")) return;
+    if (t.closest?.("#sieve_container > div")) {
+        SieveUI.syncRuleDirty(t.closest("#sieve_container > div"));
+        return;
+    }
 
     const id = t.id || t.name || t.dataset.id;
     if (!id) return;
 
-    let value;
-    if (t.classList.contains('ace_text-input')) {
-        value = t.parentElement?.env?.editor?.getValue();
-    } else if (t.type !== 'checkbox') {
-        value = typeof t.value === "string" ? t.value.trim() : t.value;
-    }
-
-    if (value !== undefined && t.defValue !== undefined && t.defValue != value ||
-        t.defChecked !== undefined && t.defChecked !== t.checked
-    ) {
-        input_changes[id] = true;
+    if (t.type === "checkbox") {
+        const baseline = t.defChecked !== undefined ? t.defChecked : false;
+        if (baseline !== t.checked) input_changes[id] = true;
+        else delete input_changes[id];
     } else {
-        delete input_changes[id];
+        const value = getFieldValue(t);
+        const baseline = t.defValue !== undefined ? String(t.defValue) : "";
+        if (value !== undefined && String(value) !== baseline) input_changes[id] = true;
+        else delete input_changes[id];
     }
-    $("save_button").classList.toggle("alert", !!Object.keys(input_changes).length);
+    if (!Object.keys(input_changes).some(k => k !== "form_reset")) {
+        delete input_changes["form_reset"];
+    }
+    syncSaveAlert();
 }
 
 function applyCustomCssOptions() {
@@ -489,18 +524,18 @@ function updateSavedValues() {
     input_changes = {};
     const elements = document.querySelectorAll("input, textarea, select");
     for (const el of elements) {
-        if(el.matches('input[type="checkbox"]')) {
+        if (el.matches('input[type="checkbox"]')) {
             el.defChecked = !!el.checked;
         } else {
-            let value;
-            if (el.matches('textarea.ace_text-input')) {
-                value = el.parentElement?.env?.editor?.getValue();
-            } else {
-                value = el.value;
-            }
-            el.defValue = value;
+            el.defValue = getFieldValue(el);
         }
     }
+    if (typeof SieveUI !== "undefined" && SieveUI.loaded) {
+        document.querySelectorAll("#sieve_container > div").forEach(ruleNode => {
+            delete ruleNode.dataset.newRule;
+        });
+    }
+    syncSaveAlert();
 }
 
 function optionsPageSearch() {
@@ -721,7 +756,7 @@ window.addEventListener(
                 if (e.ctrlKey) {
                     e.preventDefault();
                     setDefault(t);
-                    document.forms[0].onchange({ target: t });
+                    onValueChange({ target: t });
                 } else if (e.shiftKey && t.name.indexOf("_") > -1) {
                     e.preventDefault();
                     t = t.name.split("_");
@@ -736,7 +771,8 @@ window.addEventListener(
             },
             false
         );
-        document.forms[0].onchange = onValueChange;
+        document.forms[0].addEventListener("input", onValueChange);
+        document.forms[0].addEventListener("change", onValueChange);
         var reset_button = $("reset_button");
         reset_button.reset = function () {
             delete reset_button.pending;
@@ -757,6 +793,7 @@ window.addEventListener(
                     reset_button.style.color = e;
                     reset_button.nextElementSibling.style.color = "#e03c00";
                     input_changes["form_reset"] = true;
+                    syncSaveAlert();
                     setTimeout(function () {
                         [].forEach.call(document.querySelectorAll('output + input[type="range"]') || [], fill_output);
                     }, 15);
@@ -772,7 +809,7 @@ window.addEventListener(
             "click",
             async function (e) {
                 e.preventDefault();
-                await save();
+                if ((await save()) === false) return;
                 color_trans(this, "green");
                 e.target.classList.remove("alert");
                 chrome.runtime.sendMessage({ cmd: "deinit_tabs" });
@@ -824,6 +861,7 @@ window.addEventListener(
         load();
         ShortcutEditor.init($("shortcut_editor"));
         ShortcutEditor.load(cfg.keybindings);
+        updateSavedValues();
         $("hz_singleArrowTimeJumpInAlbum").addEventListener("change", ShortcutEditor.render);
         document.querySelector('[name="hz_actTrigger"]').addEventListener("change", ShortcutEditor.render);
         applyCustomCssOptions();
@@ -894,6 +932,13 @@ document.addEventListener("keydown", function (e) {
         $("save_button").click();
     }
 }, true);
+
+window.addEventListener("beforeunload", function (e) {
+    if (hasUnsavedChanges()) {
+        e.preventDefault();
+        e.returnValue = "";
+    }
+});
 
 async function checkUserScripts() {
     try {

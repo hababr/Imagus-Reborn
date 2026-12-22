@@ -341,6 +341,12 @@
   "SIV_LOCALALERT": {
     "message": "Load the default Sieve?"
   },
+  "SIV_ERR_EMPTYRULE": {
+    "message": "Save failed — rule is missing: Name, Link or Img."
+  },
+  "SIV_ERR_MISSINGFIELDS": {
+    "message": "Save failed — rule is missing: Link or Img."
+  },
   "SIV_ERR_EMPTYNAME": {
     "message": "Rule name cannot be empty!"
   },
