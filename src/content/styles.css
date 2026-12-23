@@ -176,8 +176,10 @@
     opacity: 1;
     display: block;
 }
-#imagus-cursor.hover::after {
+#imagus-cursor.hover {
     animation: rotate calc(var(--imagus-hover-duration) * 2) cubic-bezier(0.5, 0, 1, 0.5);
+}
+#imagus-cursor.hover::after {
     width: 26px;
     height: 26px;
     border-radius: 50%;
@@ -718,8 +720,6 @@ div:hover > #imagus-toolbar:hover {
 
 #imagus-popup.no-animations,
 #imagus-popup.no-animations ~ *,
-#imagus-popup.no-animations *::before,
-#imagus-popup.no-animations *::after,
 #imagus-popup.no-animations * {
     animation: none !important;
     transition: none !important;
