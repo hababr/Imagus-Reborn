@@ -387,7 +387,13 @@ var save = async function () {
                     if (grant[1]) {
                         grant[1] = grant[1].trim();
                         host = { op: ";", txt: grant[1].substr(1) };
-                    } else host = { op: grant[2], url: grant[3].trim() };
+                    } else {
+                        if (grant[2].length === 2) {
+                            // check if regex is valid, let it throw
+                            new RegExp(grant[3].trim(), "i");
+                        }
+                        host = { op: grant[2], url: grant[3].trim() };
+                    }
                     parsed.push(host);
                 }
             }
@@ -410,7 +416,10 @@ var save = async function () {
     }
     prefs.keybindings = ShortcutEditor.getOverrides();
 
-    await chrome.runtime.sendMessage({ cmd: "savePrefs", prefs: prefs });
+    const saveRes = await chrome.runtime.sendMessage({ cmd: "savePrefs", prefs: prefs });
+    if (saveRes?.error) {
+        throw new Error(saveRes.error);
+    }
     await readCfg();
     if (SieveUI.loaded && prefs.sieve) {
         SieveUI.sieve = JSON.parse(prefs.sieve);
@@ -809,7 +818,12 @@ window.addEventListener(
             "click",
             async function (e) {
                 e.preventDefault();
-                if ((await save()) === false) return;
+                try {
+                    if ((await save()) === false) return;
+                } catch (error) {
+                    alert(error.message || error.toString());
+                    return;
+                }
                 color_trans(this, "green");
                 e.target.classList.remove("alert");
                 chrome.runtime.sendMessage({ cmd: "deinit_tabs" });

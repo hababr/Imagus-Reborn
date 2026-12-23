@@ -408,7 +408,9 @@ function onMessage(message, sender, sendResponse) {
                 });
             break;
         case "savePrefs":
-            updatePrefs(msg.prefs, context.postMessage);
+            updatePrefs(msg.prefs)
+            .then(context.postMessage)
+            .catch(error => context.postMessage({ error: error.message || error.toString() }));
             break;
         case "update_sieve":
             updateSieve(msg.local).then(context.postMessage);
