@@ -1158,9 +1158,9 @@
             PVI.ROOT = doc.createElement("div");
             PVI.ROOT.classList.add("imagus");
             PVI.ROOT.attachShadow({ mode: "open" });
+            PVI.ROOT.style.display = "none";
             doc.documentElement.appendChild(PVI.ROOT);
 
-            var x, y, z, p;
             PVI.HLP = doc.createElement("a");
             PVI.DIV = doc.createElement("div");
             PVI.VID = doc.createElement("video");
@@ -1246,6 +1246,7 @@
                 injectCss("", cfg.hz.customCss);
                 computeStyles();
                 PVI.createCAP();
+                PVI.ROOT.style.display = "";
             })
             .catch(e => console.error(e));
 
