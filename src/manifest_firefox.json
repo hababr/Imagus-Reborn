@@ -45,6 +45,7 @@
 			"lib/acorn.min.js",
 			"common/keybindings.js",
 			"common/keybindings-legacy.js",
+			"common/grants.js",
 			"background/async_transform.js",
 			"background/service.js"
 		]

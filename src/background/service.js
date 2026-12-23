@@ -788,6 +788,7 @@ async function doRegisterContentScripts() {
                     { file: "common/app.js" },
                     { file: "common/keybindings.js" },
                     { file: "common/keybindings-legacy.js" }, // LEGACY-KEYS
+                    { file: "common/grants.js" },
                     { file: "content/content.js" },
                 ],
             },
@@ -939,17 +940,7 @@ function openUrl(msg, sender) {
 
 // check if Imagus is disabled on the given URL
 function grantsIsBlocked(url) {
-    if (!url || !cachedPrefs.grants) return false;
-
-    let blocked = false;
-    for (let i = 0, len = cachedPrefs.grants.length; i < len; ++i) {
-        let grant = cachedPrefs.grants[i];
-        if (grant.url === "*" || (grant.op[1] && grant.url.test(url)) || url.indexOf(grant.url) > -1) {
-            blocked = grant.op[0] === "!";
-        }
-    }
-
-    return blocked;
+    return Grants.isBlocked(url, cachedPrefs.grants);
 }
 
 // disable Imagus on an elements with the given URL
