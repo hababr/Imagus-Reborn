@@ -427,10 +427,7 @@
         function checkUrl(url) {
             for (const g of cfg.grantUrls) {
                 try {
-                    if (g.op[1] && typeof g.url === "string") {
-                        g.url = new RegExp(g.url, "i");
-                    }
-                    if (g.op[0] === "!" && (typeof g.url.test === "function" ? g.url.test(url) : url.includes(g.url))) {
+                    if (g.op[0] === "!" && Grants.matches(url, g)) {
                         console.log(`Imagus ignore element with url: ${url}`);
                         return true;
                     }
