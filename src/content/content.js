@@ -2281,6 +2281,10 @@
                     win.requestAnimationFrame(PVI.fzEnable);
                 }
                 PVI.DIV.classList.toggle("album", !!PVI.TRG?.IMGS_album);
+                if (PVI.TRG?.title) {
+                    PVI.TRG.IMGS_title = PVI.TRG.title;
+                    PVI.TRG.title = "";
+                }
             }
             var x = PVI.x;
             var y = PVI.y;
@@ -3784,6 +3788,10 @@
                             PVI.timers.no_anim_in_album = null;
                             PVI.DIV.style.transition = PVI.anim.css;
                         }
+                    if (PVI.TRG?.IMGS_title) {
+                        PVI.TRG.title = PVI.TRG.IMGS_title;
+                        PVI.TRG.IMGS_title = null;
+                    }
                     PVI.TRG = null;
                 }
                 if (PVI.hideTime === 0 && PVI.state < 3) PVI.hideTime = Date.now();
