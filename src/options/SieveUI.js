@@ -409,6 +409,7 @@ var sieve_sec,
                             break;
                     }
                 }
+                rule.ci = 3; // for backward compatibility
                 if (!ignore_dupes) {
                     const missing = [];
                     if (!(rule.link || rule.img)) missing.push("Link or Img");
