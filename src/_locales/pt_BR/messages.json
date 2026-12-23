@@ -1171,5 +1171,11 @@
   },
   "SC_ACTION_EDIT_SITE_RULE": {
     "message": "Editar regra do site atual"
+  },
+  "SIV_ERR_EMPTYRULE": {
+    "message": "Falha ao salvar — faltam na regra: Nome, Link ou Imagem."
+  },
+  "SIV_ERR_MISSINGFIELDS": {
+    "message": "Falha ao salvar — faltam na regra: Link ou Imagem."
   }
 }

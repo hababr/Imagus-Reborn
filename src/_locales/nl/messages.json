@@ -1171,5 +1171,11 @@
   },
   "SC_ACTION_EDIT_SITE_RULE": {
     "message": "Huidige website-regel bewerken"
+  },
+  "SIV_ERR_EMPTYRULE": {
+    "message": "Opslaan mislukt — in de regel ontbreekt: Naam, Link of Afbeelding."
+  },
+  "SIV_ERR_MISSINGFIELDS": {
+    "message": "Opslaan mislukt — in de regel ontbreekt: Link of Afbeelding."
   }
 }

@@ -1171,5 +1171,11 @@
   },
   "SC_ACTION_EDIT_SITE_RULE": {
     "message": "Aktuelle Website-Regel bearbeiten"
+  },
+  "SIV_ERR_EMPTYRULE": {
+    "message": "Speichern fehlgeschlagen — in der Regel fehlen: Name, Link oder Bild."
+  },
+  "SIV_ERR_MISSINGFIELDS": {
+    "message": "Speichern fehlgeschlagen — in der Regel fehlen: Link oder Bild."
   }
 }

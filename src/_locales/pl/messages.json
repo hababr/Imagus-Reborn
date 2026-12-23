@@ -1171,5 +1171,11 @@
   },
   "SC_ACTION_EDIT_SITE_RULE": {
     "message": "Edytuj regułę bieżącej witryny"
+  },
+  "SIV_ERR_EMPTYRULE": {
+    "message": "Nie udało się zapisać — regule brakuje: Nazwy, Łącza lub Obrazu."
+  },
+  "SIV_ERR_MISSINGFIELDS": {
+    "message": "Nie udało się zapisać — regule brakuje: Łącza lub Obrazu."
   }
 }

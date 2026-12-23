@@ -1171,5 +1171,11 @@
   },
   "SC_ACTION_EDIT_SITE_RULE": {
     "message": "Editar la regla del sitio actual"
+  },
+  "SIV_ERR_EMPTYRULE": {
+    "message": "Error al guardar — falta en la regla: Nombre, Enlace o Imagen."
+  },
+  "SIV_ERR_MISSINGFIELDS": {
+    "message": "Error al guardar — falta en la regla: Enlace o Imagen."
   }
 }

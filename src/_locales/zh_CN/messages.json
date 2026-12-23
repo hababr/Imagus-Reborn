@@ -1171,5 +1171,11 @@
   },
   "SC_ACTION_EDIT_SITE_RULE": {
     "message": "编辑当前网站规则"
+  },
+  "SIV_ERR_EMPTYRULE": {
+    "message": "保存失败——规则缺少：名称、链接或图片。"
+  },
+  "SIV_ERR_MISSINGFIELDS": {
+    "message": "保存失败——规则缺少：链接或图片。"
   }
 }

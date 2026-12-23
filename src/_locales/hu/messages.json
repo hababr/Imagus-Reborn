@@ -1171,5 +1171,11 @@
   },
   "SC_ACTION_EDIT_SITE_RULE": {
     "message": "Aktuális webhely szabályának szerkesztése"
+  },
+  "SIV_ERR_EMPTYRULE": {
+    "message": "A mentés sikertelen — hiányzik a szabályból: Név, Hivatkozás vagy Kép."
+  },
+  "SIV_ERR_MISSINGFIELDS": {
+    "message": "A mentés sikertelen — hiányzik a szabályból: Hivatkozás vagy Kép."
   }
 }

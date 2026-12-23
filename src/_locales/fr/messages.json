@@ -1171,5 +1171,11 @@
   },
   "SC_ACTION_EDIT_SITE_RULE": {
     "message": "Modifier la règle du site actuel"
+  },
+  "SIV_ERR_EMPTYRULE": {
+    "message": "Échec de l’enregistrement — il manque à la règle : Nom, Lien ou Image."
+  },
+  "SIV_ERR_MISSINGFIELDS": {
+    "message": "Échec de l’enregistrement — il manque à la règle : Lien ou Image."
   }
 }

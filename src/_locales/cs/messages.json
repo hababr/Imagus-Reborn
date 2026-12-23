@@ -1171,5 +1171,11 @@
   },
   "SC_ACTION_EDIT_SITE_RULE": {
     "message": "Upravit pravidlo aktuálního webu"
+  },
+  "SIV_ERR_EMPTYRULE": {
+    "message": "Uložení se nezdařilo — pravidlu chybí: Název, Odkaz nebo Obr."
+  },
+  "SIV_ERR_MISSINGFIELDS": {
+    "message": "Uložení se nezdařilo — pravidlu chybí: Odkaz nebo Obr."
   }
 }

@@ -1171,5 +1171,11 @@
   },
   "SC_ACTION_EDIT_SITE_RULE": {
     "message": "Geçerli web sitesi kuralını düzenle"
+  },
+  "SIV_ERR_EMPTYRULE": {
+    "message": "Kaydetme başarısız — kuralla ilgili eksik bilgiler: Ad, Bağlantı veya Resim."
+  },
+  "SIV_ERR_MISSINGFIELDS": {
+    "message": "Kaydetme başarısız — kuralla ilgili eksik bilgiler: Bağlantı veya Resim."
   }
 }
