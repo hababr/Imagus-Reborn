@@ -2496,9 +2496,11 @@
 
             PVI.gallery(1);
             PVI.resetNode(PVI.TRG, true);
-            PVI.CAP.style.display = "none";
-            PVI.CAP_TIME.style.display = "none";
-            PVI.CAP.firstChild.textContent = idx + " / " + (album.length - 1);
+            if (PVI.CAP) {
+                PVI.CAP.style.display = "none";
+                PVI.CAP_TIME.style.display = "none";
+                PVI.CAP.firstChild.textContent = idx + " / " + (album.length - 1);
+            }
             PVI.prepareCaption(PVI.TRG, album[idx][1]);
             PVI.set(album[idx][0]);
 
