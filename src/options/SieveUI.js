@@ -35,9 +35,9 @@ var sieve_sec,
                     var visibles = document.querySelectorAll("#sieve_container > div:not(.hidden)");
                     if (visibles.length === 1) {
                         visibles[0].classList.toggle("opened");
-                        if (!visibles[0].querySelector(":scope > .action_buttons")) SieveUI.genData(visibles[0]);
+                        if (!visibles[0].querySelector(".action_buttons")) SieveUI.genData(visibles[0]);
                     } else if (visibles.length > 1) {
-                        visibles[0].querySelector(':scope > [data-action="rule"]')?.click();
+                        visibles[0].querySelector('[data-action="rule"]')?.click();
                     }
                     return;
                 }
@@ -93,7 +93,7 @@ var sieve_sec,
                 }
             }, true);
             document.addEventListener("keydown", function (e) {
-                if (!document.location.hash.startsWith("#sieve")) return;
+                if (!document.location.hash.startsWith("#sieve") || e.target.closest("dialog")) return;
                 if (e.key === "Escape" && !e.ctrlKey && !e.metaKey) {
                     const fullscreenRule = sieve_container.querySelector(":scope > div.fullscreen");
                     if (fullscreenRule) {
@@ -106,7 +106,7 @@ var sieve_sec,
                 let t = e.target;
                 if (t.nodeName === "SPAN" && (e.key === "Escape" || e.key === "Enter")) {
                     e.preventDefault();
-                    const ruleNode = t.parentNode;
+                    const ruleNode = t.closest("#sieve_container > div");
                     let rname = t.textContent.trim();
                     if (
                         e.key === "Escape" &&
@@ -130,7 +130,7 @@ var sieve_sec,
                             const currentName = ruleNode.dataset.newRule === "1" ? "" : (ruleNode.rule || "");
                             if (currentName !== rname) {
                                 const dupeInDom = [...sieve_container.children].some(
-                                    el => el !== ruleNode && el.querySelector(':scope > [data-action="rule"]')?.textContent.trim() === rname
+                                    el => el !== ruleNode && el.querySelector('[data-action="rule"]')?.textContent.trim() === rname
                                 );
                                 if (dupeInDom) {
                                     color_trans(t, "red");
@@ -186,7 +186,7 @@ var sieve_sec,
             });
             sieve_container.addEventListener("input", function (e) {
                 if (e.target.matches('[data-action="rule"]')) {
-                    SieveUI.syncRuleDirty(e.target.parentNode);
+                    SieveUI.syncRuleDirty(e.target.closest("#sieve_container > div"));
                 }
             });
             sieve_container.onmousedown = SieveUI.move;
@@ -278,7 +278,7 @@ var sieve_sec,
                     return el.env?.editor?.getValue().trim() !== "" || el.value.trim() !== "";
                 };
             for (let i = 0; i < rules.length; ++i) {
-                const rule = rules[i].querySelector(":scope > [data-action='rule']");
+                const rule = rules[i].querySelector("[data-action='rule']");
                 const opt_name = rule.textContent.trim().replace(rgxWhitespace, " ");
                 rule.textContent = opt_name;
                 const params = rules[i].querySelectorAll("[data-name]");
@@ -302,14 +302,15 @@ var sieve_sec,
                 if (!ignore_dupes && !opt_name && !hasMatch) {
                     rules[i].classList.remove("hidden");
                     rules[i].classList.add("opened");
-                    if (!rules[i].querySelector(":scope > .action_buttons")) SieveUI.genData(rules[i]);
+                    if (!rules[i].querySelector(".action_buttons")) SieveUI.genData(rules[i]);
                     rules[i].scrollIntoView({ block: "center" });
                     alert(_("SIV_ERR_EMPTYRULE"));
                     rule.contentEditable = true;
                     rule.focus();
                     return null;
                 }
-                if (!opt_name && (!rule.nextElementSibling.textContent || [].some.call(rules[i].querySelectorAll('input[type="text"], textarea, pre'), some_func))) {
+                const form = rules[i].querySelector(":scope > [data-form]");
+                if (!opt_name && (!form?.textContent.trim() || [].some.call(rules[i].querySelectorAll('input[type="text"], textarea, pre'), some_func))) {
                     alert(_("SIV_ERR_EMPTYNAME"));
                     rule.contentEditable = true;
                     rule.focus();
@@ -330,7 +331,7 @@ var sieve_sec,
             }
             output = {};
             for (let i = 0; i < rules.length; ++i) {
-                let opt_name = rules[i].querySelector(":scope > [data-action='rule']").textContent;
+                let opt_name = rules[i].querySelector("[data-action='rule']").textContent;
                 if (!opt_name) continue;
                 output[opt_name] = {};
                 let rule = output[opt_name];
@@ -351,7 +352,7 @@ var sieve_sec,
                     } else if (!ignore_dupes) {
                         rules[i].classList.remove("hidden");
                         rules[i].classList.add("opened");
-                        if (!rules[i].querySelector(":scope > .action_buttons")) SieveUI.genData(rules[i]);
+                        if (!rules[i].querySelector(".action_buttons")) SieveUI.genData(rules[i]);
                         rules[i].scrollIntoView({ block: "center" });
                         alert(_("SIV_ERR_MISSINGFIELDS"));
                         return null;
@@ -437,13 +438,15 @@ var sieve_sec,
             }
         },
         genData: function (container, data) {
-            if (container.querySelector(":scope > .action_buttons")) return;
+            const header = container.querySelector(":scope > .rule-header");
+            if (!header) return;
+            if (header.querySelector(":scope > .action_buttons")) return;
             ++this.cntr;
             var vals = container.querySelector(":scope > [data-form]"),
                 c = "[" + this.cntr + "]",
                 sd = data || this.sieve[container.rule] || {};
 
-            buildNodes(container, [
+            buildNodes(header, [
                 {
                     tag: "div", attrs: { class: "action_buttons" },
                     nodes: [
@@ -632,10 +635,13 @@ var sieve_sec,
             if (open) container.classList.add("opened");
             container.rule = name;
             buildNodes(container, [
-                { tag: "span", attrs: { "data-action": "rule" } },
+                {
+                    tag: "div", attrs: { class: "rule-header" },
+                    nodes: [{ tag: "span", attrs: { "data-action": "rule" } }],
+                },
                 { tag: "div", attrs: { "data-form": "1" } },
             ]);
-            if (name) container.firstChild.textContent = name;
+            if (name) container.querySelector(":scope > .rule-header > span").textContent = name;
             if (open) this.genData(container, data);
             return container;
         },
@@ -648,7 +654,7 @@ var sieve_sec,
             if (!ruleNode) return;
             if (!ruleNode.dataset.uid) ruleNode.dataset.uid = String(++this.cntr);
             const key = "sieve_rule_" + ruleNode.dataset.uid;
-            const nameEl = ruleNode.querySelector(':scope > [data-action="rule"]');
+            const nameEl = ruleNode.querySelector('[data-action="rule"]');
             const name = (nameEl?.textContent || "").trim();
             const isNew = ruleNode.dataset.newRule === "1";
             const savedName = isNew ? "" : (ruleNode.dataset.origRule || ruleNode.rule || "");
@@ -708,7 +714,7 @@ var sieve_sec,
             entry.dataset.uid = String(++this.cntr);
             sieve_container.insertBefore(entry, sieve_container.firstElementChild);
             var rd = sieve_container.firstElementChild,
-            rd_fc = rd.querySelector(':scope > [data-action="rule"]');
+            rd_fc = rd.querySelector("[data-action='rule']");
             rd_fc.click();
             rd.querySelector('[data-action="rename"]').click();
             this.countRules();
@@ -729,8 +735,9 @@ var sieve_sec,
             if (!action || e.button !== 0) return;
 
             if (action === "rule") {
+                const ruleNode = e.target.closest("#sieve_container > div");
                 if (e.shiftKey && SieveUI.lastClicked !== null) {
-                    let child = e.target.parentNode;
+                    let child = ruleNode;
                     let currentIndex = 0;
                     while ((child = child.previousElementSibling)) currentIndex++;
                     SieveUI.select(
@@ -740,18 +747,18 @@ var sieve_sec,
                     );
                 } else if (e.ctrlKey || e.metaKey) {
                     SieveUI.lastClicked = 0;
-                    let child = e.target.parentNode;
+                    let child = ruleNode;
                     while ((child = child.previousElementSibling)) SieveUI.lastClicked++;
-                    e.target.parentNode.classList.toggle("selected");
+                    ruleNode.classList.toggle("selected");
                     e.preventDefault();
                 } else if (!e.target.isContentEditable &&
                     (!e.clientX || Math.abs(SieveUI.lastXY[0] - e.clientX) < 4) &&
                     (!e.clientY || Math.abs(SieveUI.lastXY[1] - e.clientY) < 4)
                 ) {
-                    e.target.parentNode.classList.toggle("opened");
-                    e.target.parentNode.classList.remove("fullscreen");
+                    ruleNode.classList.toggle("opened");
+                    ruleNode.classList.remove("fullscreen");
                     document.documentElement.classList.remove("sieve-fullscreen");
-                    if (!e.target.parentNode.querySelector(":scope > .action_buttons")) SieveUI.genData(e.target.parentNode);
+                    if (!ruleNode.querySelector(".action_buttons")) SieveUI.genData(ruleNode);
                 }
 
             } else if (action === "delete") {
@@ -1259,14 +1266,15 @@ var sieve_sec,
             if (action === "rule") {
                 e.preventDefault();
                 document.getSelection().removeAllRanges();
+                const ruleNode = target.closest("#sieve_container > div");
                 if (e.shiftKey) {
-                    SieveUI.disable([target.parentElement]);
+                    SieveUI.disable([ruleNode]);
                 } else if (e.ctrlKey || e.metaKey) {
-                    SieveUI.remove([target.parentNode]);
+                    SieveUI.remove([ruleNode]);
                 } else if (e.altKey) {
-                    SieveUI.export(e, [target.parentNode]);
+                    SieveUI.export(e, [ruleNode]);
                 } else {
-                    SieveUI.renameRule(target.parentNode);
+                    SieveUI.renameRule(ruleNode);
                 }
             }
         },
@@ -1320,7 +1328,7 @@ var sieve_sec,
             const rule = visibleRules[0];
             if (!rule.classList.contains("opened")) {
                 rule.classList.add("opened");
-                if (!rule.querySelector(":scope > .action_buttons")) this.genData(rule);
+                if (!rule.querySelector(".action_buttons")) this.genData(rule);
             }
             if (expand) this.toggleFullscreen(rule, true);
         },
@@ -1350,7 +1358,7 @@ var sieve_sec,
                 const isOneSpaceAdded = str.endsWith(" ");
                 const isTwoSpaceAdded = str.endsWith("  ");
                 while (i--) {
-                    let name = list[i].querySelector(":scope > [data-action='rule']")?.textContent;
+                    let name = list[i].querySelector("[data-action='rule']")?.textContent;
                     if (name) {
                         const rule = SieveUI.sieve[list[i].dataset.origRule || list[i].rule || name] || cfg.sieve[name] || {};
                         let matched =

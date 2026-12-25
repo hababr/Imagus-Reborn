@@ -610,7 +610,6 @@ h3 {
     width: 16px;
     line-height: 12px;
     font-size: 12px;
-    margin-left: 6px;
     font-weight: 400;
 }
 .action_buttons > span[data-action] {
@@ -662,7 +661,6 @@ h3 {
     font-weight: 400;
     height: 22px;
     line-height: 12px;
-    margin-left: 6px;
     padding: 0 6px;
     vertical-align: top;
 }
@@ -762,16 +760,27 @@ span.clear_search:hover {
     float: left;
     width: 20%;
 }
-#sieve_container .action_buttons,
-#sieve_container > div > div {
+#sieve_container .rule-header {
+    position: relative;
+    display: flex;
+    gap: 6px;
+    padding: 2px 4px;
+}
+#sieve_container > div:not(.opened) > .rule-header {
+    display: block;
+    padding: 0;
+}
+#sieve_container > div:not(.opened) .action_buttons,
+#sieve_container > div:not(.opened) > [data-form] {
     display: none;
 }
 #sieve_container .action_buttons {
-    position: absolute;
-    top: 6px;
-    right: 6px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
 }
-#sieve_container > div > span {
+#sieve_container .rule-header > span {
     border: 1px solid var(--surface-muted);
     cursor: pointer;
     display: block;
@@ -784,7 +793,7 @@ span.clear_search:hover {
     transition: color 0.2s, border-color 0.5s;
     white-space: nowrap;
 }
-#sieve_container > div > span[contenteditable="true"] {
+#sieve_container .rule-header > span[contenteditable="true"] {
     white-space: normal;
 }
 #sieve_container > div.opened {
@@ -803,15 +812,37 @@ span.clear_search:hover {
     border-left: 0;
     border-radius: 0;
     box-shadow: none;
+    display: flex;
+    flex-direction: column;
     height: 100vh;
     inset: 0;
     margin: 0;
     max-width: none;
-    overflow: auto;
+    overflow: hidden;
     padding: 0 12px 12px;
     position: fixed;
     width: 100vw;
     z-index: 1000;
+}
+#sieve_container > div.opened.fullscreen > .rule-header {
+    box-sizing: border-box;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 30px;
+    z-index: 21;
+}
+#sieve_container > div.opened.fullscreen > .rule-header > span {
+    flex: 1 1 auto;
+    margin: 0;
+}
+#sieve_container > div.opened.fullscreen > .rule-header > .action_buttons {
+    flex: 0 0 auto;
+    z-index: 22;
+}
+#sieve_container > div.opened.fullscreen > [data-form] {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
 }
 #sieve_container > div.opened.fullscreen pre {
     resize: vertical;
@@ -988,32 +1019,29 @@ html.sieve-fullscreen,
 html.sieve-fullscreen body {
     overflow: hidden;
 }
-#sieve_container > .opened .action_buttons,
-#sieve_container > .opened > div {
-    display: block;
-}
-#sieve_container > .opened > span {
+#sieve_container > .opened .rule-header > span {
     font: 700 16px Verdana, sans-serif;
     min-height: 18px;
     text-overflow: inherit;
-    margin: 2px 190px 4px 0;
-    margin-right: 190px;
-    margin-bottom: 6px;
     border-radius: 6px;
     border-color: transparent;
+    margin: 0;
+    padding: 6px;
+    text-align: center;
+    flex-grow: 1;
 }
-#sieve_container > div:not(.opened) > span:hover {
+#sieve_container > div:not(.opened) .rule-header > span:hover {
     background-image: linear-gradient(180deg, var(--surface), var(--surface-muted) 90%);
     border: 1px solid var(--border-medium);
     border-radius: 3px;
     cursor: pointer;
     transition: border-color 0s;
 }
-#sieve_container > .disabled > span {
+#sieve_container > .disabled .rule-header > span {
     color: var(--danger);
     text-shadow: 0 0 5px var(--border-interactive);
 }
-#sieve_container > .selected > span {
+#sieve_container > .selected .rule-header > span {
     background-image: linear-gradient(180deg, var(--surface), var(--surface-muted));
     box-shadow: inset 0 0 6px 2px var(--border-medium);
 }
@@ -1023,11 +1051,13 @@ html.sieve-fullscreen body {
     padding: 0 10px;
     position: fixed;
     width: auto;
+    z-index: 10;
+    width: 140px;
 }
 #sieve_container > .move_multi {
     display: none;
 }
-#sieve_container > .move > span {
+#sieve_container > .move .rule-header > span {
     background: none !important;
     border: none !important;
     pointer-events: none;
@@ -1259,6 +1289,7 @@ section.warning {
   height: auto;
   border: 2px dashed var(--border);
   box-sizing: border-box;
+  min-height: 28px;
 }
 #sieve_container.moving .move-target {
   display: block;
