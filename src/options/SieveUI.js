@@ -248,7 +248,7 @@ var sieve_sec,
                             sieve_container.replaceChild(rule, visible_rules[name]);
                         } else sfrag.appendChild(rule);
                         SieveUI.sieve[name] = local_sieve[name];
-                        if (SieveUI.loaded) {
+                        if (SieveUI.loaded && options?.ignoreChanges !== true) {
                             rule.dataset.uid = String(++SieveUI.cntr);
                             input_changes["sieve_rule_" + rule.dataset.uid] = true;
                         }
@@ -1387,7 +1387,7 @@ var sieve_sec,
                 SieveUI.countRules("LOADING");
                 let res = await Port.send({ cmd: "update_sieve", local: !!local });
                 if (res?.updated_sieve) {
-                    SieveUI.load(res.updated_sieve);
+                    SieveUI.load(res.updated_sieve, { ignoreChanges: true });
                 } else if (res?.error) {
                     alert(res.error);
                     if (confirm(_("SIV_LOCALALERT"))) {
