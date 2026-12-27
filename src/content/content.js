@@ -2294,7 +2294,7 @@
 
             if ((msg === undefined && PVI.state === 4) || msg === true) {
                 msg = false;
-                if (PVI.TRG.IMGS_SVG) {
+                if (PVI.TRG?.IMGS_SVG) {
                     h = PVI.stack[PVI.IMG.src];
                     w = h[0];
                     h = h[1];
