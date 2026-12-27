@@ -1187,6 +1187,7 @@
                 "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOng9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWluWU1pbiBub25lIj48Zz48cGF0aCBpZD0icCIgZD0iTTMzIDQyYTEgMSAwIDAgMSA1NS0yMCAzNiAzNiAwIDAgMC01NSAyMCIvPjx1c2UgeDpocmVmPSIjcCIgdHJhbnNmb3JtPSJyb3RhdGUoNzIgNTAgNTApIi8+PHVzZSB4OmhyZWY9IiNwIiB0cmFuc2Zvcm09InJvdGF0ZSgxNDQgNTAgNTApIi8+PHVzZSB4OmhyZWY9IiNwIiB0cmFuc2Zvcm09InJvdGF0ZSgyMTYgNTAgNTApIi8+PHVzZSB4OmhyZWY9IiNwIiB0cmFuc2Zvcm09InJvdGF0ZSgyODggNTAgNTApIi8+PGFuaW1hdGVUcmFuc2Zvcm0gYXR0cmlidXRlTmFtZT0idHJhbnNmb3JtIiB0eXBlPSJyb3RhdGUiIHZhbHVlcz0iMzYwIDUwIDUwOzAgNTAgNTAiIGR1cj0iMS44cyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48L2c+PC9zdmc+";
 
             PVI.CUR.id = "imagus-cursor";
+            PVI.CUR.style.setProperty("--imagus-hover-duration", `${cfg.hz.delay}ms`);
 
             PVI.IMG.alt = "";
             PVI.IMG.id = "imagus-img";
@@ -3563,10 +3564,9 @@
         },
 
         setCursorHint: function (e, target, state) {
-            const cursorHintsEnabled = state === "zoom" ? cfg?.hz?.cursorHintsOnHovered : cfg?.hz?.cursorHints;
+            const cursorHintsEnabled = cfg?.hz?.cursorHintsOnHovered || cfg?.hz?.cursorHints;
             if (!cursorHintsEnabled || e === false || target?.nodeName === 'IFRAME') {
                 PVI.CUR?.classList.remove("show");
-                if (PVI.CUR) PVI.CUR.textContent = "";
                 return;
             }
             PVI.create();
@@ -3581,26 +3581,25 @@
 
             e = e?.type ? e : PVI.lastEvent;
             target ||= getElementFromPoint(x, y) || e?.target;
-            const isTrgHover = state === "zoom" || (!PVI.fullZm && PVI.lastTRGStyle.cursor !== null);
+            const isTrgHover = state === "hover" || (!PVI.fullZm && PVI.lastTRGStyle.cursor !== null);
             if (!isTrgHover && PVI.state < 4 || target && win.getComputedStyle(target)?.cursor === "none") {
                 PVI.CUR.classList.remove("show");
                 return;
             }
 
             if (isTrgHover && PVI.state < 4) {
-                PVI.CUR.classList.remove("scroll", "scroll-h", "zoom", "hover", "key");
+                PVI.CUR.classList.remove("show", "scroll", "scroll-h", "zoom", "hover", "key", "mouse");
+                if (!cfg?.hz?.cursorHintsOnHovered) return;
                 if (cfg.hz.actTrigger === "m2" && !isDisabled()) {
                     PVI.CUR.classList.add("mouse", "show");
+                } else if (["shift", "ctrl", "alt"].includes(cfg.hz.actTrigger) && !isDisabled()) {
+                    PVI.CUR.dataset.content = cfg.hz.actTrigger;
+                    PVI.CUR.classList.add("key", "show");
+                } else if (!PVI.CUR.classList.contains("hover") && cfg.hz.delay >= 300) {
+                    PVI.CUR.classList.add("hover", "show");
                 } else {
-                    PVI.CUR.classList.remove("mouse");
-                    if (["shift", "ctrl", "alt"].includes(cfg.hz.actTrigger) && !isDisabled()) {
-                        PVI.CUR.dataset.content = cfg.hz.actTrigger[0].toUpperCase() + cfg.hz.actTrigger.slice(1);
-                        PVI.CUR.classList.add("key", "show");
-                    } else if (!PVI.CUR.classList.contains("hover")) {
-                        PVI.CUR.style.setProperty("--imagus-hover-duration", `${Math.max(cfg.hz.delay || 300, 50)}ms`);
-                        PVI.CUR.classList.add("hover");
-                    }
-                    if (!PVI.CUR.classList.contains("key")) PVI.CUR.classList.add("show");
+                    PVI.CUR.classList.remove("show");
+                    return;
                 }
             } else {
                 const scroll = PVI.shouldScroll(e, target);
@@ -3617,6 +3616,7 @@
                     PVI.CUR.classList.toggle("show", scroll > 0 || !!PVI.fullZm);
                 } else {
                     PVI.CUR.classList.remove("show");
+                    return;
                 }
             }
 
@@ -3847,7 +3847,7 @@
                     if (cfg.hz.markOnHovered === "cr" || cfg.hz.markOnHovered === "both") {
                         PVI.lastTRGStyle.cursor = trg.style.cursor;
                         if (cfg.hz.cursorHintsOnHovered) {
-                            PVI.setCursorHint(e, null, "zoom");
+                            PVI.setCursorHint(e, null, "hover");
                         } else {
                             trg.style.cursor = "zoom-in";
                         }
