@@ -43,6 +43,16 @@ test("grant rules can include an explicit scheme and path prefix", () => {
     assert.equal(Grants.matches("https://example.com/private", slashPathRule), false);
 });
 
+test("grant rules support opaque and blob URL schemes", () => {
+    assert.equal(Grants.matches("data:text/plain,hello", { op: "!", url: "data:" }), true);
+    assert.equal(Grants.matches("data:text/plain,hello", { op: "!", url: "data:text/plain" }), true);
+    assert.equal(Grants.matches("data:text/html,hello", { op: "!", url: "data:text/plain" }), false);
+    assert.equal(Grants.matches("blob:https://example.com/1234", { op: "!", url: "blob:" }), true);
+    assert.equal(Grants.matches("blob:https://example.com/1234", { op: "!", url: "blob:https://example.com/" }), true);
+    assert.equal(Grants.matches("blob:https://other.example/1234", { op: "!", url: "blob:https://example.com/" }), false);
+    assert.equal(Grants.matches("about:blank", { op: "!", url: "about:" }), true);
+});
+
 test("wildcards, regex rules, and malformed rules keep working safely", () => {
     assert.equal(Grants.matches("https://anything.example/", { op: "!", url: "*" }), true);
     assert.equal(Grants.matches("https://www.example.com/a", { op: "!!", url: "^https?://www\\.example\\.com/" }), true);
@@ -87,6 +97,30 @@ test("service worker grants block only matching hosts and preserve rule order", 
     assert.equal(context.grantsIsBlocked("http://x.com/home"), false);
     assert.equal(context.grantsIsBlocked("https://www.example.com/private/1"), true);
     assert.equal(context.grantsIsBlocked("https://www.example.com/public"), false);
+});
+
+test("grantUrlAdd skips URLs already in grantUrls", async () => {
+    const context = await loadServiceWorker();
+    let writes = 0;
+    let deinitQueries = 0;
+
+    context.chrome.storage.local.get = async keys => ({
+        grantUrls: JSON.stringify([{ op: "!", url: "https://example.com/image.jpg" }]),
+    });
+    context.chrome.storage.local.set = async () => {
+        ++writes;
+    };
+    context.chrome.tabs.query = async () => {
+        ++deinitQueries;
+        return [];
+    };
+
+    await context.grantUrlAdd("!:https://example.com/image.jpg");
+    assert.equal(writes, 0);
+    assert.equal(deinitQueries, 0);
+
+    await context.grantUrlAdd("!!:^https://example\\\\.com/image");
+    assert.equal(writes, 1);
 });
 
 async function loadServiceWorker() {

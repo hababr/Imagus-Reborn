@@ -953,6 +953,7 @@ async function grantUrlAdd(str) {
 
     str = /(!{1,2}):(.+)/.exec(str);
     if (!str) return;
+    if (grantUrls.some(grant => grant.url === str[2])) return;
     grantUrls.push({ op: str[1], url: str[2] });
     await updatePrefs({ grantUrls: grantUrls });
     deinitTabs();
