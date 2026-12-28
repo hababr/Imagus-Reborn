@@ -3588,8 +3588,8 @@
             }
 
             if (isTrgHover && PVI.state < 4) {
-                PVI.CUR.classList.remove("show", "scroll", "scroll-h", "zoom", "hover", "key", "mouse");
                 if (!cfg?.hz?.cursorHintsOnHovered) return;
+                PVI.CUR.classList.remove("show", "scroll", "scroll-h", "zoom", "hover", "key", "mouse");
                 if (cfg.hz.actTrigger === "m2" && !isDisabled()) {
                     PVI.CUR.classList.add("mouse", "show");
                 } else if (["shift", "ctrl", "alt"].includes(cfg.hz.actTrigger) && !isDisabled()) {
@@ -3602,6 +3602,7 @@
                     return;
                 }
             } else {
+                if (!cfg?.hz?.cursorHints) return;
                 const scroll = PVI.shouldScroll(e, target);
                 if (scroll === 0 && !PVI.fullZm) return;
                 const isControlBar = target?.closest?.(".imagus-sidebar, .vjs-control-bar") && !target?.closest?.(".vjs-progress-control, .vjs-volume-panel");
