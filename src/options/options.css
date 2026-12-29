@@ -1174,13 +1174,14 @@ textarea.expanded {
 
 section.warning {
     width: calc(100% - 28px);
-    background: var(--surface-muted);
+    background: var(--conflict-surface);
     padding: 20px 30px;
-    margin: 0px 14px 20px;
+    margin: 20px 14px 20px;
     border-radius: 6px;
     transition: background-color 0.5s;
     flex-shrink: 0;
     min-width: unset;
+    min-height: unset;
 }
 
 .ace_layer.ace_marker-layer {

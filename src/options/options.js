@@ -960,7 +960,7 @@ async function checkUserScripts() {
         if (scripts?.length > 0) {
             const msg = $("allow_scripts_message");
             msg.innerHTML = _("APP_READY").replace('"Imagus"', app.name);
-            msg.style.backgroundColor = "#dcfad7";
+            msg.style.backgroundColor = "var(--hover-surface, #55FF4444)";
             return;
         } else {
             chrome.runtime.sendMessage({ cmd: "loadScripts" });
