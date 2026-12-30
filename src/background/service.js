@@ -184,11 +184,14 @@ function cacheSieve(newSieve) {
     const cachedSieve = [];
     cachedSieveRes = [];
 
+    let id = 0;
     for (var ruleName in newSieve) {
         var rule = newSieve[ruleName];
-        if ((!rule.link && !rule.img) || (rule.img && !rule.to && !rule.res)) continue;
         try {
-            if (rule.off) throw ruleName + " is off";
+            if (rule.off) continue;
+            rule.id = id++;
+            rule.name = ruleName;
+            if ((!rule.link && !rule.img) || (rule.img && !rule.to && !rule.res)) continue;
             if (rule.res)
                 if (/^:\n/.test(rule.res)) {
                     cachedSieveRes[cachedSieve.length] = rule.res.slice(2);
@@ -203,8 +206,7 @@ function cacheSieve(newSieve) {
                     rule.res = true;
                 }
         } catch (ex) {
-            if (typeof ex === "object") console.error(ruleName, rule, ex);
-            else console.info(ex);
+            console.error(ruleName, rule, ex);
             continue;
         }
         if (rule.to && rule.to.indexOf("\n") > 0 && rule.to.indexOf(":\n") !== 0) rule.to = rule.to.split("\n");

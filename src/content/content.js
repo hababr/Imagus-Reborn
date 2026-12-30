@@ -1834,7 +1834,7 @@
             if (typeof rule[param] !== "function" && (inline ? /^:\s*\S/ : /^:\n\s*\S/).test(rule[param])) {
                 try {
                     rule[param] = Function(
-                        (cfg.hz.debugRules ? "debugger;\n" : "") +
+                        (cfg.hz.debugRules ? `debugger; /* ${rule.id}: ${rule.name} */\n` : "") +
                         "var $ = arguments; " +
                         (inline ? "return " : "") +
                         rule[param].slice(1)
@@ -1993,7 +1993,7 @@
                     }
 
                     if (cfg.hz.debugRules) {
-                        console.log(`Rule ${i} matched:`, { url: URL, element: trg, image: imgs?.imgSRC || imgs?.imgBG });
+                        console.log(`Rule ${rule.id}/${rule.name} matched:`, { url: URL, element: trg, image: imgs?.imgSRC || imgs?.imgBG });
                     }
 
                     const urlToIgnore = URL || imgs?.imgSRC || imgs?.imgBG;
@@ -2051,7 +2051,7 @@
                             ))
                         ) {
                             if (cfg.hz.debugRules) {
-                                console.log(`Rule ${i} matched:`, { image: mImg, element: trg });
+                                console.log(`Rule ${rule.id}/${rule.name} matched:`, { image: mImg, element: trg });
                             }
                             if (!use_img[1] && imgs.imgSRC) {
                                 use_img = 1;
@@ -4315,7 +4315,7 @@
                     try {
                         if (rule.res === 1 && typeof d.params.rule.req_res === "string") {
                             const AsyncFunction = (async function() {}).constructor;
-                            const debug = cfg.hz.debugRules ? "debugger;\n" : "";
+                            const debug = cfg.hz.debugRules ? `debugger; /* ${d.params.rule.id}: ${d.params.rule.name} */\n` : "";
                             try {
                                 // TODO: this async translation and all related code can be removed when
                                 // XMLHttpRequest is replaced with fetch in all rules
