@@ -45,6 +45,16 @@
         };
     }
 
+    function isInIframe() {
+        try {
+            return window.self !== window.top;
+        } catch (e) {
+            // Accessing window.top threw a SecurityError, which means
+            // the script is inside a cross-origin iframe.
+            return true;
+        }
+    }
+
     async function transformToAsync(code) {
         const m = /\bXMLHttpRequest\b[\s\S]+\.open\(.+,.+,/.exec(code);
         if (!cfg.hz.asyncRules || !m) return code;
@@ -1103,7 +1113,7 @@
             ldrW: 38, ldrH: 38,
             curW: 38, curH: 38,
         },
-        iFrame: undefined,
+        iFrame: isInIframe(),
 
         /* state
             -1 - turned off
@@ -4527,12 +4537,6 @@
                 }
                 PVI.lastScrollTRG = null;
             } else {
-                if (PVI.iFrame === undefined) {
-                    PVI.iFrame = !!e.isIframe;
-                    win.addEventListener("keydown", PVI.key_action, { capture: !PVI.iFrame });
-                    win.addEventListener("keyup", PVI.key_action, { capture: !PVI.iFrame });
-                }
-
                 if (e !== undefined) {
                     if (!e) {
                         PVI.initOnMouseMoveEnd();
@@ -4632,4 +4636,6 @@
     };
 
     window.addEventListener("mousemove", PVI.onInitMouseMove, true);
+    window.addEventListener("keydown", PVI.key_action, { capture: !PVI.iFrame });
+    window.addEventListener("keyup", PVI.key_action, { capture: !PVI.iFrame });
 })(window, document);
