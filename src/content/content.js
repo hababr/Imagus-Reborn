@@ -600,6 +600,7 @@
             if (PVI.fireHide && shouldFreeze) {
                 PVI.SRC = { m2: PVI.SRC === null ? PVI.TRG.IMGS_c_resolved : PVI.SRC.m2 || PVI.SRC };
             }
+            PVI.freeze = isDisabled() ? 1 : 0;
         } else if (PVI.keyup_freeze_on) {
             PVI.keyup_freeze();
             PVI.freeze = PVI.freeze ? 1 : 0;
