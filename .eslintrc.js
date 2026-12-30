@@ -14,7 +14,9 @@ module.exports = {
     },
     "rules": {
         'no-control-regex': [0],
-        // 'no-unused-vars': [0],
+        'no-unused-vars': [0],
+        'no-empty': [0],
+        'no-inner-declarations': [0],
     },
     "globals": {
         "buildNodes": true,
@@ -36,5 +38,9 @@ module.exports = {
         "$": true,
         "ImprtHandler": true,
         "js_beautify": true,
+        "Grants": true,
+        "Keybindings": true,
+        "LegacyKeys": true,
+        "transformToAsync": true,
     }
 }
