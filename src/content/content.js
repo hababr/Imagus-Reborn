@@ -517,9 +517,8 @@
             return;
         }
         if (e.type === "mouseup") {
-            const target = e.composedPath?.()[0];
             if ([1, 3, 4].includes(e.button)) {
-                if (e.button === 1 && PVI.TBAR?.contains(target)) {
+                if (e.button === 1 && PVI.TBAR?.contains(e.target)) {
                     // middle click on the toolbar
                     PVI.tbarClick(e);
                 } else {
@@ -527,7 +526,7 @@
                 }
                 return;
             }
-            if (target !== PVI.ROOT || PVI.fullZm || e.button !== 0) return;
+            if (e.target !== PVI.ROOT || PVI.fullZm || e.button !== 0) return;
             if (e.ctrlKey || e.shiftKey || e.altKey) return;
             if (PVI.md_x !== e.clientX || PVI.md_y !== e.clientY) return;
             PVI.reset(true);
