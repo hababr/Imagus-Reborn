@@ -859,14 +859,14 @@
     // What each action in common/keybindings.js does when its shortcut is pressed.  A handler
     // that returns false leaves the event to the page; otherwise the event stops here.
     var shortcutActions = {
-        "popup.reset": function () {
+        "popup.reset": function (e) {
             if (PVI.state < 3 && PVI.fireHide) {
                 PVI.m_over({ relatedTarget: PVI.TRG });
                 return;
             }
             // leave the key to the browser, so it can exit fullscreen
             if (PVI.isFullscreenVideo()) return false;
-            PVI.reset(true);
+            PVI.hide(e);
         },
         "media.playPause": function (e) {
             if (e.repeat) {
@@ -2858,7 +2858,7 @@
             PVI.LDR.classList.remove("show");
             PVI.CUR.classList.remove("show");
             PVI.DIV.classList.remove("show");
-            PVI.timers.anim_end = setTimeout(PVI.reset, PVI.anim.maxDelay, null, e.relatedTarget);
+            PVI.timers.anim_end = setTimeout(PVI.reset, PVI.anim.maxDelay, null, e?.relatedTarget);
         },
 
         reset: function (preventImmediateHover, target, buble = true) {
@@ -2880,8 +2880,9 @@
 
             PVI.LDR.classList.remove("show");
             PVI.CUR.classList.remove("show");
-            PVI.DIV.classList.remove("show");
-            PVI.DIV.classList.remove("video1", "video2", "album");
+            PVI.DIV.classList.remove("show", "video1", "video2", "album", "fz", "fz1", "fz2");
+            doc.documentElement.classList.remove("imagus-fz");
+
             if (PVI.CNT === PVI.IMG) PVI.CNT.removeAttribute("src");
             PVI.TBAR.style.display = "";
             PVI.PLAYER?.pause();
@@ -2904,8 +2905,6 @@
             PVI.DIV.curdeg = 0;
             PVI.DIV.style.transform = "";
             PVI.DIV.dataset.rotate = "";
-            PVI.DIV.classList.remove("fz", "fz1", "fz2");
-            doc.documentElement.classList.remove("imagus-fz");
             PVI.fzDefaultSuspended = false;
             PVI.HD_cursor(true);
             if (PVI.fullZm) {
