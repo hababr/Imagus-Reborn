@@ -107,6 +107,15 @@
     let hoverMarkFrame = null;
     let hoverMarkScrollPointer = null;
 
+    // when the user last moved the pointer, clicked, turned the wheel, pressed a key, or resized the
+    // window while a pop-up was open, and the timer that marks them idle once the video controls'
+    // hiding time passes without another
+    let lastUserActivityTime = 0;
+    let userIdleTimer = null;
+
+    // the pending frame that places the floating album index
+    let floatingAlbumIndexFrame = null;
+
     // Smooth scroll support (trackpad / smooth-scroll mouse)
     let wheelRAF = null;
     let wheelDeltaAccum = 0;
@@ -231,9 +240,6 @@
         PVI.DIV.curdeg = ((PVI.DIV.curdeg + deg) % 360 + 360) % 360;
         // a video turns inside its player instead, so the player's controls stay upright
         const popupDegrees = PVI.popupRotation();
-        if (PVI.CAP && PVI.CAP.textContent && PVI.CAP.state !== 0) {
-            PVI.CAP.style.display = popupDegrees ? "none" : "block";
-        }
         PVI.DIV.style.transform = popupDegrees ? "rotate(" + popupDegrees + "deg)" : "";
         PVI.DIV.dataset.rotate = popupDegrees;
         if (PVI.VIDEOJS) PVI.VIDEOJS.dataset.rotate = PVI.CNT === PVI.VIDEOJS ? PVI.DIV.curdeg : 0;
@@ -1309,6 +1315,14 @@
             PVI.MSG.id = "imagus-message-area";
             docEl.appendChild(PVI.MSG);
 
+            // a copy of the caption's album index, kept in the window while a full-zoomed image
+            // carries the original out of it
+            PVI.floatingAlbumIndex = doc.createElement("div");
+            PVI.floatingAlbumIndex.id = "imagus-album-index";
+            PVI.floatingAlbumIndex.appendChild(doc.createElement("b"));
+            PVI.floatingAlbumIndex.IMGS_ = PVI.floatingAlbumIndex.IMGS_c = true;
+            docEl.appendChild(PVI.floatingAlbumIndex);
+
             if (!PVI.iFrame) PVI.reset();
         },
 
@@ -1545,7 +1559,8 @@
             e = cfg.hz.capPos ? "bottom" : "top";
             const capShift = cfg.hz.capOver ? 0 : -18;
             PVI.CAP.overhead = Math.max(capShift, Math.min(0, PVI.DBOX[e[0] + "p"] + capShift));
-            PVI.CAP.style[e] = PVI.CAP.overhead + "px";
+            // the style sheet applies it to the top or the bottom, and a turned pop-up sets its own
+            PVI.CAP.style.setProperty("--imagus-caption-offset", PVI.CAP.overhead + "px");
             PVI.CAP.overhead = Math.max(0, -PVI.CAP.overhead - PVI.DBOX[e[0] + "bm"]);
 
             PVI.CAP.classList.toggle("bottom", cfg.hz.capPos === 1);
@@ -1642,7 +1657,70 @@
                 h.textContent = PVI.TRG.IMGS_caption || "";
                 h.style.display = "inline";
             } else h.style.display = "none";
-            c.style.display = PVI.popupRotation() ? "none" : "block";
+            c.style.display = "block";
+        },
+
+        // Overlays that come and go with the video controls show while the user is active, and hide
+        // once the controls' hiding time passes without input.  Meanwhile, the pop-up's host carries
+        // the "imagus-idle" class, so an overlay needs only a style rule to follow along.  At 0, the
+        // user never goes idle, and at -1, always is.  Opening a pop-up counts as activity, as
+        // starting a video does for its controls.
+        noteUserActivity: function () {
+            if (PVI.iFrame || !PVI.ROOT || PVI.state < 3) return;
+            const hideDelay = cfg.hz.hideControlsDelay;
+            lastUserActivityTime = performance.now();
+            PVI.ROOT.classList.toggle("imagus-idle", hideDelay < 0);
+            if (hideDelay < 0) return;
+            if (hideDelay > 0) userIdleTimer ??= setTimeout(PVI.markUserIdle, hideDelay);
+            // the floating album index follows the pop-up every frame while the user is active
+            if (PVI.TRG?.IMGS_album) floatingAlbumIndexFrame ??= win.requestAnimationFrame(PVI.placeFloatingAlbumIndex);
+        },
+
+        markUserIdle: function () {
+            userIdleTimer = null;
+            const hideDelay = cfg.hz.hideControlsDelay;
+            if (hideDelay === 0) return;
+            const timeLeft = lastUserActivityTime + hideDelay - performance.now();
+            if (timeLeft > 0) {
+                userIdleTimer = setTimeout(PVI.markUserIdle, timeLeft);
+                return;
+            }
+            PVI.ROOT?.classList.add("imagus-idle");
+        },
+
+        // The caption's album index pans out of the window with a full-zoomed image, so a copy of it
+        // stays at the nearest edge of the window while the original is out of sight.  This runs
+        // every frame while the user is active, and for at least a second after their last input,
+        // since the pop-up can keep gliding after whatever moved it.
+        placeFloatingAlbumIndex: function () {
+            floatingAlbumIndexFrame = null;
+            const floatingIndex = PVI.floatingAlbumIndex;
+            const albumIndex = PVI.CAP?.firstChild;
+            const timeSinceActivity = performance.now() - lastUserActivityTime;
+            if (PVI.state > 2 && timeSinceActivity < Math.max(cfg.hz.hideControlsDelay, 1000)) {
+                floatingAlbumIndexFrame = win.requestAnimationFrame(PVI.placeFloatingAlbumIndex);
+            }
+            const isPopupFullZoomed = PVI.state === 4 && PVI.fullZm;
+            // a hidden caption, or a caption without an album index, has no client rects
+            const albumIndexBox = isPopupFullZoomed && albumIndex?.getClientRects().length ? albumIndex.getBoundingClientRect() : null;
+            const isOutOfSight = albumIndexBox !== null && (
+                albumIndexBox.left < 0 || albumIndexBox.top < 0 || albumIndexBox.right > winW || albumIndexBox.bottom > winH
+            );
+            // the copy vanishes at once instead of fading out over the original
+            floatingIndex.classList.toggle("shown", isOutOfSight);
+            if (!isOutOfSight) return;
+            const pill = floatingIndex.firstChild;
+            if (pill.textContent !== albumIndex.textContent) pill.textContent = albumIndex.textContent;
+            // the original's colors, including its flashing when the album opens
+            pill.style.color = albumIndex.style.color;
+            pill.style.backgroundColor = albumIndex.style.backgroundColor;
+            floatingIndex.classList.toggle("light", PVI.CAP.classList.contains("light"));
+            floatingIndex.classList.toggle("bottom", PVI.CAP.classList.contains("bottom"));
+            // over the original, then pushed back into the window just far enough
+            const left = albumIndexBox.left - pill.offsetLeft;
+            const top = albumIndexBox.top - pill.offsetTop;
+            floatingIndex.style.left = Math.max(0, Math.min(left, winW - floatingIndex.offsetWidth)) + "px";
+            floatingIndex.style.top = Math.max(0, Math.min(top, winH - floatingIndex.offsetHeight)) + "px";
         },
 
         attrObserver: function (target, isStyle, oldValue) {
@@ -2295,6 +2373,7 @@
                     PVI.show(null);
                 PVI.BOX.classList.add("show");
                 PVI.setState(PVI.BOX === PVI.LDR ? 3 : 4);
+                PVI.noteUserActivity();
 
                 if (cfg.hz.fzDefault && !PVI.fzDefaultSuspended && PVI.state === 4) {
                     win.requestAnimationFrame(PVI.fzEnable);
@@ -2885,6 +2964,12 @@
             wheelDeltaAccum = 0;
             albumDeltaAccum = 0;
             clearTimeout(albumDeltaTimer);
+
+            if (floatingAlbumIndexFrame) {
+                cancelAnimationFrame(floatingAlbumIndexFrame);
+                floatingAlbumIndexFrame = null;
+            }
+            PVI.floatingAlbumIndex?.classList.remove("shown");
 
             PVI.LDR.classList.remove("show");
             PVI.CUR.classList.remove("show");
@@ -4247,6 +4332,7 @@
         // handle messages from iframes
         onIframeMessage: function (d) {
             if (d.event) {
+                PVI.noteUserActivity();
                 const event = {
                     ...d.event,
                     fromIframe: true,
@@ -4648,6 +4734,14 @@
     };
 
     window.addEventListener("mousemove", PVI.onInitMouseMove, true);
+    // input anywhere in the page counts as activity, so these go ahead of the shortcut handler, which
+    // keeps the keys it handles from reaching later listeners; input in an iframe arrives through
+    // onIframeMessage
+    if (!PVI.iFrame) {
+        for (const type of ["pointermove", "pointerdown", "wheel", "keydown", "resize"]) {
+            window.addEventListener(type, PVI.noteUserActivity, { capture: true, passive: true });
+        }
+    }
     window.addEventListener("keydown", PVI.key_action, { capture: !PVI.iFrame });
     window.addEventListener("keyup", PVI.key_action, { capture: !PVI.iFrame });
 })(window, document);

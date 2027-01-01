@@ -269,6 +269,7 @@
 #imagus-caption {
     left: 0;
     right: auto;
+    top: var(--imagus-caption-offset);
     display: block;
     z-index: 10;
     cursor: inherit;
@@ -291,6 +292,59 @@
     position: fixed;
     border-radius: 0 0 3px 0;
     max-width: 25%;
+}
+
+#imagus-caption.bottom {
+    top: auto;
+    bottom: var(--imagus-caption-offset);
+}
+
+/* A turned pop-up turns its caption back upright, along what the user sees as the picture's top or
+   bottom edge.  No room is kept beside a turned pop-up for a caption outside the picture, so the
+   caption stays inside it. */
+#imagus-popup:is([data-rotate="90"], [data-rotate="270"]) {
+    container-type: size;
+}
+#imagus-popup:is([data-rotate="90"], [data-rotate="270"]) #imagus-caption {
+    /* as wide as its text, up to the width of the turned picture, even from the far edge */
+    width: max-content;
+    max-width: 100cqh;
+}
+#imagus-popup[data-rotate="90"] #imagus-caption {
+    top: 100%;
+    bottom: auto;
+    transform-origin: top left;
+    rotate: -90deg;
+}
+#imagus-popup[data-rotate="90"] #imagus-caption.bottom {
+    top: auto;
+    bottom: 0;
+    left: 100%;
+    transform-origin: bottom left;
+}
+#imagus-popup[data-rotate="180"] #imagus-caption {
+    top: auto;
+    bottom: 0;
+    left: auto;
+    right: 0;
+    rotate: 180deg;
+}
+#imagus-popup[data-rotate="180"] #imagus-caption.bottom {
+    top: 0;
+    bottom: auto;
+}
+#imagus-popup[data-rotate="270"] #imagus-caption {
+    top: 0;
+    bottom: auto;
+    left: 100%;
+    transform-origin: top left;
+    rotate: 90deg;
+}
+#imagus-popup[data-rotate="270"] #imagus-caption.bottom {
+    top: auto;
+    bottom: 100%;
+    left: 0;
+    transform-origin: bottom left;
 }
 
 #imagus-caption.outside:not(.bottom),
@@ -345,6 +399,54 @@
     white-space: pre-line !important;
     opacity: 1 !important;
     z-index: 20 !important;
+}
+
+/* The copy of the caption's album index that stays in the window while a full-zoomed image carries
+   the original out of it.  It looks like the start of the caption, and like the video controls, it
+   appears quickly, and fades out slowly once the user goes idle. */
+#imagus-album-index {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+    box-sizing: border-box;
+    padding: 0 4px;
+    border-radius: 0 0 3px 3px;
+    background: rgba(0, 0, 0, .6);
+    color: #fff;
+    font: 13px/18px "Trebuchet MS", sans-serif;
+    white-space: nowrap;
+    visibility: hidden;
+    opacity: 0;
+}
+
+#imagus-album-index.bottom {
+    border-radius: 3px 3px 0 0;
+}
+
+#imagus-album-index.light {
+    background: rgba(255, 255, 255, .9);
+    color: #000;
+}
+
+#imagus-album-index > b {
+    display: inline-block;
+    padding: 0 2px;
+    border-radius: 3px;
+}
+
+#imagus-album-index.shown {
+    visibility: visible;
+    opacity: .75;
+    transition: visibility .1s, opacity .1s;
+}
+
+/* the pop-up's host carries "imagus-idle" while the user is idle (see noteUserActivity) */
+:host(.imagus-idle) #imagus-album-index {
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 1s, opacity 1s;
 }
 
 #imagus-message-area {
