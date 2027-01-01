@@ -351,7 +351,7 @@
     position: fixed;
     pointer-events: none;
     bottom: 40px;
-    right: 40px;
+    left: 40px;
     max-width: 30%;
     z-index: 2147483647;
 }
