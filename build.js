@@ -1,12 +1,9 @@
 #!/usr/bin/env node
-import fs from 'node:fs';
-import path from 'node:path';
-import { createWriteStream } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import archiver from 'archiver';
-import { minify } from 'terser';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const fs = require('node:fs');
+const path = require('node:path');
+const { createWriteStream } = require('node:fs');
+const archiver = require('archiver');
+const { minify } = require('terser');
 
 const SRC = path.join(__dirname, 'src');
 const BUILD = path.join(__dirname, 'build');
