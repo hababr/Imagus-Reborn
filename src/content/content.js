@@ -1687,15 +1687,16 @@
         },
 
         resetAllNodes: function () {
-            const nodes = doc.querySelectorAll('a, img[src], :not(img)[style*="background-image"], a, b, i, u, strong, em, span, div, button');
+            const nodes = doc.querySelectorAll('*');
             nodes.forEach(function (el) {
                 if (el.IMGS_c !== undefined || el.IMGS_c_resolved !== undefined) {
                     PVI.resetNode(el);
                 }
+                if (el.shadowRoot) PVI.resetNode(el.shadowRoot);
             });
         },
 
-        resetNode: function (node, keepAlbum) {
+        clearNode: function (node, keepAlbum) {
             delete node.IMGS_c;
             delete node.IMGS_c_resolved;
             delete node.IMGS_thumb;
@@ -1706,12 +1707,19 @@
             delete node.IMGS_fallback_zoom;
             delete node.IMGS_ext;
             if (!keepAlbum) delete node.IMGS_album;
-            if (node.localName !== "a") return;
-            var childNodes = node.querySelectorAll('img[src], :not(img)[style*="background-image"], b, i, u, strong, em, span, div, button');
-            if (childNodes.length)
-                [].forEach.call(childNodes, function (el) {
-                    if (el.IMGS_c) PVI.resetNode(el);
-                });
+        },
+
+        resetNode: function (node, keepAlbum) {
+            PVI.clearNode(node, keepAlbum);
+
+            const children = node.querySelectorAll('*');
+            for (let i = 0; i < children.length; i++) {
+                const el = children[i];
+                if (el.IMGS_c !== undefined || el.IMGS_c_resolved !== undefined) {
+                    PVI.clearNode(el);
+                }
+                if (el.shadowRoot) PVI.resetNode(el.shadowRoot);
+            }
         },
 
         getImages: function (el) {
@@ -4468,7 +4476,7 @@
 
             } else if (d.cmd === "reinit") {
                 PVI.reset();
-                PVI.resetAllNodes();
+                PVI.resetNode(document);
                 PVI.resetExtension();
                 PVI.stack = {};
                 PVI.init(null, true);
