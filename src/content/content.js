@@ -421,7 +421,7 @@
                 Port.send({ cmd: "open", url: src, active: true });
             }
 
-            if (how !== "bg") PVI.reset();
+            if (how !== "bg" && !PVI.fullZm) PVI.reset();
         }
     }
 
