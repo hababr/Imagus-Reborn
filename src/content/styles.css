@@ -269,6 +269,7 @@
 #imagus-caption {
     left: 0;
     right: auto;
+    top: var(--imagus-caption-offset);
     display: block;
     z-index: 10;
     cursor: inherit;
@@ -291,6 +292,59 @@
     position: fixed;
     border-radius: 0 0 3px 0;
     max-width: 25%;
+}
+
+#imagus-caption.bottom {
+    top: auto;
+    bottom: var(--imagus-caption-offset);
+}
+
+/* A turned pop-up turns its caption back upright, along what the user sees as the picture's top or
+   bottom edge.  No room is kept beside a turned pop-up for a caption outside the picture, so the
+   caption stays inside it. */
+#imagus-popup:is([data-rotate="90"], [data-rotate="270"]) {
+    container-type: size;
+}
+#imagus-popup:is([data-rotate="90"], [data-rotate="270"]) #imagus-caption {
+    /* as wide as its text, up to the width of the turned picture, even from the far edge */
+    width: max-content;
+    max-width: 100cqh;
+}
+#imagus-popup[data-rotate="90"] #imagus-caption {
+    top: 100%;
+    bottom: auto;
+    transform-origin: top left;
+    rotate: -90deg;
+}
+#imagus-popup[data-rotate="90"] #imagus-caption.bottom {
+    top: auto;
+    bottom: 0;
+    left: 100%;
+    transform-origin: bottom left;
+}
+#imagus-popup[data-rotate="180"] #imagus-caption {
+    top: auto;
+    bottom: 0;
+    left: auto;
+    right: 0;
+    rotate: 180deg;
+}
+#imagus-popup[data-rotate="180"] #imagus-caption.bottom {
+    top: 0;
+    bottom: auto;
+}
+#imagus-popup[data-rotate="270"] #imagus-caption {
+    top: 0;
+    bottom: auto;
+    left: 100%;
+    transform-origin: top left;
+    rotate: 90deg;
+}
+#imagus-popup[data-rotate="270"] #imagus-caption.bottom {
+    top: auto;
+    bottom: 100%;
+    left: 0;
+    transform-origin: bottom left;
 }
 
 #imagus-caption.outside:not(.bottom),

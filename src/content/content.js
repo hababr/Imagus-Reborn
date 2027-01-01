@@ -240,9 +240,6 @@
         PVI.DIV.curdeg = ((PVI.DIV.curdeg + deg) % 360 + 360) % 360;
         // a video turns inside its player instead, so the player's controls stay upright
         const popupDegrees = PVI.popupRotation();
-        if (PVI.CAP && PVI.CAP.textContent && PVI.CAP.state !== 0) {
-            PVI.CAP.style.display = popupDegrees ? "none" : "block";
-        }
         PVI.DIV.style.transform = popupDegrees ? "rotate(" + popupDegrees + "deg)" : "";
         PVI.DIV.dataset.rotate = popupDegrees;
         if (PVI.VIDEOJS) PVI.VIDEOJS.dataset.rotate = PVI.CNT === PVI.VIDEOJS ? PVI.DIV.curdeg : 0;
@@ -1562,7 +1559,8 @@
             e = cfg.hz.capPos ? "bottom" : "top";
             const capShift = cfg.hz.capOver ? 0 : -18;
             PVI.CAP.overhead = Math.max(capShift, Math.min(0, PVI.DBOX[e[0] + "p"] + capShift));
-            PVI.CAP.style[e] = PVI.CAP.overhead + "px";
+            // the style sheet applies it to the top or the bottom, and a turned pop-up sets its own
+            PVI.CAP.style.setProperty("--imagus-caption-offset", PVI.CAP.overhead + "px");
             PVI.CAP.overhead = Math.max(0, -PVI.CAP.overhead - PVI.DBOX[e[0] + "bm"]);
 
             PVI.CAP.classList.toggle("bottom", cfg.hz.capPos === 1);
@@ -1659,7 +1657,7 @@
                 h.textContent = PVI.TRG.IMGS_caption || "";
                 h.style.display = "inline";
             } else h.style.display = "none";
-            c.style.display = PVI.popupRotation() ? "none" : "block";
+            c.style.display = "block";
         },
 
         // Overlays that come and go with the video controls show while the user is active, and hide
