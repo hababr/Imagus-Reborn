@@ -2003,7 +2003,7 @@
                     }
 
                     if (cfg.hz.debugRules) {
-                        console.log(`Rule ${rule.id}/${rule.name} matched:`, { url: URL, element: trg, image: imgs?.imgSRC || imgs?.imgBG });
+                        console.log(`Imagus MATCHED: Rule ${rule.id}/${rule.name}:`, { url: URL, element: trg, image: imgs?.imgSRC || imgs?.imgBG });
                     }
 
                     const urlToIgnore = URL || imgs?.imgSRC || imgs?.imgBG;
@@ -2061,7 +2061,7 @@
                             ))
                         ) {
                             if (cfg.hz.debugRules) {
-                                console.log(`Rule ${rule.id}/${rule.name} matched:`, { image: mImg, element: trg });
+                                console.log(`Imagus MATCHED: Rule ${rule.id}/${rule.name}:`, { image: mImg, element: trg });
                             }
                             if (!use_img[1] && imgs.imgSRC) {
                                 use_img = 1;
@@ -3837,6 +3837,11 @@
                 PVI.TRG = trg;
                 PVI.SRC = cache || src;
                 savePointerPos(e);
+
+                if (cfg.hz.debugRules && src?.params?.rule) {
+                    console.log(`Imagus FOUND: Rule ${src.params.rule.id}/${cfg.sieve[src.params.rule.id]?.name}:`, { src, trg });
+                }
+
                 if (
                     !isFrozen &&
                     (!cfg.hz.waitHide || cfg.hz.delay < 15) &&
@@ -4324,7 +4329,7 @@
                     try {
                         if (rule.res === 1 && typeof d.params.rule.req_res === "string") {
                             const AsyncFunction = (async function() {}).constructor;
-                            const debug = cfg.hz.debugRules ? `debugger; /* ${d.params.rule.id}: ${d.params.rule.name} */\n` : "";
+                            const debug = cfg.hz.debugRules ? `debugger; /* ${d.params.rule.id}: ${cfg.sieve[d.params.rule.id]?.name} */\n` : "";
                             try {
                                 // TODO: this async translation and all related code can be removed when
                                 // XMLHttpRequest is replaced with fetch in all rules
