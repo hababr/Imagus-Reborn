@@ -1699,6 +1699,7 @@
         clearNode: function (node, keepAlbum) {
             delete node.IMGS_c;
             delete node.IMGS_c_resolved;
+            delete node.IMGS_lastSrc;
             delete node.IMGS_thumb;
             delete node.IMGS_thumb_ok;
             delete node.IMGS_SVG;
@@ -1929,7 +1930,8 @@
                 imgs,
                 use_img,
                 tmp_el,
-                attrModNode;
+                attrModNode,
+                nHref;
             do {
                 if (n.nodeType !== undefined) {
                     if (n.nodeType !== 1 || n === doc.body) break;
@@ -1942,7 +1944,7 @@
                     if (n.href === "") PVI.listen_attr_changes(n);
                     break;
                 }
-                n.href ||= "";
+                nHref = n.href || "";
                 if (n instanceof win.HTMLElement) {
                     if (typeof x === "number" && typeof y === "number") {
                         tmp_el = getElementsFromPoint(x, y);
@@ -1957,7 +1959,7 @@
                                 tmp_el[i].style.backgroundImage.startsWith("url(") &&
                                     tmp_el[i].style.backgroundImage.slice(4, -1).replace(/["']/g, "");
                             if (!src) continue;
-                            n.href ||= src;
+                            nHref ||= src;
 
                             var elRect = tmp_el[i].getBoundingClientRect();
                             if (x >= elRect.left && x < elRect.right && y >= elRect.top && y < elRect.bottom) {
@@ -1981,10 +1983,11 @@
                         tmp_el = n.getAttributeNS("http://www.w3.org/1999/xlink", "href");
                         if (!tmp_el) continue;
                         n = { href: tmp_el };
+                        nHref = tmp_el;
                     }
-                    n.href = PVI.normalizeURL(n.href);
+                    nHref = PVI.normalizeURL(nHref);
                 }
-                URL = n.href.replace(PVI.rgxHTTPs, "");
+                URL = nHref.replace(PVI.rgxHTTPs, "");
                 if (imgs && (URL === imgs.imgSRC || URL === imgs.imgBG)) break;
                 for (i = 0; (rule = cfg.sieve[i]); ++i) {
                     if (!(rule.link && rule.link.test(URL))) {
@@ -2019,21 +2022,21 @@
                     if (isUrlIgnored(urlToIgnore)) return false;
 
                     if (rule.res && (!tmp_el || (!rule.to && rule.url))) {
-                        if (win.location.href.replace(rgxHash, "") === n.href.replace(rgxHash, "")) break;
+                        if (win.location.href.replace(rgxHash, "") === nHref.replace(rgxHash, "")) break;
                         if (PVI.toFunction(rule, "url", true) === false) return 1;
                         if (typeof rule.url === "function") PVI.node = trg;
                         ret = rule.url ? URL.replace(rule[tmp_el ? "img" : "link"], rule.url) : URL;
                         ret = PVI.resolve(
-                            PVI.httpPrepend(ret || URL, n.href.slice(0, n.href.length - URL.length)),
+                            PVI.httpPrepend(ret || URL, nHref.slice(0, nHref.length - URL.length)),
                             {
                                 id: i,
-                                $: [n.href].concat((URL.match(rule[tmp_el ? "img" : "link"]) || []).slice(1)),
+                                $: [nHref].concat((URL.match(rule[tmp_el ? "img" : "link"]) || []).slice(1)),
                                 loop_param: tmp_el ? "img" : "link",
                                 skip_resolve: ret === "",
                             },
                             trg.IMGS_TRG || trg
                         );
-                    } else ret = PVI.replace(rule, URL, n.href, tmp_el ? "img" : "link", trg);
+                    } else ret = PVI.replace(rule, URL, nHref, tmp_el ? "img" : "link", trg);
                     if (ret === 1) return 1;
                     else if (ret === 2) ret = false;
                     if (
@@ -2113,11 +2116,11 @@
                 if (ret) ret = Array.isArray(ret) ? ret.concat(rule) : [ret, rule];
                 else if (ret !== null) ret = rule;
             }
-            if (tmp_el === true) trg.IMGS_fallback_zoom = n.href;
+            if (tmp_el === true) trg.IMGS_fallback_zoom = nHref;
             if (ret && (typeof ret === "string" || Array.isArray(ret))) {
                 URL = /^https?:\/\//;
                 URL = [
-                    n && n.href && n.href.replace(URL, ""),
+                    n && nHref && nHref.replace(URL, ""),
                     trg.nodeType === 1 && trg.src && trg.hasAttribute("src") && (trg.currentSrc || trg.src).replace(URL, ""),
                 ];
                 if (typeof ret === "string") ret = [ret];
@@ -2142,7 +2145,7 @@
             if (trg.nodeType !== 1) return ret;
             imgFallbackCheck: if (trg.localName === "img" && trg.hasAttribute("src")) {
                 if (ret)
-                    if (ret === (trg.currentSrc || trg.src) && (!n || !n.href || n !== trg)) use_img = ret = false;
+                    if (ret === (trg.currentSrc || trg.src) && (!n || !nHref || n !== trg)) use_img = ret = false;
                     else if (typeof use_img === "number") use_img = 3;
                 if (rgxIsSVG.test(trg.currentSrc || trg.src)) break imgFallbackCheck;
                 if (trg.parentNode.localName === "picture") tmp_el = trg.parentNode.querySelectorAll("[srcset]");
@@ -2224,8 +2227,8 @@
                 if (use_img === 2) trg.IMGS_thumb_ok = true;
                 trg.IMGS_thumb = imgs;
             } else if (use_img === 3) trg.IMGS_thumb = true;
-            tmp_el = n && n.href && n.localName === 'a' ? (n.textContent || "").trim() : null;
-            if (tmp_el === n.href) tmp_el = null;
+            tmp_el = n && nHref && n.localName === 'a' ? (n.textContent || "").trim() : null;
+            if (tmp_el === nHref) tmp_el = null;
             i = 0;
             n = trg;
             do {
@@ -3820,11 +3823,16 @@
             }
 
             trg = e.target;
+            const liveSrc = trg.localName === "img" || trg.localName === "video" ? trg.currentSrc || trg.src || "" : null;
+            if (liveSrc !== null && trg.IMGS_lastSrc !== undefined && trg.IMGS_lastSrc !== liveSrc) {
+                PVI.resetNode(trg);
+            }
             if (trg.IMGS_c === true || trg.IMGS_m_over) {
                 if (PVI.fireHide) PVI.hide(e);
                 PVI.showHVR(false);
                 return;
             }
+            if (liveSrc !== null) trg.IMGS_lastSrc = liveSrc;
 
             if (e.target?.clientWidth > topWinW * 0.8 && e.target?.clientHeight > topWinH * 0.8 && !e.target.shadowRoot) return;
             if (trg.IMGS_c && trg.IMGS_c !== true) {
@@ -4625,7 +4633,7 @@
                     PVI.nodeToReset = trg;
                 }
             });
-            PVI.mutObserverConf = { attributes: true, attributeOldValue: true, attributeFilter: ["href", "src", "style", "alt", "title"] };
+            PVI.mutObserverConf = { attributes: true, attributeOldValue: true, attributeFilter: ["href", "src", "srcset", "style", "alt", "title"] };
         },
 
         capturedMoveEvent: null,
